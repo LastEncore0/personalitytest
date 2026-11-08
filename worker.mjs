@@ -9,15 +9,24 @@ export default {
     if (url.hostname === 'personality.zerostudio.cc') {
       return Response.redirect('https://zerostudio.cc/personality' + url.pathname + url.search, 301);
     }
+    // Route /dict and /mcpdict as independent subpaths
+    if (url.pathname === '/dict' || url.pathname === '/dict/') {
+      return Response.redirect(new URL('/mcpdict/' + url.search, url).toString(), 301);
+    }
+    if (url.pathname === '/mcpdict') {
+      return Response.redirect(new URL('/mcpdict/' + url.search, url).toString(), 301);
+    }
+    const isMcpDict = url.pathname === '/mcpdict/';
     const isHome = url.pathname === '/' || /^\/(?:zh|en|ja)\/$/.test(url.pathname);
     const locale = Object.hasOwn(articleLocales, url.searchParams.get('lang')) ? url.searchParams.get('lang') : localeForPath(url.pathname);
     // /index.html duplicates / ; send both visitors and crawlers to the single canonical entry.
     if (url.pathname === '/index.html') {
       return Response.redirect(new URL('/' + url.search, url).toString(), 301);
     }
-    // With html_handling:none, map the test homepage explicitly to its asset.
+    // With html_handling:none, map the test homepage and /mcpdict/ explicitly to their assets.
     const assetUrl = new URL(url);
     if (isHome) assetUrl.pathname = '/index.html';
+    else if (isMcpDict) assetUrl.pathname = '/mcpdict/index.html';
     const response = await env.ASSETS.fetch(new Request(assetUrl, request));
     if (!isHome || !response.headers.get('content-type')?.includes('text/html')) {
       return response;

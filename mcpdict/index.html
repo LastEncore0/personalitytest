@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <title>漢語音典 · MCPDict+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f5f4ef;
+            --bg-card: #ffffff;
+            --surface-1: #ffffff;
+            --surface-2: #f8f7f2;
+            --surface-3: #edebe2;
+            --text-main: #2b2b2b;
+            --text-muted: #6e6b63;
+            --text-faint: #9c978b;
+            --border: #e3e0d3;
+            --border-soft: #ece9dd;
+            --border-hover: #b8b3a2;
+            --accent: #9e2a2b;
+            --accent-soft: rgba(158, 42, 43, 0.08);
+            --accent-hover: #7f2122;
+
+            /* Tag colors */
+            --c-mc: #9e2a2b;
+            --c-pu: #c05621;
+            --c-ct: #2b6cb0;
+            --c-mn: #2c7a7b;
+            --c-wu: #553c9a;
+            --c-jp: #805ad5;
+            --c-kr: #319795;
+            --c-vn: #38a169;
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 14px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.09);
+
+            --font-serif: "Siauzy", "Noto Serif TC", "Source Han Serif TC", "Songti TC", "Songti SC", Georgia, serif;
+            --font-sans: "Siauzy", "Noto Sans TC", "PingFang TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #141416;
+            --bg-card: #1c1c1f;
+            --surface-1: #1c1c1f;
+            --surface-2: #242428;
+            --surface-3: #2d2d33;
+            --text-main: #ecebe6;
+            --text-muted: #9e9c94;
+            --text-faint: #6e6c64;
+            --border: #2c2c32;
+            --border-soft: #26262b;
+            --border-hover: #484852;
+            --accent: #d74e50;
+            --accent-soft: rgba(215, 78, 80, 0.14);
+            --accent-hover: #e56b6d;
+
+            --c-mc: #e56b6d;
+            --c-pu: #dd6b20;
+            --c-ct: #4299e1;
+            --c-mn: #38b2ac;
+            --c-wu: #9f7aea;
+            --c-jp: #b794f4;
+            --c-kr: #4fd1c5;
+            --c-vn: #48bb78;
+
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 14px rgba(0,0,0,0.4);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        button { font: inherit; color: inherit; }
+        /* Every inline SVG icon must be sized, otherwise it fills its container */
+        svg.i {
+            width: 1em; height: 1em; flex: none;
+            fill: none; stroke: currentColor; stroke-width: 2;
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+        .btn-ghost svg.i { font-size: 16px; }
+        .btn-sm svg.i { font-size: 13px; }
+        .mini svg.i { font-size: 15px; }
+        .mini.fav svg.i { fill: currentColor; }
+
+        /* ───────── Header ───────── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            min-width: 0;
+        }
+        .brand-text { min-width: 0; }
+        .brand-text h1, .brand-text p { white-space: nowrap; }
+        .brand-text p { overflow: hidden; text-overflow: ellipsis; }
+                .brand-logo {
+            flex: none;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+            display: block;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .brand:hover .brand-logo {
+            transform: scale(1.05);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
+        }
+        .brand-seal {
+            flex: none;
+            width: 38px;
+            height: 38px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            display: grid;
+            place-items: center;
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            box-shadow: 0 2px 6px rgba(158, 42, 43, 0.35);
+        }
+        .brand-text h1 {
+            font-family: var(--font-serif);
+            font-size: 1.18rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .brand-text h1 em {
+            font-style: normal;
+            font-size: 0.76rem;
+            font-family: var(--font-mono);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .brand-text p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .nav-actions {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all .2s;
+        }
+        .btn-ghost:hover {
+            background: var(--surface-2);
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+        .btn-ghost.on {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-ghost .count {
+            background: var(--surface-3);
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+        }
+
+        /* Language Switcher */
+        .lang-select-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            padding: 0 8px 0 10px;
+            height: 36px;
+            color: var(--text-muted);
+            transition: all .2s;
+        }
+        .lang-select-wrap:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+        .lang-select-wrap .i {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .lang-select {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: .84rem;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            padding: 0 2px;
+        }
+        .lang-select option {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        /* ───────── Main Container ───────── */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+
+        /* ───────── Search Box ───────── */
+        .search-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px 18px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+        .search-field {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-field svg {
+            position: absolute;
+            left: 16px;
+            color: var(--text-faint);
+            pointer-events: none;
+            width: 18px;
+            height: 18px;
+        }
+        .search-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 46px 0 48px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all .2s;
+        }
+        .search-input:focus {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .clear-btn {
+            position: absolute;
+            right: 12px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface-3);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            place-items: center;
+            padding: 0;
+            transition: background .2s;
+        }
+        .clear-btn:hover { background: var(--border-hover); color: var(--text-main); }
+        .clear-btn svg { position: static; width: 14px; height: 14px; }
+
+        .search-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .1s;
+            white-space: nowrap;
+        }
+        .search-btn:hover { background: var(--accent-hover); }
+        .search-btn:active { transform: translateY(1px); }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+        .seg {
+            display: inline-flex;
+            background: var(--surface-2);
+            padding: 3px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-soft);
+        }
+        .seg button {
+            background: transparent;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all .15s;
+        }
+        .seg button.active {
+            background: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+            font-weight: 600;
+        }
+        .select {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .pron-select {
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+        .check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            user-select: none;
+            margin-left: auto;
+        }
+        .check input { accent-color: var(--accent); cursor: pointer; }
+
+        .examples {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--text-faint);
+        }
+        .chip {
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            padding: 2px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .15s;
+            font-family: var(--font-serif);
+        }
+        .chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .chip small {
+            font-family: var(--font-sans);
+            color: var(--text-faint);
+            margin-left: 4px;
+        }
+
+        /* ───────── Stats bar ───────── */
+        .stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        .stats .tools { display: flex; gap: 8px; }
+        .btn-sm {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.76rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-sm:hover { background: var(--surface-2); color: var(--text-main); }
+
+        /* ───────── Results Grid ───────── */
+        .results {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .empty-state {
+            background: var(--bg-card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .empty-state svg { width: 42px; height: 42px; color: var(--text-faint); margin-bottom: 12px; }
+
+        /* ───────── Character Card ───────── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 22px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .glyph-panel {
+            border-right: 1px dashed var(--border);
+            padding-right: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .glyph {
+            font-family: var(--font-serif);
+            font-size: 4.6rem;
+            font-weight: 600;
+            line-height: 1.05;
+            color: var(--text-main);
+        }
+        .ucode {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-faint);
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+        .glyph-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 6px;
+        }
+        .mini {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-soft);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: all .15s;
+        }
+        .mini:hover { background: var(--surface-3); color: var(--text-main); }
+        .mini.fav.fav-btn {
+            background: #fff5f5;
+            border-color: #feb2b2;
+            color: #e53e3e;
+        }
+        [data-theme="dark"] .mini.fav.fav-btn {
+            background: #3b181a;
+            border-color: #742a2a;
+            color: #fc8181;
+        }
+
+        /* Card details grid */
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+        .group-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .group-label::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-soft);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 8px 12px;
+        }
+        .grid.foreign {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .lang {
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            padding: 8px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .lang.wide {
+            grid-column: 1 / -1;
+        }
+        .lang-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        /* Language icon: always ONE Han character on a coloured tile, never translated */
+        .lang-head .ico {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            background: var(--c);
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: inset 0 -2px 0 rgba(0,0,0,.16);
+        }
+        .lang-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .lang-note {
+            font-size: 0.7rem;
+            color: var(--text-faint);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .vals {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+            align-items: baseline;
+        }
+        .val {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .val.mono { font-family: var(--font-mono); font-size: 0.9rem; }
+        .val.empty { color: var(--text-faint); font-weight: normal; }
+        .val .romaji {
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-weight: normal;
+            margin-left: 2px;
+        }
+
+        /* Middle Chinese list */
+        .mc-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+        }
+        .mc-item {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .mc-item .val {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.02rem;
+        }
+        .mc-item .gloss {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: var(--surface-1);
+            padding: 1px 6px;
+            border-radius: 3px;
+            border: 1px solid var(--border-soft);
+        }
+
+        /* Sub-dialects (Wu: Shanghai, Taizhou) */
+        .subs {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sub {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 0.88rem;
+        }
+        .sub-tag {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--surface-1);
+            border: 1px solid var(--border-soft);
+            padding: 0 5px;
+            border-radius: 3px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Variants row */
+        .variants {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-soft);
+        }
+        .variants span { color: var(--text-faint); font-size: 0.74rem; }
+        .pill {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            padding: 0 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all .15s;
+        }
+        .pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* ───────── Load More ───────── */
+        .more {
+            margin: 24px auto 0;
+            display: block;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 10px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .more:hover {
+            background: var(--surface-2);
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        /* ───────── Toast ───────── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: var(--text-main);
+            color: var(--bg-card);
+            padding: 8px 18px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            font-size: .88rem; box-shadow: var(--shadow-lg);
+            transition: opacity .25s, transform .25s;
+            z-index: 100;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        
+        /* ───────── Wu Xiaozi (Siauzy / 思源宋體) ───────── */
+        @font-face {
+            font-family: 'Siauzy';
+            src: url('siauzy_subset.woff2') format('woff2'),
+                 url('siauzy_subset.ttf') format('truetype'),
+                 local('Source Han Serif CN'),
+                 local('思源宋体 CN');
+            font-display: swap;
+        }
+        .siauzy-font {
+            font-family: 'Siauzy', var(--font-serif);
+            font-size: 1.15em;
+            line-height: 1;
+            margin-right: 2px;
+            font-weight: 600;
+        }
+
+        /* ───────── Responsive ───────── */
+        @media (max-width: 760px) {
+            .nav { padding: 10px 14px; }
+            .brand-text p, .btn-ghost .label { display: none; }
+            main { padding: 18px 14px 48px; }
+            .search-card { padding: 14px; }
+            .search-row { flex-direction: column; }
+            .search-btn { height: 46px; }
+            .search-input { height: 50px; font-size: 1.05rem; }
+            .check { margin-left: 0; }
+            .card { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+            .glyph-panel { flex-direction: row; justify-content: space-between; padding: 10px 16px; background: var(--surface-2); border-right: none; border-radius: var(--radius-md); }
+            .glyph { font-size: 3.2rem; }
+            .grid, .grid.foreign { grid-template-columns: 1fr 1fr; }
+            .lang.wide { grid-column: 1 / -1; }
+        }
+        @media (max-width: 520px) {
+            .brand-text h1 em { display: none; }
+            .brand-text h1 { font-size: .95rem; white-space: normal; line-height: 1.25; }
+            .brand { gap: 8px; }
+            .nav { gap: 8px; }
+            .nav-actions { gap: 6px; }
+            .grid, .grid.foreign { grid-template-columns: 1fr; }
+            .lang-select-wrap { padding: 0 4px 0 6px; height: 34px; }
+            .lang-select { font-size: .8rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- SVG icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></symbol>
+    </svg>
+
+    <header>
+        <div class="nav">
+            <a href="#" class="brand">
+                <img src="favicon.svg" class="brand-logo" alt="典" width="38" height="38">
+                <div class="brand-text">
+                    <h1 id="brand-title">漢語音典<em>MCPDict+</em></h1>
+                    <p id="brand-sub">20,902 漢字 · 中古音韻 · 方言語音</p>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <div class="lang-select-wrap" title="Language / 語言 / 言語">
+                    <svg class="i"><use href="#i-globe"/></svg>
+                    <select id="lang-select" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+                        <option value="zh-Hant">繁體中文</option>
+                        <option value="zh-Hans">简体中文</option>
+                        <option value="yue">粵語 (廣東話)</option>
+                        <option value="nan">閩南話 (臺羅)</option>
+                        <option value="wuu">吳語 (江南話)</option>
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                        <option value="vi">Tiếng Việt</option>
+                    </select>
+                </div>
+                <button class="btn-ghost" id="fav-toggle-btn" title="查看生字本" onclick="toggleFavoritesView()">
+                    <svg class="i"><use href="#i-star"/></svg>
+                    <span class="label" id="fav-btn-label">生字本</span><span class="count" id="fav-count-badge">0</span>
+                </button>
+                <button class="btn-ghost" id="theme-btn" title="切換明暗模式" onclick="toggleTheme()">
+                    <svg class="i" id="theme-icon"><use href="#i-moon"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="search-card">
+            <div class="search-row">
+                <div class="search-field">
+                    <svg class="i"><use href="#i-search"/></svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="輸入漢字（支援多字 / 整段文字）…" autocomplete="off" autofocus>
+                    <button id="clear-btn" class="clear-btn" onclick="clearSearch()" aria-label="清除"><svg class="i"><use href="#i-x"/></svg></button>
+                </div>
+                <button class="search-btn" id="search-btn" onclick="triggerSearch()">查詢</button>
+            </div>
+
+            <div class="options">
+                <div class="seg">
+                    <button class="active" id="mode-char" onclick="setSearchMode('char')">漢字查音</button>
+                    <button id="mode-pron" onclick="setSearchMode('pron')">讀音反查</button>
+                </div>
+
+                <div class="pron-select" id="pron-select-wrapper">
+                    <span id="pron-select-label">反查音系</span>
+                    <select id="pron-lang-select" class="select" onchange="triggerSearch()">
+                        <option value="pu" selected>普通話 · 拼音</option>
+                        <option value="ct">粵語 · 粵拼</option>
+                        <option value="mn">閩南話 · 臺羅</option>
+                        <option value="sh_zaonhe">吳語 · 上海話</option>
+                        <option value="sh_uenlin">吳語 · 台州話</option>
+                        <option value="mc">中古漢語</option>
+                        <option value="jp">日語 · 假名 / 羅馬字</option>
+                        <option value="kr">韓語 · 諺文 / 羅馬字</option>
+                        <option value="vn">越南語 · 漢越音</option>
+                    </select>
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" id="expand-variants" checked onchange="triggerSearch()">
+                    <span id="expand-variants-label">同時顯示繁簡 / 異體</span>
+                </label>
+            </div>
+
+            <div class="examples">
+                <span id="examples-label">試試：</span>
+                <span class="chip" onclick="searchExample('漢')">漢<small>汉</small></span>
+                <span class="chip" onclick="searchExample('儂')">儂<small id="chip-nong-tag">吳語「你」</small></span>
+                <span class="chip" onclick="searchExample('上海')">上海</span>
+                <span class="chip" onclick="searchExample('台州')">台州</span>
+                <span class="chip" onclick="searchExample('春江潮水連海平')">春江潮水連海平<small id="chip-sentence-tag">整句</small></span>
+                <span class="chip" onclick="searchExamplePron('sh_zaonhe', 'hoe')"><span id="chip-sh-text">反查上海話 hoe</span></span>
+                <span class="chip" onclick="searchExamplePron('sh_uenlin', 'hie')"><span id="chip-tz-text">反查台州話 hie</span></span>
+            </div>
+        </section>
+
+        <div class="stats">
+            <span id="results-count-text">正在載入字典數據…</span>
+            <div class="tools">
+                <button class="btn-sm" onclick="exportCurrentCSV()"><svg class="i"><use href="#i-down"/></svg>CSV</button>
+                <button class="btn-sm" onclick="exportCurrentJSON()"><svg class="i"><use href="#i-down"/></svg>JSON</button>
+            </div>
+        </div>
+
+        <div id="results-list" class="results"></div>
+        <button id="load-more-btn" class="more" style="display:none" onclick="loadMore()">載入更多…</button>
+            </div>
+        </div>
+    </div>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="dict_data.js"></script>
+    <script src="siauzy_data.js"></script>
+    <script>
+        // ───── i18n Translations ─────
+        const I18N = {
+        'zh-Hant': {
+                "title": "漢語音典 · MCPDict+",
+                "brandTitle": "漢語音典",
+                "brandSub": "20,902 漢字 · 中古音韻 · 方言語音",
+                "favLabel": "生字本",
+                "favViewTitle": "查看生字本",
+                "themeBtnTitle": "切換明暗模式",
+                "searchPlaceholderChar": "輸入漢字（支援多字 / 整段文字）…",
+                "searchPlaceholderPron": "輸入讀音反查，例如 han、hoe、hie …",
+                "searchBtn": "查詢",
+                "clearBtn": "清除",
+                "modeChar": "漢字查音",
+                "modePron": "讀音反查",
+                "pronSelectLabel": "反查音系",
+                "pronOptions": {
+                    "pu": "普通話 · 拼音",
+                    "ct": "粵語 · 粵拼",
+                    "mn": "閩南話 · 臺羅",
+                    "sh_zaonhe": "吳語 · 上海話",
+                    "sh_uenlin": "吳語 · 台州話",
+                    "mc": "中古漢語",
+                    "jp": "日語 · 假名 / 羅馬字",
+                    "kr": "韓語 · 諺文 / 羅馬字",
+                    "vn": "越南語 · 漢越音"
+                },
+                "expandVariants": "同時顯示繁簡 / 異體",
+                "examplesLabel": "試試：",
+                "chipNong": "吳語「你」",
+                "chipSentence": "整句",
+                "chipSh": "反查上海話 hoe",
+                "chipTz": "反查台州話 hie",
+                "loadingData": "正在載入字典數據…",
+                "dataNotFound": "未找到 dict_data.js，請確認它與本頁在同一目錄。",
+                "recommended": "常用字推薦 · 輸入文字即時查詢",
+                "resultCount": "共 {n} 個字",
+                "pronResultCount": "{label} 反查「{q}」：共 {n} 個字{suffix}",
+                "top300Suffix": "（僅顯示前 300）",
+                "emptyTitle": "沒有找到相符的漢字或讀音",
+                "emptyDesc": "請檢查輸入，或試試打開「同時顯示繁簡 / 異體」。",
+                "loadMore": "載入更多…（{current} / {total}）",
+                "groupMcChinese": "中古 · 漢語",
+                "groupForeign": "域外漢字音",
+                "variantsLabel": "異體 / 繁簡",
+                "wuTags": {
+                    "sh": "上海",
+                    "tz": "台州"
+                },
+                "jpTags": {
+                    "吳": "吳音",
+                    "漢": "漢音",
+                    "唐": "唐音",
+                    "慣": "慣用音",
+                    "他": "其他"
+                },
+                "favAdd": "加入生字本",
+                "favRemove": "移出生字本",
+                "copyReadings": "複製全部讀音",
+                "myFavorites": "我的生字本 · 共 {n} 個字",
+                "toastFavRemoved": "已從生字本移除「{char}」",
+                "toastFavAdded": "已將「{char}」加入生字本",
+                "toastCopySuccess": "已複製「{char}」的全部讀音",
+                "toastCopyFail": "複製失敗，請手動選取",
+                "noExportData": "沒有可匯出的資料",
+                "toastExportCsv": "已匯出 {n} 筆 CSV",
+                "toastExportJson": "已匯出 {n} 筆 JSON",
+                "copyLabels": {
+                    "mc": "中古漢語",
+                    "pu": "普通話",
+                    "ct": "粵語",
+                    "mn": "閩南話",
+                    "shZh": "吳語·上海",
+                    "shWl": "吳語·台州",
+                    "jp": "日語",
+                    "kr": "韓語",
+                    "vn": "越南語"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "中古漢語",
+                        "note": "切韻 · 廣韻"
+                    },
+                    "pu": {
+                        "name": "普通話",
+                        "note": "拼音"
+                    },
+                    "ct": {
+                        "name": "粵語",
+                        "note": "粵拼"
+                    },
+                    "mn": {
+                        "name": "閩南話",
+                        "note": "臺羅"
+                    },
+                    "wu": {
+                        "name": "吳語",
+                        "note": "小字 · 拼音"
+                    },
+                    "jp": {
+                        "name": "日語",
+                        "note": "漢字音 · 羅馬字"
+                    },
+                    "kr": {
+                        "name": "韓語",
+                        "note": "諺文 · 羅馬字"
+                    },
+                    "vn": {
+                        "name": "越南語",
+                        "note": "漢越音"
+                    }
+                }
+            },
+        'zh-Hans': {
+                "title": "汉语音典 · MCPDict+",
+                "brandTitle": "汉语音典",
+                "brandSub": "20,902 汉字 · 中古音韵 · 方言语音",
+                "favLabel": "生字本",
+                "favViewTitle": "查看生字本",
+                "themeBtnTitle": "切换明暗模式",
+                "searchPlaceholderChar": "输入汉字（支持多字 / 整段文字）…",
+                "searchPlaceholderPron": "输入读音反查，例如 han、hoe、hie …",
+                "searchBtn": "查询",
+                "clearBtn": "清除",
+                "modeChar": "汉字查音",
+                "modePron": "读音反查",
+                "pronSelectLabel": "反查音系",
+                "pronOptions": {
+                    "pu": "普通话 · 拼音",
+                    "ct": "粤语 · 粤拼",
+                    "mn": "闽南话 · 台罗",
+                    "sh_zaonhe": "吴语 · 上海话",
+                    "sh_uenlin": "吴语 · 台州话",
+                    "mc": "中古汉语",
+                    "jp": "日语 · 假名 / 罗马字",
+                    "kr": "韩语 · 谚文 / 罗马字",
+                    "vn": "越南语 · 汉越音"
+                },
+                "expandVariants": "同时显示繁简 / 异体",
+                "examplesLabel": "试试：",
+                "chipNong": "吴语「你」",
+                "chipSentence": "整句",
+                "chipSh": "反查上海话 hoe",
+                "chipTz": "反查台州话 hie",
+                "loadingData": "正在载入字典数据…",
+                "dataNotFound": "未找到 dict_data.js，请确认它与本页在同一目录。",
+                "recommended": "常用字推荐 · 输入文字即时查询",
+                "resultCount": "共 {n} 个字",
+                "pronResultCount": "{label} 反查「{q}」：共 {n} 个字{suffix}",
+                "top300Suffix": "（仅显示前 300）",
+                "emptyTitle": "没有找到相符的汉字或读音",
+                "emptyDesc": "请检查输入，或试试打开“同时显示繁简 / 异体”。",
+                "loadMore": "载入更多…（{current} / {total}）",
+                "groupMcChinese": "中古 · 汉语",
+                "groupForeign": "域外汉字音",
+                "variantsLabel": "异体 / 繁简",
+                "wuTags": {
+                    "sh": "上海",
+                    "tz": "台州"
+                },
+                "jpTags": {
+                    "吳": "吴音",
+                    "漢": "汉音",
+                    "唐": "唐音",
+                    "慣": "惯用音",
+                    "他": "其他"
+                },
+                "favAdd": "加入生字本",
+                "favRemove": "移出生字本",
+                "copyReadings": "复制全部读音",
+                "myFavorites": "我的生字本 · 共 {n} 个字",
+                "toastFavRemoved": "已从生字本移除「{char}」",
+                "toastFavAdded": "已将「{char}」加入生字本",
+                "toastCopySuccess": "已复制「{char}」的全部读音",
+                "toastCopyFail": "复制失败，请手动选取",
+                "noExportData": "没有可导出的数据",
+                "toastExportCsv": "已导出 {n} 条 CSV",
+                "toastExportJson": "已导出 {n} 条 JSON",
+                "copyLabels": {
+                    "mc": "中古汉语",
+                    "pu": "普通话",
+                    "ct": "粤语",
+                    "mn": "闽南话",
+                    "shZh": "吴语·上海",
+                    "shWl": "吴语·台州",
+                    "jp": "日语",
+                    "kr": "韩语",
+                    "vn": "越南语"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "中古汉语",
+                        "note": "切韵 · 广韵"
+                    },
+                    "pu": {
+                        "name": "普通话",
+                        "note": "拼音"
+                    },
+                    "ct": {
+                        "name": "粤语",
+                        "note": "粤拼"
+                    },
+                    "mn": {
+                        "name": "闽南话",
+                        "note": "台罗"
+                    },
+                    "wu": {
+                        "name": "吴语",
+                        "note": "小字 · 拼音"
+                    },
+                    "jp": {
+                        "name": "日语",
+                        "note": "汉字音 · 罗马字"
+                    },
+                    "kr": {
+                        "name": "韩语",
+                        "note": "谚文 · 罗马字"
+                    },
+                    "vn": {
+                        "name": "越南语",
+                        "note": "汉越音"
+                    }
+                }
+            },
+        'yue': {
+                "title": "漢語音典 · MCPDict+",
+                "brandTitle": "漢語音典",
+                "brandSub": "20,902 漢字 · 中古音韻 · 方言語音",
+                "favLabel": "生字簿",
+                "favViewTitle": "睇生字簿",
+                "themeBtnTitle": "切換深淺模式",
+                "searchPlaceholderChar": "輸入漢字（支援多字 / 成段文字）…",
+                "searchPlaceholderPron": "輸入讀音反查，好似 han、hoe、hie …",
+                "searchBtn": "搵字",
+                "clearBtn": "清空",
+                "modeChar": "漢字查音",
+                "modePron": "讀音反查",
+                "pronSelectLabel": "反查音系",
+                "pronOptions": {
+                    "pu": "普通話 · 拼音",
+                    "ct": "粵語 · 粵拼",
+                    "mn": "閩南話 · 臺羅",
+                    "sh_zaonhe": "吳語 · 上海話",
+                    "sh_uenlin": "吳語 · 台州話",
+                    "mc": "中古漢語",
+                    "jp": "日語 · 假名 / 羅馬字",
+                    "kr": "韓語 · 諺文 / 羅馬字",
+                    "vn": "越南語 · 漢越音"
+                },
+                "expandVariants": "一齊顯示繁簡 / 異體",
+                "examplesLabel": "試下：",
+                "chipNong": "吳語「儂」",
+                "chipSentence": "成句",
+                "chipSh": "反查上海話 hoe",
+                "chipTz": "反查台州話 hie",
+                "loadingData": "載入緊字典數據…",
+                "dataNotFound": "搵唔到 dict_data.js，請確認佢同呢個網頁喺同一個資料夾。",
+                "recommended": "常用字推薦 · 入字即時查",
+                "resultCount": "一共 {n} 個字",
+                "pronResultCount": "{label} 反查「{q}」：一共 {n} 個字{suffix}",
+                "top300Suffix": "（淨係顯示頭 300 個）",
+                "emptyTitle": "搵唔到夾嘅漢字或者讀音",
+                "emptyDesc": "請檢查輸入，或者試下開返「一齊顯示繁簡 / 異體」。",
+                "loadMore": "睇多啲…（{current} / {total}）",
+                "groupMcChinese": "中古 · 漢語",
+                "groupForeign": "域外漢字音",
+                "variantsLabel": "異體 / 繁簡",
+                "wuTags": {
+                    "sh": "上海",
+                    "tz": "台州"
+                },
+                "jpTags": {
+                    "吳": "吳音",
+                    "漢": "漢音",
+                    "唐": "唐音",
+                    "慣": "慣用音",
+                    "他": "其他"
+                },
+                "favAdd": "加落生字簿",
+                "favRemove": "由生字簿拎走",
+                "copyReadings": "複製全部讀音",
+                "myFavorites": "我嘅生字簿 · 一共 {n} 個字",
+                "toastFavRemoved": "已經由生字簿拎走「{char}」",
+                "toastFavAdded": "已經將「{char}」加落生字簿",
+                "toastCopySuccess": "已經複製「{char}」嘅全部讀音",
+                "toastCopyFail": "複製失敗，請手動複製",
+                "noExportData": "無數據可以匯出",
+                "toastExportCsv": "已經匯出咗 {n} 條 CSV",
+                "toastExportJson": "已經匯出咗 {n} 條 JSON",
+                "copyLabels": {
+                    "mc": "中古漢語",
+                    "pu": "普通話",
+                    "ct": "粵語",
+                    "mn": "閩南話",
+                    "shZh": "吳語·上海",
+                    "shWl": "吳語·台州",
+                    "jp": "日語",
+                    "kr": "韓語",
+                    "vn": "越南語"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "中古漢語",
+                        "note": "切韻 · 廣韻"
+                    },
+                    "pu": {
+                        "name": "普通話",
+                        "note": "拼音"
+                    },
+                    "ct": {
+                        "name": "粵語",
+                        "note": "粵拼"
+                    },
+                    "mn": {
+                        "name": "閩南話",
+                        "note": "臺羅"
+                    },
+                    "wu": {
+                        "name": "吳語",
+                        "note": "小字 · 拼音"
+                    },
+                    "jp": {
+                        "name": "日語",
+                        "note": "漢字音 · 羅馬字"
+                    },
+                    "kr": {
+                        "name": "韓語",
+                        "note": "諺文 · 羅馬字"
+                    },
+                    "vn": {
+                        "name": "越南語",
+                        "note": "漢越音"
+                    }
+                }
+            },
+        'nan': {
+                "title": "漢語音典 · MCPDict+",
+                "brandTitle": "漢語音典",
+                "brandSub": "20,902 漢字 · 中古音韻 · 方言語音",
+                "favLabel": "生字簿",
+                "favViewTitle": "看生字簿",
+                "themeBtnTitle": "切換光暗模式",
+                "searchPlaceholderChar": "輸入漢字（支援濟字 / 規段文字）…",
+                "searchPlaceholderPron": "輸入讀音反查，譬如 han、hoe、hie …",
+                "searchBtn": "搜揣",
+                "clearBtn": "清掉",
+                "modeChar": "漢字查音",
+                "modePron": "讀音反查",
+                "pronSelectLabel": "反查音系",
+                "pronOptions": {
+                    "pu": "華語 · 拼音",
+                    "ct": "粵語 · 粵拼",
+                    "mn": "閩南話 · 臺羅",
+                    "sh_zaonhe": "吳語 · 上海話",
+                    "sh_uenlin": "吳語 · 台州話",
+                    "mc": "中古漢語",
+                    "jp": "日本語 · 假名 / 羅馬字",
+                    "kr": "韓國語 · 諺文 / 羅馬字",
+                    "vn": "越南語 · 漢越音"
+                },
+                "expandVariants": "做伙顯示繁簡 / 異體",
+                "examplesLabel": "試看覓：",
+                "chipNong": "吳語「儂」",
+                "chipSentence": "規句",
+                "chipSh": "反查上海話 hoe",
+                "chipTz": "反查台州話 hie",
+                "loadingData": "當咧載入字典資料…",
+                "dataNotFound": "揣無 dict_data.js，請確認伊佮這頁佇同齊資料夾。",
+                "recommended": "常用字推薦 · 輸入隨時查",
+                "resultCount": "攏總 {n} 個字",
+                "pronResultCount": "{label} 反查「{q}」：攏總 {n} 個字{suffix}",
+                "top300Suffix": "（干焦顯示頭 300 個）",
+                "emptyTitle": "揣無相符合的漢字抑是讀音",
+                "emptyDesc": "請檢查輸入，抑是試看覓共「做伙顯示繁簡 / 異體」拍開。",
+                "loadMore": "載入閣較濟…（{current} / {total}）",
+                "groupMcChinese": "中古 · 漢語",
+                "groupForeign": "域外漢字音",
+                "variantsLabel": "異體 / 繁簡",
+                "wuTags": {
+                    "sh": "上海",
+                    "tz": "台州"
+                },
+                "jpTags": {
+                    "吳": "吳音",
+                    "漢": "漢音",
+                    "唐": "唐音",
+                    "慣": "慣用音",
+                    "他": "其他"
+                },
+                "favAdd": "加落生字簿",
+                "favRemove": "對生字簿徙走",
+                "copyReadings": "複製全部讀音",
+                "myFavorites": "我的生字簿 · 攏總 {n} 個字",
+                "toastFavRemoved": "已經對生字簿徙走「{char}」",
+                "toastFavAdded": "已經共「{char}」加落生字簿",
+                "toastCopySuccess": "已經複製「{char}」的全部讀音",
+                "toastCopyFail": "複製失敗，請手動複製",
+                "noExportData": "無資料通匯出",
+                "toastExportCsv": "已經匯出 {n} 筆 CSV",
+                "toastExportJson": "已經匯出 {n} 筆 JSON",
+                "copyLabels": {
+                    "mc": "中古漢語",
+                    "pu": "華語",
+                    "ct": "粵語",
+                    "mn": "閩南話",
+                    "shZh": "吳語·上海",
+                    "shWl": "吳語·台州",
+                    "jp": "日本語",
+                    "kr": "韓國語",
+                    "vn": "越南語"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "中古漢語",
+                        "note": "切韻 · 廣韻"
+                    },
+                    "pu": {
+                        "name": "華語",
+                        "note": "拼音"
+                    },
+                    "ct": {
+                        "name": "粵語",
+                        "note": "粵拼"
+                    },
+                    "mn": {
+                        "name": "閩南話",
+                        "note": "臺羅"
+                    },
+                    "wu": {
+                        "name": "吳語",
+                        "note": "小字 · 拼音"
+                    },
+                    "jp": {
+                        "name": "日本語",
+                        "note": "漢字音 · 羅馬字"
+                    },
+                    "kr": {
+                        "name": "韓國語",
+                        "note": "諺文 · 羅馬字"
+                    },
+                    "vn": {
+                        "name": "越南語",
+                        "note": "漢越音"
+                    }
+                }
+            },
+        'wuu': {
+                "title": "漢語音典 · MCPDict+",
+                "brandTitle": "漢語音典",
+                "brandSub": "20,903  漢字",
+                "favLabel": "生字簿",
+                "favViewTitle": "望生字簿",
+                "themeBtnTitle": "明暗換轉",
+                "searchPlaceholderChar": "漢字輸進（多字 / 整段話 輸進）…",
+                "searchPlaceholderPron": "讀音輸進尋，譬如 han、hoe、hie …",
+                "searchBtn": "尋字",
+                "clearBtn": "清",
+                "modeChar": "照漢字尋",
+                "modePron": "照讀音尋",
+                "pronSelectLabel": "反尋 音系",
+                "pronOptions": {
+                    "pu": "普通話 · 拼音",
+                    "ct": "廣東言話 · 粵拼",
+                    "mn": "閩南言話 · 台灣字",
+                    "sh_zaonhe": "呉越言話 · 上海話",
+                    "sh_uenlin": "呉越言話 · 台州話",
+                    "mc": "中古中國言話",
+                    "jp": "日本言話 · 假名 / 字",
+                    "kr": "韓國言話 · 諺文 / 字",
+                    "vn": "越南言話 · 漢越音"
+                },
+                "expandVariants": "繁簡寫 組隊 顯示",
+                "examplesLabel": "試々",
+                "chipNong": "呉越言話「儂」",
+                "chipSentence": "整句話",
+                "chipSh": "反尋上海話 [hoe]",
+                "chipTz": "反尋台州話 [hie]",
+                "loadingData": "字典數據 加載…",
+                "dataNotFound": "尋 dict_data.js，佢 網頁 勒同樣文件夾。",
+                "recommended": "常日用字· 輸入查",
+                "resultCount": "攏共 {n} 隻字",
+                "pronResultCount": "{label} 反查「{q}」：攏總 {n} 隻字{suffix}",
+                "top300Suffix": "（單顯示 300 ）",
+                "emptyTitle": "尋",
+                "emptyDesc": "查查輸入 ，要試々「繁簡寫 組隊 顯示」。",
+                "loadMore": "多 加入",
+                "groupMcChinese": "中古 ·中國言話",
+                "variantsLabel": "異體 / 繁簡",
+                "wuTags": {
+                    "sh": "上海",
+                    "tz": "台州"
+                },
+                "jpTags": {
+                    "吳": "吳音",
+                    "漢": "漢音",
+                    "唐": "唐音",
+                    "慣": "慣用音",
+                    "他": "個"
+                },
+                "favAdd": "加進生字簿",
+                "favRemove": "生字簿移出",
+                "copyReadings": "全部讀音 複製",
+                "myFavorites": "我個生字簿 · 攏總 {n} 隻字",
+                "toastFavRemoved": "「{char}」勒 生字簿 移出",
+                "toastFavAdded": "「{char}」勒 生字簿 加進",
+                "toastCopySuccess": "「{char}」 全部讀法 複製",
+                "toastCopyFail": "複製 自己手動複製",
+                "noExportData": " 數據",
+                "toastExportCsv": "{n} 條 CSV匯出",
+                "toastExportJson": "{n} 條 JSON匯出",
+                "copyLabels": {
+                    "mc": "中古中國言話",
+                    "pu": "普通話",
+                    "ct": "廣東言話",
+                    "mn": "閩南言話",
+                    "shZh": "呉越上海話",
+                    "shWl": "呉越台州話",
+                    "jp": "日本言話",
+                    "kr": "韓國言話",
+                    "vn": "越南言話"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "中古中國言話",
+                        "note": "切韻 · 廣韻"
+                    },
+                    "pu": {
+                        "name": "普通話",
+                        "note": "拼音"
+                    },
+                    "ct": {
+                        "name": "廣東言話",
+                        "note": "粵拼"
+                    },
+                    "mn": {
+                        "name": "閩南言話",
+                        "note": "臺羅"
+                    },
+                    "wu": {
+                        "name": "吳越言話",
+                        "note": "小字 · 拼音"
+                    },
+                    "jp": {
+                        "name": "日本言話",
+                        "note": "漢字音 · 字"
+                    },
+                    "kr": {
+                        "name": "韓國言話",
+                        "note": "諺文 · 字"
+                    },
+                    "vn": {
+                        "name": "越南言話",
+                        "note": "漢越音"
+                    }
+                }
+            },
+        'en': {
+                "title": "Chinese Phonology Dictionary · MCPDict+",
+                "brandTitle": "MCPDict+ Chinese Phonology",
+                "brandSub": "20,902 Characters · Middle Chinese · Chinese Dialects",
+                "favLabel": "Notebook",
+                "favViewTitle": "View notebook",
+                "themeBtnTitle": "Toggle dark/light theme",
+                "searchPlaceholderChar": "Enter Han characters (supports multiple / phrases)...",
+                "searchPlaceholderPron": "Lookup pronunciation, e.g. han, hoe, hie...",
+                "searchBtn": "Search",
+                "clearBtn": "Clear",
+                "modeChar": "By Character",
+                "modePron": "By Reading",
+                "pronSelectLabel": "Phonology",
+                "pronOptions": {
+                    "pu": "Mandarin · Pinyin",
+                    "ct": "Cantonese · Jyutping",
+                    "mn": "Southern Min · Tâi-lô",
+                    "sh_zaonhe": "Wu · Shanghai",
+                    "sh_uenlin": "Wu · Taizhou",
+                    "mc": "Middle Chinese",
+                    "jp": "Japanese · Kana / Romaji",
+                    "kr": "Korean · Hangul / Romaja",
+                    "vn": "Vietnamese · Sino-Vietnamese"
+                },
+                "expandVariants": "Include Simp / Trad & Variants",
+                "examplesLabel": "Try:",
+                "chipNong": "Wu: \"you\"",
+                "chipSentence": "Phrase",
+                "chipSh": "Lookup Shanghai: hoe",
+                "chipTz": "Lookup Taizhou: hie",
+                "loadingData": "Loading dictionary data...",
+                "dataNotFound": "dict_data.js not found. Please ensure it is in the same directory.",
+                "recommended": "Featured Characters · Type to search instantly",
+                "resultCount": "{n} character(s) found",
+                "pronResultCount": "{label} lookup \"{q}\": {n} character(s){suffix}",
+                "top300Suffix": " (showing first 300)",
+                "emptyTitle": "No matching characters or readings found",
+                "emptyDesc": "Please check your query or enable \"Include Simp / Trad & Variants\".",
+                "loadMore": "Load more... ({current} / {total})",
+                "groupMcChinese": "Middle Chinese & Sinitic",
+                "groupForeign": "Sino-Xenic Readings",
+                "variantsLabel": "Variants / Simp & Trad",
+                "wuTags": {
+                    "sh": "Shanghai",
+                    "tz": "Taizhou"
+                },
+                "jpTags": {
+                    "吳": "Go-on",
+                    "漢": "Kan-on",
+                    "唐": "Tō-on",
+                    "慣": "Kan’yō-on",
+                    "他": "Other"
+                },
+                "favAdd": "Add to notebook",
+                "favRemove": "Remove from notebook",
+                "copyReadings": "Copy all readings",
+                "myFavorites": "My Notebook · {n} character(s)",
+                "toastFavRemoved": "Removed \"{char}\" from notebook",
+                "toastFavAdded": "Added \"{char}\" to notebook",
+                "toastCopySuccess": "Copied all readings for \"{char}\"",
+                "toastCopyFail": "Copy failed, please select manually",
+                "noExportData": "No data to export",
+                "toastExportCsv": "Exported {n} row(s) to CSV",
+                "toastExportJson": "Exported {n} row(s) to JSON",
+                "copyLabels": {
+                    "mc": "Middle Chinese",
+                    "pu": "Mandarin",
+                    "ct": "Cantonese",
+                    "mn": "Southern Min",
+                    "shZh": "Wu (Shanghai)",
+                    "shWl": "Wu (Taizhou)",
+                    "jp": "Japanese",
+                    "kr": "Korean",
+                    "vn": "Vietnamese"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "Middle Chinese",
+                        "note": "Qieyun · Guangyun"
+                    },
+                    "pu": {
+                        "name": "Mandarin",
+                        "note": "Pinyin"
+                    },
+                    "ct": {
+                        "name": "Cantonese",
+                        "note": "Jyutping"
+                    },
+                    "mn": {
+                        "name": "Southern Min",
+                        "note": "Tâi-lô"
+                    },
+                    "wu": {
+                        "name": "Wu / Ng",
+                        "note": "Siauzy · Pinyin"
+                    },
+                    "jp": {
+                        "name": "Japanese",
+                        "note": "Sino-Japanese · Romaji"
+                    },
+                    "kr": {
+                        "name": "Korean",
+                        "note": "Sino-Korean · Romaja"
+                    },
+                    "vn": {
+                        "name": "Vietnamese",
+                        "note": "Sino-Vietnamese"
+                    }
+                }
+            },
+        'ja': {
+                "title": "漢字音典 · MCPDict+",
+                "brandTitle": "漢字音典",
+                "brandSub": "20,902 漢字 · 中古音韻 · 方言音",
+                "favLabel": "単語帳",
+                "favViewTitle": "単語帳を表示",
+                "themeBtnTitle": "テーマ切替",
+                "searchPlaceholderChar": "漢字を入力（複数文字・文章に対応）…",
+                "searchPlaceholderPron": "読みを入力して逆引き検索、例: han, hoe, hie...",
+                "searchBtn": "検索",
+                "clearBtn": "消去",
+                "modeChar": "漢字から検索",
+                "modePron": "読みから逆引き",
+                "pronSelectLabel": "対象音系",
+                "pronOptions": {
+                    "pu": "普通話 · ピンイン",
+                    "ct": "広東語 · 粤拼",
+                    "mn": "閩南語 · 台湾ローマ字",
+                    "sh_zaonhe": "呉語 · 上海方言",
+                    "sh_uenlin": "呉語 · 台州方言",
+                    "mc": "中古漢語",
+                    "jp": "日本語 · 仮名 / ローマ字",
+                    "kr": "韓国語 · ハングル / ローマ字",
+                    "vn": "ベトナム語 · 漢越音"
+                },
+                "expandVariants": "繁簡・異体字も同時に表示",
+                "examplesLabel": "例：",
+                "chipNong": "呉語の「あなた」",
+                "chipSentence": "全文",
+                "chipSh": "上海語 hoe 逆引き",
+                "chipTz": "台州語 hie 逆引き",
+                "loadingData": "辞書データを読み込み中…",
+                "dataNotFound": "dict_data.js が見つかりません。同じディレクトリにあるか確認してください。",
+                "recommended": "おすすめ常用漢字 · 文字入力で即時検索",
+                "resultCount": "全 {n} 字",
+                "pronResultCount": "{label} 「{q}」の逆引き：全 {n} 字{suffix}",
+                "top300Suffix": "（最初の300件のみ表示）",
+                "emptyTitle": "一致する漢字や読みが見つかりませんでした",
+                "emptyDesc": "入力内容を確認するか、「繁簡・異体字も同時に表示」を有効にしてみてください。",
+                "loadMore": "さらに読み込む…（{current} / {total}）",
+                "groupMcChinese": "中古 · 漢語音",
+                "groupForeign": "域外漢字音",
+                "variantsLabel": "異体字 / 繁簡",
+                "wuTags": {
+                    "sh": "上海",
+                    "tz": "台州"
+                },
+                "jpTags": {
+                    "吳": "呉音",
+                    "漢": "漢音",
+                    "唐": "唐音",
+                    "慣": "慣用音",
+                    "他": "その他"
+                },
+                "favAdd": "単語帳に追加",
+                "favRemove": "単語帳から削除",
+                "copyReadings": "すべての読みをコピー",
+                "myFavorites": "マイ単語帳 · 全 {n} 字",
+                "toastFavRemoved": "「{char}」を単語帳から削除しました",
+                "toastFavAdded": "「{char}」を単語帳に追加しました",
+                "toastCopySuccess": "「{char}」のすべての読みをコピーしました",
+                "toastCopyFail": "コピーに失敗しました。手動で選択してください",
+                "noExportData": "エクスポート可能なデータがありません",
+                "toastExportCsv": "{n} 件のデータをCSVで出力しました",
+                "toastExportJson": "{n} 件のデータをJSONで出力しました",
+                "copyLabels": {
+                    "mc": "中古漢語",
+                    "pu": "普通話",
+                    "ct": "広東語",
+                    "mn": "閩南語",
+                    "shZh": "呉語·上海",
+                    "shWl": "呉語·台州",
+                    "jp": "日本語",
+                    "kr": "韓国語",
+                    "vn": "ベトナム語"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "中古漢語",
+                        "note": "切韻 · 広韻"
+                    },
+                    "pu": {
+                        "name": "普通話",
+                        "note": "ピンイン"
+                    },
+                    "ct": {
+                        "name": "広東語",
+                        "note": "粤拼"
+                    },
+                    "mn": {
+                        "name": "閩南語",
+                        "note": "台湾ローマ字"
+                    },
+                    "wu": {
+                        "name": "呉語",
+                        "note": "小字 · 拼音"
+                    },
+                    "jp": {
+                        "name": "日本語",
+                        "note": "漢字音 · ローマ字"
+                    },
+                    "kr": {
+                        "name": "韓国語",
+                        "note": "ハングル · ローマ字"
+                    },
+                    "vn": {
+                        "name": "ベトナム語",
+                        "note": "漢越音"
+                    }
+                }
+            },
+        'ko': {
+                "title": "한자음전 · MCPDict+",
+                "brandTitle": "한자음전",
+                "brandSub": "20,902 한자 · 중고음운 · 방언음",
+                "favLabel": "단어장",
+                "favViewTitle": "단어장 보기",
+                "themeBtnTitle": "다크 모드 전환",
+                "searchPlaceholderChar": "한자 입력 (여러 글자 / 문장 지원)...",
+                "searchPlaceholderPron": "발음으로 역조회 검색, 예: han, hoe, hie...",
+                "searchBtn": "검색",
+                "clearBtn": "지우기",
+                "modeChar": "한자로 검색",
+                "modePron": "발음으로 역조회",
+                "pronSelectLabel": "대상 음계",
+                "pronOptions": {
+                    "pu": "표준중국어(보통화) · 병음",
+                    "ct": "광동어 · 월병",
+                    "mn": "민남어 · 타이라",
+                    "sh_zaonhe": "오어 · 상하이 방언",
+                    "sh_uenlin": "오어 · 타이저우 방언",
+                    "mc": "중고한어 (중고음)",
+                    "jp": "일본어 · 가나 / 로마자",
+                    "kr": "한국어 · 한글 / 로마자",
+                    "vn": "베트남어 · 한월음"
+                },
+                "expandVariants": "번체·간체 / 이체자 함께 표시",
+                "examplesLabel": "예시:",
+                "chipNong": "오어 '당신'",
+                "chipSentence": "전문",
+                "chipSh": "상하이어 hoe 역조회",
+                "chipTz": "타이저우어 hie 역조회",
+                "loadingData": "사전 데이터를 불러오는 중...",
+                "dataNotFound": "dict_data.js를 찾을 수 없습니다. 동일한 디렉터리에 있는지 확인하십시오.",
+                "recommended": "추천 상용한자 · 입력 즉시 실시간 검색",
+                "resultCount": "총 {n}개 문자",
+                "pronResultCount": "{label} '{q}' 역조회: 총 {n}개 문자{suffix}",
+                "top300Suffix": " (상위 300개만 표시)",
+                "emptyTitle": "일치하는 한자 또는 독음을 찾을 수 없습니다",
+                "emptyDesc": "입력 내용을 확인하거나 '번체·간체 / 이체자 함께 표시'를 켜보세요.",
+                "loadMore": "더 보기... ({current} / {total})",
+                "groupMcChinese": "중고 · 중국 방언음",
+                "groupForeign": "역외 한자음",
+                "variantsLabel": "이체자 / 번·간체",
+                "wuTags": {
+                    "sh": "상하이",
+                    "tz": "타이저우"
+                },
+                "jpTags": {
+                    "吳": "오음",
+                    "漢": "한음",
+                    "唐": "당음",
+                    "慣": "관용음",
+                    "他": "기타"
+                },
+                "favAdd": "단어장에 추가",
+                "favRemove": "단어장에서 제거",
+                "copyReadings": "모든 발음 복사",
+                "myFavorites": "내 단어장 · 총 {n}개 문자",
+                "toastFavRemoved": "' {char} '을(를) 단어장에서 삭제했습니다",
+                "toastFavAdded": "' {char} '을(를) 단어장에 추가했습니다",
+                "toastCopySuccess": "' {char} '의 모든 발음을 복사했습니다",
+                "toastCopyFail": "복사 실패. 직접 선택해 복사해주세요",
+                "noExportData": "내보낼 데이터가 없습니다",
+                "toastExportCsv": "{n}건의 데이터를 CSV로 내보냈습니다",
+                "toastExportJson": "{n}건의 데이터를 JSON으로 내보냈습니다",
+                "copyLabels": {
+                    "mc": "중고한어",
+                    "pu": "보통화",
+                    "ct": "광동어",
+                    "mn": "민남어",
+                    "shZh": "오어·상하이",
+                    "shWl": "오어·타이저우",
+                    "jp": "일본어",
+                    "kr": "한국어",
+                    "vn": "베트남어"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "중고한어",
+                        "note": "절운 · 광운"
+                    },
+                    "pu": {
+                        "name": "표준중국어",
+                        "note": "병음"
+                    },
+                    "ct": {
+                        "name": "광동어",
+                        "note": "월병"
+                    },
+                    "mn": {
+                        "name": "민남어",
+                        "note": "타이라"
+                    },
+                    "wu": {
+                        "name": "오어",
+                        "note": "소자 · 병음"
+                    },
+                    "jp": {
+                        "name": "일본어",
+                        "note": "한자음 · 로마자"
+                    },
+                    "kr": {
+                        "name": "한국어",
+                        "note": "한글 · 로마자"
+                    },
+                    "vn": {
+                        "name": "베트남어",
+                        "note": "한월음"
+                    }
+                }
+            },
+        'vi': {
+                "title": "Hán Ngữ Âm Điển · MCPDict+",
+                "brandTitle": "Hán Ngữ Âm Điển",
+                "brandSub": "20,902 Hán Tự · Trung Cổ Âm · Phương Ngôn",
+                "favLabel": "Sổ từ",
+                "favViewTitle": "Xem sổ từ",
+                "themeBtnTitle": "Chuyển đổi sáng/tối",
+                "searchPlaceholderChar": "Nhập chữ Hán (hỗ trợ nhiều chữ / đoạn văn)...",
+                "searchPlaceholderPron": "Tra ngược theo phát âm, ví dụ: han, hoe, hie...",
+                "searchBtn": "Tra cứu",
+                "clearBtn": "Xóa",
+                "modeChar": "Tra theo chữ Hán",
+                "modePron": "Tra ngược theo âm",
+                "pronSelectLabel": "Hệ ngữ âm",
+                "pronOptions": {
+                    "pu": "Quan thoại · Bính âm",
+                    "ct": "Quảng Đông · Việt bính",
+                    "mn": "Tiếng Mân Nam · Tâi-lô",
+                    "sh_zaonhe": "Ngô ngữ · Thượng Hải",
+                    "sh_uenlin": "Ngô ngữ · Thai Châu",
+                    "mc": "Hán ngữ Trung Cổ",
+                    "jp": "Tiếng Nhật · Kana / Romaji",
+                    "kr": "Tiếng Hàn · Hangul / Romaja",
+                    "vn": "Tiếng Việt · Âm Hán Việt"
+                },
+                "expandVariants": "Hiển thị đồng thời Phồn / Giản / Dị thể",
+                "examplesLabel": "Thử:",
+                "chipNong": "Tiếng Ngô: \"bạn\"",
+                "chipSentence": "Cả câu",
+                "chipSh": "Tra Thượng Hải: hoe",
+                "chipTz": "Tra Thai Châu: hie",
+                "loadingData": "Đang tải dữ liệu từ điển...",
+                "dataNotFound": "Không tìm thấy dict_data.js, vui lòng kiểm tra xem tệp có cùng thư mục không.",
+                "recommended": "Chữ thường dùng · Nhập chữ để tra cứu tức thì",
+                "resultCount": "Tổng cộng {n} chữ",
+                "pronResultCount": "{label} tra ngược \"{q}\": {n} chữ{suffix}",
+                "top300Suffix": " (chỉ hiển thị 300 kết quả đầu)",
+                "emptyTitle": "Không tìm thấy chữ Hán hoặc phát âm phù hợp",
+                "emptyDesc": "Vui lòng kiểm tra lại hoặc thử bật \"Hiển thị đồng thời Phồn / Giản / Dị thể\".",
+                "loadMore": "Tải thêm... ({current} / {total})",
+                "groupMcChinese": "Trung Cổ & Phương ngữ Hán",
+                "groupForeign": "Âm Hán ngoại biên",
+                "variantsLabel": "Dị thể / Phồn - Giản",
+                "wuTags": {
+                    "sh": "Thượng Hải",
+                    "tz": "Thai Châu"
+                },
+                "jpTags": {
+                    "吳": "Ngô âm",
+                    "漢": "Hán âm",
+                    "唐": "Đường âm",
+                    "慣": "Quán dụng âm",
+                    "他": "Khác"
+                },
+                "favAdd": "Thêm vào sổ từ",
+                "favRemove": "Xóa khỏi sổ từ",
+                "copyReadings": "Sao chép toàn bộ âm đọc",
+                "myFavorites": "Sổ từ của tôi · Tổng {n} chữ",
+                "toastFavRemoved": "Đã xóa \"{char}\" khỏi sổ từ",
+                "toastFavAdded": "Đã thêm \"{char}\" vào sổ từ",
+                "toastCopySuccess": "Đã sao chép toàn bộ phát âm của \"{char}\"",
+                "toastCopyFail": "Sao chép thất bại, vui lòng chọn thủ công",
+                "noExportData": "Không có dữ liệu để xuất",
+                "toastExportCsv": "Đã xuất {n} bản ghi CSV",
+                "toastExportJson": "Đã xuất {n} bản ghi JSON",
+                "copyLabels": {
+                    "mc": "Hán ngữ Trung Cổ",
+                    "pu": "Quan thoại",
+                    "ct": "Quảng Đông",
+                    "mn": "Tiếng Mân Nam",
+                    "shZh": "Ngô ngữ (Thượng Hải)",
+                    "shWl": "Ngô ngữ (Thai Châu)",
+                    "jp": "Tiếng Nhật",
+                    "kr": "Tiếng Hàn",
+                    "vn": "Tiếng Việt"
+                },
+                "langs": {
+                    "mc": {
+                        "name": "Hán Trung Cổ",
+                        "note": "Thiết Vận · Quảng Vận"
+                    },
+                    "pu": {
+                        "name": "Quan thoại",
+                        "note": "Bính âm"
+                    },
+                    "ct": {
+                        "name": "Quảng Đông",
+                        "note": "Việt bính"
+                    },
+                    "mn": {
+                        "name": "Tiếng Mân Nam",
+                        "note": "Tâi-lô"
+                    },
+                    "wu": {
+                        "name": "Tiếng Ngô",
+                        "note": "Tiểu tự · Bính âm"
+                    },
+                    "jp": {
+                        "name": "Tiếng Nhật",
+                        "note": "Hán tự · Romaji"
+                    },
+                    "kr": {
+                        "name": "Tiếng Hàn",
+                        "note": "Hangul · Romaja"
+                    },
+                    "vn": {
+                        "name": "Tiếng Việt",
+                        "note": "Âm Hán Việt"
+                    }
+                }
+            },
+    };
+
+        // ───── State ─────
+        let currentLang = 'zh-Hant';
+        let searchMode = 'char';
+        let currentResults = [];
+        let displayedCount = 0;
+        const PAGE_SIZE = 40;
+        let isFavoritesView = false;
+        let favorites = new Set();
+
+        try {
+            const saved = localStorage.getItem('mcp_favorites');
+            if (saved) favorites = new Set(JSON.parse(saved));
+        } catch (e) {}
+
+        const $ = (id) => document.getElementById(id);
+        const icon = (name) => `<svg class="i"><use href="#i-${name}"/></svg>`;
+        const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        function updateFavBadge() { $('fav-count-badge').textContent = favorites.size; }
+        updateFavBadge();
+
+        // ───── Theme ─────
+        function applyTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            $('theme-icon').innerHTML = `<use href="#i-${t === 'dark' ? 'sun' : 'moon'}"/>`;
+        }
+        function initTheme() {
+            let t = null;
+            try { t = localStorage.getItem('mcp_theme'); } catch (e) {}
+            applyTheme(t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        }
+        function toggleTheme() {
+            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem('mcp_theme', next); } catch (e) {}
+        }
+        initTheme();
+
+        // ───── Language Switcher ─────
+        function getInitialLang() {
+            try {
+                const saved = localStorage.getItem('mcp_lang');
+                if (saved && I18N[saved]) return saved;
+            } catch (e) {}
+            const navLangs = navigator.languages || [navigator.language || ''];
+            for (const l of navLangs) {
+                const lower = (l || '').toLowerCase();
+                if (lower.startsWith('zh-hk') || lower.startsWith('zh-mo') || lower.startsWith('yue')) return 'yue';
+                if (lower.startsWith('nan') || lower.startsWith('zh-min-nan')) return 'nan';
+                if (lower.startsWith('wuu')) return 'wuu';
+                if (lower.startsWith('zh-cn') || lower.startsWith('zh-sg') || lower.startsWith('zh-hans')) return 'zh-Hans';
+                if (lower.startsWith('zh')) return 'zh-Hant';
+                if (lower.startsWith('ja')) return 'ja';
+                if (lower.startsWith('ko')) return 'ko';
+                if (lower.startsWith('vi')) return 'vi';
+                if (lower.startsWith('en')) return 'en';
+            }
+            return 'zh-Hant';
+        }
+
+        function changeLanguage(lang) {
+            if (!I18N[lang]) lang = 'zh-Hant';
+            currentLang = lang;
+            try { localStorage.setItem('mcp_lang', lang); } catch (e) {}
+            document.documentElement.lang = lang;
+            $('lang-select').value = lang;
+
+            const t = I18N[lang];
+            document.title = t.title;
+            $('brand-title').innerHTML = `${t.brandTitle}<em>MCPDict+</em>`;
+            $('brand-sub').textContent = t.brandSub;
+            $('fav-btn-label').textContent = t.favLabel;
+            $('fav-toggle-btn').title = t.favViewTitle;
+            $('theme-btn').title = t.themeBtnTitle;
+
+            $('search-btn').textContent = t.searchBtn;
+            $('clear-btn').setAttribute('aria-label', t.clearBtn);
+            $('mode-char').textContent = t.modeChar;
+            $('mode-pron').textContent = t.modePron;
+            $('pron-select-label').textContent = t.pronSelectLabel;
+            $('expand-variants-label').textContent = t.expandVariants;
+
+            $('examples-label').textContent = t.examplesLabel;
+            $('chip-nong-tag').textContent = t.chipNong;
+            $('chip-sentence-tag').textContent = t.chipSentence;
+            $('chip-sh-text').textContent = t.chipSh;
+            $('chip-tz-text').textContent = t.chipTz;
+            searchInput.placeholder = searchMode === 'char' ? t.searchPlaceholderChar : t.searchPlaceholderPron;
+
+            const pronSel = $('pron-lang-select');
+            for (const opt of pronSel.options) {
+                if (t.pronOptions[opt.value]) opt.textContent = t.pronOptions[opt.value];
+            }
+
+            if (isFavoritesView) {
+                renderFavorites();
+            } else {
+                triggerSearch();
+            }
+        }
+
+        // ───── Search input ─────
+        const searchInput = $('search-input');
+        const clearBtn = $('clear-btn');
+
+        searchInput.addEventListener('input', () => {
+            clearBtn.style.display = searchInput.value ? 'grid' : 'none';
+            triggerSearchDebounced();
+        });
+        searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') triggerSearch(); });
+
+        let debounceTimer = null;
+        function triggerSearchDebounced() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(triggerSearch, 120);
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            clearBtn.style.display = 'none';
+            searchInput.focus();
+            triggerSearch();
+        }
+
+        function setSearchMode(mode) {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            searchMode = mode;
+            $('mode-char').classList.toggle('active', mode === 'char');
+            $('mode-pron').classList.toggle('active', mode === 'pron');
+            $('pron-select-wrapper').style.display = mode === 'pron' ? 'flex' : 'none';
+            searchInput.placeholder = mode === 'char' ? t.searchPlaceholderChar : t.searchPlaceholderPron;
+            searchInput.focus();
+            triggerSearch();
+        }
+
+        function searchExample(text) {
+            setSearchMode('char');
+            searchInput.value = text;
+            clearBtn.style.display = 'grid';
+            triggerSearch();
+        }
+        function searchExamplePron(lang, val) {
+            setSearchMode('pron');
+            $('pron-lang-select').value = lang;
+            searchInput.value = val;
+            clearBtn.style.display = 'grid';
+            triggerSearch();
+        }
+
+        // ───── Data index ─────
+        // Row schema: 0 char, 1 unicode, 2 mc, 3 pu, 4 ct, 5 wu-shanghai, 6 wu-taizhou,
+        // 7 mn, 8 kr, 9 vn, 10 jp, 11 variants
+        const charMap = new Map();
+        if (window.MCP_DATA && Array.isArray(window.MCP_DATA)) {
+            for (const row of window.MCP_DATA) charMap.set(row[0], row);
+        } else {
+            const t = I18N[getInitialLang()] || I18N['zh-Hant'];
+            $('results-count-text').textContent = t.dataNotFound;
+        }
+
+        // ───── Search ─────
+        function triggerSearch() {
+            if (isFavoritesView) { renderFavorites(); return; }
+            if (!window.MCP_DATA) return;
+
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const query = searchInput.value.trim();
+            const expand = $('expand-variants').checked;
+
+            if (!query) {
+                displayResults(window.MCP_DATA.slice(0, 15), t.recommended);
+                return;
+            }
+
+            if (searchMode === 'char') {
+                const seen = new Set();
+                const rows = [];
+                for (const ch of Array.from(query.replace(/\s+/g, ''))) {
+                    if (!charMap.has(ch)) continue;
+                    if (!seen.has(ch)) { seen.add(ch); rows.push(charMap.get(ch)); }
+                    if (expand) {
+                        const vs = charMap.get(ch)[11];
+                        if (vs) for (const v of vs.split(',').map(s => s.trim())) {
+                            if (v && charMap.has(v) && !seen.has(v)) { seen.add(v); rows.push(charMap.get(v)); }
+                        }
+                    }
+                }
+                if (rows.length === 0 && /^[0-9a-fA-F]{4,5}$/.test(query)) {
+                    const u = query.toUpperCase();
+                    const hit = window.MCP_DATA.find(r => r[1] === u);
+                    if (hit) rows.push(hit);
+                }
+                displayResults(rows, t.resultCount.replace('{n}', rows.length));
+            } else {
+                const lang = $('pron-lang-select').value;
+                const col = { sh_zaonhe: 5, sh_uenlin: 6, pu: 3, ct: 4, mc: 2, mn: 7, kr: 8, vn: 9, jp: 10 }[lang] || 3;
+                const q = query.toLowerCase();
+                const rows = [];
+                for (const row of window.MCP_DATA) {
+                    const val = (row[col] || '').toLowerCase();
+                    if (!val) continue;
+                    if (val.split(/[,/|\s]+/).some(p => p.includes(q))) {
+                        rows.push(row);
+                        if (rows.length >= 300) break;
+                    }
+                }
+                const label = $('pron-lang-select').selectedOptions[0].text;
+                const suffix = rows.length >= 300 ? t.top300Suffix : '';
+                const summary = t.pronResultCount
+                    .replace('{label}', label)
+                    .replace('{q}', query)
+                    .replace('{n}', rows.length)
+                    .replace('{suffix}', suffix);
+                displayResults(rows, summary);
+            }
+        }
+
+        function displayResults(rows, summary) {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            currentResults = rows;
+            displayedCount = 0;
+            $('results-count-text').textContent = summary;
+            const box = $('results-list');
+            box.innerHTML = '';
+
+            if (!rows || rows.length === 0) {
+                box.innerHTML = `
+                    <div class="empty-state">
+                        ${icon('search')}
+                        <h3>${t.emptyTitle}</h3>
+                        <p style="margin-top:6px;font-size:.88rem">${t.emptyDesc}</p>
+                    </div>`;
+                $('load-more-btn').style.display = 'none';
+                return;
+            }
+            loadMore();
+        }
+
+        function loadMore() {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const box = $('results-list');
+            const end = Math.min(displayedCount + PAGE_SIZE, currentResults.length);
+            const frag = document.createDocumentFragment();
+            for (let i = displayedCount; i < end; i++) frag.appendChild(createCard(currentResults[i]));
+            box.appendChild(frag);
+            displayedCount = end;
+
+            const btn = $('load-more-btn');
+            if (displayedCount < currentResults.length) {
+                btn.style.display = 'block';
+                btn.textContent = t.loadMore.replace('{current}', displayedCount).replace('{total}', currentResults.length);
+            } else {
+                btn.style.display = 'none';
+            }
+        }
+
+        // ───── Card rendering ─────
+        const LANG_COLORS = {
+            mc: 'var(--c-mc)',
+            pu: 'var(--c-pu)',
+            ct: 'var(--c-ct)',
+            mn: 'var(--c-mn)',
+            wu: 'var(--c-wu)',
+            jp: 'var(--c-jp)',
+            kr: 'var(--c-kr)',
+            vn: 'var(--c-vn)'
+        };
+
+        // Icon glyphs are language-independent: they are NOT part of the I18N tables.
+        const LANG_ICONS = { mc: '古', pu: '普', ct: '粵', mn: '閩', wu: '吳', jp: '日', kr: '韓', vn: '越' };
+
+        function langHead(key) {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const L = t.langs[key];
+            return `<div class="lang-head"><span class="ico" aria-hidden="true">${LANG_ICONS[key]}</span><span class="lang-name">${L.name}</span>${L.note ? `<span class="lang-note">${L.note}</span>` : ''}</div>`;
+        }
+        function langBox(key, body, cls = '') {
+            return `<div class="lang ${cls}" style="--c:${LANG_COLORS[key]}">${langHead(key)}${body}</div>`;
+        }
+        function valsHtml(str, mono) {
+            if (!str) return `<div class="vals"><span class="val empty">—</span></div>`;
+            const parts = str.split(/,\s*/).filter(Boolean);
+            return `<div class="vals">${parts.map(p => {
+                let safe = escapeHtml(p);
+                safe = safe.replace(/\(([^)]+)\)/g, '<small class="romaji">($1)</small>');
+                return `<span class="val${mono ? ' mono' : ''}">${safe}</span>`;
+            }).join('')}</div>`;
+        }
+        function subRows(pairs) {
+            const rows = pairs.filter(([, v]) => v);
+            if (!rows.length) return `<div class="vals"><span class="val empty">—</span></div>`;
+            return `<div class="subs">${rows.map(([tag, v]) =>
+                `<div class="sub"><span class="sub-tag">${tag}</span>${v}</div>`).join('')}</div>`;
+        }
+
+        function mcHtml(str) {
+            if (!str) return `<div class="vals"><span class="val empty">—</span></div>`;
+            const items = [...str.matchAll(/([^\s(),]+)\s*\(([^)]*)\)/g)];
+            if (!items.length) return valsHtml(str, true);
+            return `<div class="mc-list">${items.map(m =>
+                `<div class="mc-item"><span class="val">${escapeHtml(m[1])}</span><span class="gloss">${escapeHtml(m[2])}</span></div>`).join('')}</div>`;
+        }
+
+        function jpHtml(str) {
+            if (!str) return `<div class="vals"><span class="val empty">—</span></div>`;
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const pairs = str.split(/\s*\|\s*/).map(seg => {
+                const m = seg.match(/^([^:]+):(.*)$/);
+                return m ? [t.jpTags[m[1]] || m[1], valsHtml(m[2])]
+                         : ['', valsHtml(seg)];
+            });
+            return subRows(pairs);
+        }
+
+        function createCard(row) {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const [char, unicode, mc, pu, ct, shZh, shWl, mn, kr, vn, jp, variants] = row;
+            const isFav = favorites.has(char);
+            const safeChar = escapeHtml(char);
+
+            let variantsHtml = '';
+            if (variants) {
+                const list = variants.split(',').map(s => s.trim()).filter(Boolean);
+                variantsHtml = `<div class="variants"><span>${t.variantsLabel}</span>${list.map(v =>
+                    `<a href="javascript:void(0)" class="pill" onclick="searchExample('${escapeHtml(v)}')">${escapeHtml(v)}</a>`).join('')}</div>`;
+            }
+
+            const wuBody = subRows([
+                [t.wuTags.sh, shZh ? wuHtml(shZh) : ''],
+                [t.wuTags.tz, shWl ? wuHtml(shWl) : '']
+            ]);
+
+            const card = document.createElement('article');
+            card.className = 'card';
+            card.id = `char-node-${char}`;
+            card.innerHTML = `
+                <div class="glyph-panel">
+                    <div class="glyph">${safeChar}</div>
+                    <div class="ucode">U+${unicode}</div>
+                    <div class="glyph-actions">
+                        <button class="mini fav-btn ${isFav ? 'fav' : ''}" title="${isFav ? t.favRemove : t.favAdd}" onclick="toggleFavorite('${safeChar}')">${icon('star')}</button>
+                        <button class="mini" title="${t.copyReadings}" onclick="copyCardData('${safeChar}')">${icon('copy')}</button>
+                    </div>
+                </div>
+
+                <div class="details">
+                    <div class="grid">
+                        ${langBox('mc', mcHtml(mc), 'wide')}
+                        ${langBox('pu', valsHtml(pu))}
+                        ${langBox('ct', valsHtml(ct, true))}
+                        ${langBox('mn', valsHtml(mn, true))}
+                        ${langBox('wu', wuBody)}
+                        ${langBox('jp', jpHtml(jp))}
+                        ${langBox('kr', valsHtml(kr))}
+                        ${langBox('vn', valsHtml(vn))}
+                    </div>
+                    ${variantsHtml}
+                </div>`;
+            return card;
+        }
+
+        
+        function formatWuReading(rawStr) {
+            if (!rawStr) return '';
+            const parts = rawStr.split(/,\s*/).filter(Boolean);
+            return parts.map(p => {
+                let clean = p.replace(/\([^)]*\)/g, '').trim();
+                const sz = window.SIAUZY ? SIAUZY.get(clean) : '';
+                return sz ? `${sz} (${clean})` : clean;
+            }).join(', ');
+        }
+
+        function wuHtml(str) {
+            if (!str) return `<div class="vals"><span class="val empty">—</span></div>`;
+            const formatted = formatWuReading(str);
+            const parts = formatted.split(/,\s*/).filter(Boolean);
+            return `<div class="vals">${parts.map(p => {
+                let safe = escapeHtml(p);
+                safe = safe.replace(/\(([^)]+)\)/g, '<small class="romaji">($1)</small>');
+                safe = safe.replace(/([\uF000-\uF8FF]+)/g, '<span class="siauzy-font">$1</span>');
+                return `<span class="val mono">${safe}</span>`;
+            }).join('')}</div>`;
+        }
+
+        // ───── Favorites / copy / toast ─────
+        function toggleFavorite(char) {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            if (favorites.has(char)) {
+                favorites.delete(char);
+                showToast(t.toastFavRemoved.replace('{char}', char));
+            } else {
+                favorites.add(char);
+                showToast(t.toastFavAdded.replace('{char}', char));
+            }
+            try { localStorage.setItem('mcp_favorites', JSON.stringify([...favorites])); } catch (e) {}
+            updateFavBadge();
+
+            const btn = document.querySelector(`[id="char-node-${char}"] .fav-btn`);
+            if (btn) {
+                const on = favorites.has(char);
+                btn.classList.toggle('fav', on);
+                btn.title = on ? t.favRemove : t.favAdd;
+            }
+            if (isFavoritesView) renderFavorites();
+        }
+
+        function toggleFavoritesView() {
+            isFavoritesView = !isFavoritesView;
+            $('fav-toggle-btn').classList.toggle('on', isFavoritesView);
+            if (isFavoritesView) renderFavorites(); else triggerSearch();
+        }
+
+        function renderFavorites() {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const rows = [...favorites].filter(ch => charMap.has(ch)).map(ch => charMap.get(ch));
+            displayResults(rows, t.myFavorites.replace('{n}', rows.length));
+        }
+
+        function copyCardData(char) {
+            const r = charMap.get(char);
+            if (!r) return;
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            const L = t.copyLabels;
+            const text = `【${r[0]}】U+${r[1]}\n` +
+                `${L.mc}: ${r[2] || '—'}\n` +
+                `${L.pu}: ${r[3] || '—'}\n` +
+                `${L.ct}: ${r[4] || '—'}\n` +
+                `${L.mn}: ${r[7] || '—'}\n` +
+                `${L.shZh}: ${formatWuReading(r[5]) || '—'}\n` +
+                `${L.shWl}: ${formatWuReading(r[6]) || '—'}\n` +
+                `${L.jp}: ${r[10] || '—'}\n` +
+                `${L.kr}: ${r[8] || '—'}\n` +
+                `${L.vn}: ${r[9] || '—'}`;
+            navigator.clipboard.writeText(text)
+                .then(() => showToast(t.toastCopySuccess.replace('{char}', char)))
+                .catch(() => showToast(t.toastCopyFail));
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = $('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+        }
+
+        // ───── Export ─────
+        function download(blob, name) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = name; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportCurrentCSV() {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            if (!currentResults.length) { showToast(t.noExportData); return; }
+            const headers = ['漢字', 'Unicode', '中古音', '普通話', '粵語', '吳語上海(小字+拼音)', '吳語台州(小字+拼音)', '閩南語', '韓語(帶羅馬字)', '越南語', '日語(帶羅馬字)', '異體字'];
+            const lines = [headers.join(',')];
+            for (const r of currentResults) {
+                const row = [...r];
+                row[5] = formatWuReading(r[5]);
+                row[6] = formatWuReading(r[6]);
+                lines.push(row.map(c => `"${(c || '').toString().replace(/"/g, '""')}"`).join(','));
+            }
+            download(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), `mcpdict_export_${Date.now()}.csv`);
+            showToast(t.toastExportCsv.replace('{n}', currentResults.length));
+        }
+
+        function exportCurrentJSON() {
+            const t = I18N[currentLang] || I18N['zh-Hant'];
+            if (!currentResults.length) { showToast(t.noExportData); return; }
+            const list = currentResults.map(r => ({
+                char: r[0], unicode: r[1], mc: r[2], mandarin: r[3], cantonese: r[4],
+                wu_shanghai: formatWuReading(r[5]), wu_taizhou: formatWuReading(r[6]), minnan: r[7],
+                korean: r[8], vietnamese: r[9], japanese: r[10], variants: r[11]
+            }));
+            download(new Blob([JSON.stringify(list, null, 2)], { type: 'application/json;charset=utf-8;' }), `mcpdict_export_${Date.now()}.json`);
+            showToast(t.toastExportJson.replace('{n}', currentResults.length));
+        }
+
+        // ───── Boot ─────
+        const initialLang = getInitialLang();
+        changeLanguage(initialLang);
+        if (window.MCP_DATA) searchExample('漢');
+    </script>
+</body>
+</html>

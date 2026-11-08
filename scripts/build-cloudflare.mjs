@@ -33,7 +33,7 @@ const files = [
   "sitemap.xml",
 ];
 
-const directories = ["vendor", "img", "sound", "subtypes", "zh", "en", "ja"];
+const directories = ["vendor", "img", "sound", "subtypes", "zh", "en", "ja", "mcpdict"];
 
 await buildSubtypes();
 await buildLandingCopy();
@@ -55,6 +55,7 @@ for (const file of files) {
 for (const directory of directories) {
   await cp(resolve(projectRoot, directory), resolve(outputDirectory, directory), {
     recursive: true,
+    filter: (src) => !src.endsWith(".db") && !src.includes("__pycache__"),
   });
 }
 
