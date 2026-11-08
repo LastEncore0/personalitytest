@@ -20,6 +20,7 @@
     "@vue/compiler-sfc": "^3.0.0-beta.1",
     "eslint": "^7.32.0",
     "eslint-plugin-vue": "^8.0.3",
-    "vue-cli-plugin-vue-next": "~0.1.4"
+    "vue-cli-plugin-vue-next": "~0.1.4",
+    "wrangler": "^4.158.0"
   }
 }
