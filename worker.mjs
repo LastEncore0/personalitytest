@@ -10,8 +10,13 @@ export default {
       return Response.redirect('https://zerostudio.cc/personality' + url.pathname + url.search, 301);
     }
     // Route /dict and /mcpdict as independent subpaths
-    if (url.pathname === '/dict' || url.pathname === '/dict/') {
-      return Response.redirect(new URL('/mcpdict/' + url.search, url).toString(), 301);
+    if (url.pathname === '/personality/mcpdict' || url.pathname === '/personality/mcpdict/' || url.pathname.startsWith('/personality/mcpdict/')) {
+      const rest = url.pathname.replace(/^\/personality\/mcpdict\/?/, '');
+      return Response.redirect(new URL('/mcpdict/' + (rest ? rest : '') + url.search, url).toString(), 301);
+    }
+    if (url.pathname === '/dict' || url.pathname === '/dict/' || url.pathname.startsWith('/dict/')) {
+      const rest = url.pathname.replace(/^\/dict\/?/, '');
+      return Response.redirect(new URL('/mcpdict/' + (rest ? rest : '') + url.search, url).toString(), 301);
     }
     if (url.pathname === '/mcpdict') {
       return Response.redirect(new URL('/mcpdict/' + url.search, url).toString(), 301);
