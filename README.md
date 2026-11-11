@@ -4,7 +4,7 @@ Historical writing drafts and the completed implementation brief are preserved i
 
 Personality Atlas combines a browser-based Jungian functions test, an Enneagram test and standalone reading pages.
 
-[Jungian functions and Enneagram tests](https://zerostudio.cc/personality/?lang=en) · [27 Enneagram subtypes](https://zerostudio.cc/personality/en/subtypes/index.html) · [Theory guide](https://zerostudio.cc/personality/en/theory.html) · [Zero Studio](https://zerostudio.cc/en/)
+[Jungian functions and Enneagram tests](https://zerostudio.cc/personality/en/) · [27 Enneagram subtypes](https://zerostudio.cc/personality/en/subtypes/) · [Theory guide](https://zerostudio.cc/personality/en/theory.html) · [Zero Studio](https://zerostudio.cc/en/)
 
 Theory pages include a localized key-points section and concise answers that distinguish the site's interpretive mapping from validated findings. All article footers offer language-aware links back to the studio and its map tools. `docs/seo-roadmap.json` records keyword hypotheses, the subdomain decision and the remaining Search Console checks; keyword search volumes and indexing are not assumed.
 
@@ -12,7 +12,7 @@ Content is available without completing a test:
 
 - `/theory.html`: Traditional Chinese theory guide; `/zh/theory.html`, `/en/theory.html`, `/ja/theory.html` provide Simplified Chinese, English and Japanese.
 - `/jung-functions.html`: Traditional Chinese Jungian cognitive functions deep essay; `/zh/jung-functions.html`, `/en/jung-functions.html`, `/ja/jung-functions.html` provide Simplified Chinese, English and Japanese.
-- `/subtypes/index.html`: overview and links to all 27 instinctual subtypes.
+- `/subtypes/`: overview and links to all 27 instinctual subtypes.
 - `/subtypes/{sp,so,sx}{1..9}.html`: full subtype articles with related reading. Overview and subtype paths also have `/zh`, `/en` and `/ja` versions.
 
 All 120 article pages have a language switch preserving the article, reciprocal `hreflang`, their own canonical URL, localized metadata and structured data. The sitemap contains 124 URLs, including four homepage locales. Homepage and result links follow the selected language.
@@ -35,6 +35,6 @@ This integration does not claim AdSense approval. Privacy, about and contact pag
 
 Homepage text is generated from vuei18n.js into landing-copy.mjs and rendered by the Worker alongside localized JSON-LD. Static text remains visible if JavaScript is disabled; Vue updates it through the copy directive after mounting. Production Vue runtimes are pinned under vendor/ and loaded with defer; jQuery is unused and excluded.
 
-Homepage x-default uses the canonical English URL. The bare root canonicalises to ?lang=zh and is intentionally excluded from the sitemap. Legacy /index.html preserves queries through a 301 redirect; explicit _redirects rules cover extension-less article URLs.
+Homepage x-default uses the canonical English URL. The root is the Traditional Chinese canonical. The Cloudflare build emits all four homepages and 120 translated articles as static HTML. Legacy language queries and alternate path spellings redirect to the corresponding canonical path and preserve assessment state.
 
 Sitemap lastmod and Article dateModified come from the last source commit date (clean files) or source modification time (uncommitted files), including theory and character dependencies. Rebuilding generated output alone does not refresh dates. The 1200 × 675 PNG social image is an original diagram; its editable source is scripts/social-preview.html. Keep the PNG in sync with that source when changing the design.

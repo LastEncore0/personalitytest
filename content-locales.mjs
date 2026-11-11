@@ -12,6 +12,15 @@ export function articlePath(locale, path = '/theory.html') {
 export const homePath = locale => articlePath(locale, '/');
 export function localeForPath(path) {
   const local = path.replace(/^\/personality(?=\/|$)/, '');
-  const match = local.match(/^\/(zh|en|ja)(?:\/|$)/);
+  const match = local.match(/^\/(hk|zh|en|ja)(?:\/|$)/);
   return match ? match[1] : 'hk';
 }
+
+export function normalizeLocale(code) {
+  const aliases = { 'zh-Hant': 'hk', 'zh-TW': 'hk', 'zh-Hans': 'zh', 'zh-CN': 'zh' };
+  if (Object.hasOwn(articleLocales, code)) return code;
+  return Object.hasOwn(aliases, code) ? aliases[code] : undefined;
+}
+
+export const browserMount = path => /^\/personality(?:\/|$)/.test(path) ? '/personality' : '';
+export const browserArticlePath = (locale, path) => browserMount(location.pathname) + articlePath(locale, path);

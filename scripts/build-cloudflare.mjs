@@ -1,8 +1,8 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, rm } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import { buildSubtypes } from "./build-subtypes.mjs";
 import { buildLandingCopy } from "./build-landing-copy.mjs";
-import { redirectsFile } from "./redirects.mjs";
+import { buildHomepages } from "./build-home.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const outputDirectory = resolve(projectRoot, ".cloudflare-stage");
@@ -12,7 +12,6 @@ if (basename(outputDirectory) !== ".cloudflare-stage") {
 }
 
 const files = [
-  "index.html",
   "theory.html",
   "jung-functions.html",
   "article.css",
@@ -27,6 +26,7 @@ const files = [
   "cn_enneagram.js",
   "cn.json",
   "vuescript.js",
+  "legacy-language.mjs",
   "vuei18n.js",
   "seo.mjs",
   "robots.txt",
@@ -36,14 +36,7 @@ const files = [
 const directories = ["vendor", "img", "sound", "subtypes", "zh", "en", "ja", "mcpdict"];
 
 await buildSubtypes();
-await buildLandingCopy();
-
-// Fail the release if an old entry template loses its static methodology or
-// reintroduces advertising on questionnaire and result states.
-const homepage = await readFile(resolve(projectRoot, "index.html"), "utf8");
-if (!homepage.includes('id="personality-methodology"') || /adsbygoogle\.js/.test(homepage)) {
-  throw new Error("Homepage must retain static methodology and exclude advertising scripts.");
-}
+const landingCopy = await buildLandingCopy();
 
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
@@ -59,6 +52,6 @@ for (const directory of directories) {
   });
 }
 
-await writeFile(resolve(outputDirectory, "_redirects"), redirectsFile());
+await buildHomepages(projectRoot, outputDirectory, landingCopy);
 
 console.log(`Cloudflare assets prepared in ${outputDirectory}`);

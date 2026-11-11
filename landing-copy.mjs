@@ -28,7 +28,9 @@ export const landingCopy = {
     "start_dec_text": "本测验以荣格认知功能与九型人格模型为参考，使用动漫与游戏角色作为帮助理解的例子。结果描述思考偏好、核心动机与可能的盲点；角色对应是本站的类型学解读，不代表作品官方设定，也不能验证个人类型。自我报告会受当下情境与答题方式影响，请结合实际经历反思。结果仅供自我探索与娱乐参考，不是临床诊断，也不替代专业心理评估。",
     "privacy_link": "隐私说明",
     "about_link": "关于工作室",
-    "contact_link": "联系"
+    "contact_link": "联系",
+    "read_full_subtype": "阅读完整副型说明 →",
+    "compare_subtypes": "比较全部 27 副型"
   },
   "hk": {
     "Language_selection": "Language:",
@@ -58,7 +60,9 @@ export const landingCopy = {
     "start_dec_text": "本測驗以榮格認知功能與九型人格模型為參考，使用動漫與遊戲角色作為幫助理解的例子。結果描述思考偏好、核心動機與可能的盲點；角色對應是本站的類型學解讀，不代表作品官方設定，也不能驗證個人類型。自我報告會受當下情境與答題方式影響，請結合實際經歷反思。結果僅供自我探索與娛樂參考，不是臨床診斷，也不替代專業心理評估。",
     "privacy_link": "隱私說明",
     "about_link": "關於工作室",
-    "contact_link": "聯絡"
+    "contact_link": "聯絡",
+    "read_full_subtype": "閱讀完整副型說明 →",
+    "compare_subtypes": "比較全部 27 副型"
   },
   "ja": {
     "Language_selection": "言語/Language：",
@@ -88,7 +92,9 @@ export const landingCopy = {
     "start_dec_text": "このテストはユングの認知機能とエニアグラムを参考に、アニメやゲームの登場人物を理解のための例として用いています。結果は思考の傾向、動機、見落としやすい点を考える手がかりです。登場人物のタイプは当サイトの解釈であり、公式設定でも、個人のタイプを検証する根拠でもありません。自己報告は状況や回答の仕方に左右されるため、実際の経験と照らし合わせてください。結果は自己探求と娯楽のための参考情報で、臨床診断や専門的な心理評価に代わるものではありません。",
     "privacy_link": "プライバシー",
     "about_link": "運営者について",
-    "contact_link": "お問い合わせ"
+    "contact_link": "お問い合わせ",
+    "read_full_subtype": "サブタイプの詳しい説明を読む →",
+    "compare_subtypes": "27 サブタイプを比較"
   },
   "en": {
     "Language_selection": "Language:",
@@ -118,6 +124,8 @@ export const landingCopy = {
     "start_dec_text": "This test draws on Jungian cognitive functions and the Enneagram, with anime and game characters used as illustrative examples. Results offer prompts for reflecting on thinking preferences, motivations, and possible blind spots. Character types are this site’s interpretations, not official character profiles or evidence of your own type. Self-reports depend on context and how you answer, so compare results with your lived experience. Results are for self-exploration and entertainment, not clinical diagnosis or a substitute for professional psychological assessment.",
     "privacy_link": "Privacy",
     "about_link": "About the studio",
-    "contact_link": "Contact"
+    "contact_link": "Contact",
+    "read_full_subtype": "Read the full subtype guide →",
+    "compare_subtypes": "Compare all 27 subtypes"
   }
 };

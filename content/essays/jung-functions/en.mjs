@@ -121,7 +121,7 @@ export const en = {
 
 <div class="callout" style="margin-top:40px;">
 <p><strong>Theoretical Boundaries:</strong> Cognitive function models and literary character analyses offer interpretive lenses for self-reflection and psychological integration. They do not constitute formal psychometric diagnosis.</p>
-<p><a href="/en/theory.html">Read the Integrated Theory Guide</a> · <a href="/en/subtypes/index.html">Browse the 27 Enneagram Subtypes</a> · <a href="/en/">Take the Cognitive Functions Test</a></p>
+<p><a href="/en/theory.html">Read the Integrated Theory Guide</a> · <a href="/en/subtypes/">Browse the 27 Enneagram Subtypes</a> · <a href="/en/">Take the Cognitive Functions Test</a></p>
 </div>
 </section>
 `

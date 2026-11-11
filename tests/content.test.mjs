@@ -14,6 +14,7 @@ import japanese from '../content/translations/subtypes-ja.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const basePages = ['theory.html', 'jung-functions.html', 'subtypes/index.html', ...subtypeSlugs.map(slug => 'subtypes/' + slug + '.html')];
+const route = file => file.replace(/\/index\.html$/, '/');
 const pages = Object.keys(articleLocales).flatMap(locale=>basePages.map(page=>articlePath(locale,'/'+page).slice(1)));
 const escapeHtml = text => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -48,24 +49,24 @@ test('all 120 content pages have unique metadata, structured data and packaged s
     const locale = page.startsWith('en/')?'en':page.startsWith('ja/')?'ja':page.startsWith('zh/')?'zh':'hk';
     assert.ok(html.includes('<html lang="'+articleLocales[locale].language+'">'));
     assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1, page);
-    assert.ok(html.includes('rel="canonical" href="' + SITE_ORIGIN + '/' + page + '"'), page);
+    assert.ok(html.includes('rel="canonical" href="' + SITE_ORIGIN + '/' + route(page) + '"'), page);
     assert.match(html, /<meta name="description" content="[^"]{30,}"/);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
     assert.ok(graph.some(item => ['Article', 'CollectionPage'].includes(item['@type'])), page);
     const crumbs = graph.find(item => item['@type'] === 'BreadcrumbList');
-    assert.equal(crumbs.itemListElement.at(-1).item, SITE_ORIGIN + '/' + page, page);
+    assert.equal(crumbs.itemListElement.at(-1).item, SITE_ORIGIN + '/' + route(page), page);
     assert.ok(read('.cloudflare-stage/' + page)===html, 'staged content differs: ' + page);
   }
 });
 
 test('all local content links, assets and table-of-contents anchors resolve', () => {
   for (const page of ['index.html', ...pages, '404.html']) {
-    const html = read(page), base = new URL('/' + page, SITE_ORIGIN);
+    const html = read(page), base = new URL('/' + route(page), SITE_ORIGIN);
     for (const [, target] of html.matchAll(/\b(?:href|src)="([^"{}]+)"/g)) {
       if (/^(?:subtypeArticleUrl|theoryArticleUrl|essayArticleUrl|subtypesOverviewUrl|homeUrl|studioRootUrl)/.test(target)) continue;
       const url = new URL(target.replaceAll('&amp;', '&'), base);
       if (url.origin !== SITE_ORIGIN) continue;
-      const file = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
+      const file = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
       assert.ok(existsSync(resolve(root, file)), page + ' links to missing ' + target);
       if (url.hash) assert.ok(read(file).includes('id="' + url.hash.slice(1) + '"'), page + ' links to missing anchor ' + target);
     }
@@ -109,7 +110,7 @@ test('sitemap lists homepage locales and all content exactly once; deployment ex
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.equal(urls.length, 124);
   assert.equal(new Set(urls).size, 124);
-  for (const page of pages) assert.ok(urls.includes(SITE_ORIGIN + '/' + page));
+  for (const page of pages) assert.ok(urls.includes(SITE_ORIGIN + '/' + route(page)));
   assert.ok(!existsSync(resolve(root, '.cloudflare-stage/content')));
   assert.ok(!existsSync(resolve(root, '.cloudflare-stage/THEORY_ADSENSE_GUIDE.md')));
   assert.ok(!existsSync(resolve(root, '.cloudflare-stage/worker.mjs')));
@@ -124,14 +125,14 @@ test('every article has reciprocal language alternatives and a working language 
     assert.ok(html.indexOf(switcher)<html.indexOf('<main'), 'Language switch must be in the top navigation: '+base);
     assert.equal((switcher.match(/aria-current="page"/g)||[]).length,1);
     for (const [key,l] of Object.entries(articleLocales)) {
-      const path = articlePath(key,'/'+base);
+      const path = articlePath(key,'/'+route(base));
       assert.ok(html.includes(`hreflang="${l.language}" href="${SITE_ORIGIN}${path}"`));
       assert.ok(switcher.includes(`href="${path}"`));
     }
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
     assert.equal(graph.find(n=>['Article','CollectionPage'].includes(n['@type'])).inLanguage,articleLocales[locale].language);
     const crumbs = graph.find(n=>n['@type']==='BreadcrumbList').itemListElement;
-    assert.ok(crumbs.every(c=>c.item.includes('/?lang='+locale)||c.item.includes(SITE_ORIGIN+articleLocales[locale].prefix+'/')));
+    assert.ok(crumbs.every(c=>c.item.includes(SITE_ORIGIN+articleLocales[locale].prefix+'/')));
   }
 });
 
@@ -157,6 +158,6 @@ test('homepage and result routes use their current language with a safe fallback
     assert.equal(articlePath(locale,'/subtypes/sp1.html'),articleLocales[locale].prefix+'/subtypes/sp1.html');
   }
   for (const locale of ['__proto__','toString',null,undefined,'unknown']) assert.equal(articlePath(locale),'/zh/theory.html');
-  assert.ok(read('vuescript.js').includes('articlePath(this.$i18n.locale'));
+  assert.ok(read('vuescript.js').includes('browserArticlePath(this.$i18n.locale'));
   assert.doesNotMatch(read('vuei18n.js'),/Full articles are currently|記事全文は現在|长篇文章目前|長篇文章目前/);
 });

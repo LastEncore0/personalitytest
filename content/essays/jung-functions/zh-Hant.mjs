@@ -120,7 +120,7 @@ export const zhHant = {
 
 <div class="callout" style="margin-top:40px;">
 <p><strong>理論邊界說明：</strong>性格功能模型與文學/動漫角色的類型學對照，屬於詮釋性視角，旨在幫助個體理解認知結構的動態演變與自我整合，不構成臨床心理診斷依據。</p>
-<p><a href="/theory.html">閱讀理論指南整合模型</a> · <a href="/subtypes/index.html">瀏覽 27 個九型副型說明</a> · <a href="/">進行榮格八維測驗</a></p>
+<p><a href="/theory.html">閱讀理論指南整合模型</a> · <a href="/subtypes/">瀏覽 27 個九型副型說明</a> · <a href="/">進行榮格八維測驗</a></p>
 </div>
 </section>
 `

@@ -4,7 +4,7 @@
   "intentToPage": [
     {
       "intent": "world map coloring tool / free interactive world map",
-      "page": "https://zerostudio.cc/atlas/?lang=en",
+      "page": "https://zerostudio.cc/atlas/en/",
       "answer": "Color countries and regions, import CSV values and export map images."
     },
     {
@@ -14,12 +14,12 @@
     },
     {
       "intent": "榮格八維測驗 / 九型人格測驗",
-      "page": "https://zerostudio.cc/personality/?lang=hk",
+      "page": "https://zerostudio.cc/personality/",
       "answer": "Provide both questionnaires and explain that results are prompts for reflection."
     },
     {
       "intent": "27 Enneagram subtypes / self-preservation social one-to-one",
-      "page": "https://zerostudio.cc/personality/en/subtypes/index.html",
+      "page": "https://zerostudio.cc/personality/en/subtypes/",
       "answer": "Compare the 27 subtypes and link to complete articles."
     },
     {

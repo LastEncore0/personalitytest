@@ -74,9 +74,8 @@ export function translatedOverview(source, locale, subtypes) {
 export function languageLinks(locale, path) {
   return Object.entries(articleLocales).map(([key,l]) => `<link rel="alternate" hreflang="${l.language}" href="${SITE_ORIGIN}${articlePath(key,path)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${articlePath(X_DEFAULT_LOCALE,path)}">`;
 }
-export function languageSwitch(locale, path) {
-  const label = { hk: '文章語言', zh: '文章语言', en: 'Article language', ja: '記事の言語' }[locale];
-  return `<nav class="article-languages" aria-label="${label}">${Object.entries(articleLocales).map(([key,l]) => `<a href="${articlePath(key,path)}" hreflang="${l.language}" lang="${l.language}"${key===locale?' aria-current="page"':''}>${l.label}</a>`).join('')}</nav>`;
+export function languageSwitch(locale, path, { preserveQuery = false, label = { hk: '文章語言', zh: '文章语言', en: 'Article language', ja: '記事の言語' }[locale] } = {}) {
+  return `<nav class="article-languages" aria-label="${label}">${Object.entries(articleLocales).map(([key,l]) => `<a href="${articlePath(key,path)}"${preserveQuery ? ` v-bind="{ href: languageUrl('${key}') }"` : ''} hreflang="${l.language}" lang="${l.language}"${key===locale?' aria-current="page"':''}>${l.label}</a>`).join('')}</nav>`;
 }
 export function localizePage(html, locale, path, modified) {
   const l = articleLocales[locale];
@@ -92,16 +91,16 @@ export function localizePage(html, locale, path, modified) {
       if (['Article','CollectionPage'].includes(node['@type'])) { node.inLanguage = l.language; if (modified) node.dateModified = modified; }
       if (node['@type']==='BreadcrumbList') for (const crumb of node.itemListElement) {
         if (crumb.item===SITE_ORIGIN+'/') crumb.item=SITE_ORIGIN+homePath(locale);
-        else crumb.item=crumb.item.replace(new RegExp('^'+SITE_ORIGIN.replaceAll('.','\\.')+'(/(?:theory\\.html|jung-functions\\.html|subtypes/[^#]+\\.html))$'),(_,base)=>SITE_ORIGIN+articlePath(locale,base));
+        else crumb.item=crumb.item.replace(new RegExp('^'+SITE_ORIGIN.replaceAll('.','\\.')+'(/(?:theory\\.html|jung-functions\\.html|subtypes/(?:[^#]+\\.html)?))$'),(_,base)=>SITE_ORIGIN+articlePath(locale,base));
       }
     }
     return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g,'\\u003c') + '</script>';
   });
   // Assets are shared from the root; editorial links stay within the chosen language.
-  html = html.replace(/href="(?:index\.html|\/\?lang=hk)"/g, `href="${homePath(locale)}"`)
+  html = html.replace(/href="(?:index\.html|\/)"/g, `href="${homePath(locale)}"`)
     .replace(/href="(theory\.html|favicon\.ico|theme\.css|polish\.css|article\.css)"/g, 'href="/$1"')
-    .replace(/href="\/(theory\.html|jung-functions\.html|subtypes\/[^"#]+\.html)(#[^"]*)?"/g, (_,base,hash='') => `href="${articlePath(locale,'/'+base)}${hash}"`);
-  html = html.replace('</head>', languageLinks(locale,path) + '\n</head>');
+    .replace(/href="\/(theory\.html|jung-functions\.html|subtypes\/(?:[^"#]+\.html)?)(#[^"]*)?"/g, (_,base,hash='') => `href="${articlePath(locale,'/'+base)}${hash}"`);
+  html = html.replace('</head>', languageLinks(locale,path) + '\n<script type="module" src="/legacy-language.mjs"></script>\n</head>');
   html = html.replace(/(<div class="nav-links">[\s\S]*?<\/div>)/, '$1'+languageSwitch(locale,path));
   html = html.replace('<li><a href="https://zerostudio.cc/">Zero Studio</a></li>', '');
   html = html.replace(/(<ul class="site-footer-links">[\s\S]*?)(<\/ul>)/, (_, links, end) => links + ecosystemLinks(locale) + end);

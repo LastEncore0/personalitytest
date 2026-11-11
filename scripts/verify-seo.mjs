@@ -40,12 +40,12 @@ if (studioRoot) {
       checkHtml(read(lang + 'guides/' + slug + 'index.html'), 'https://zerostudio.cc/' + lang + 'guides/' + slug);
     }
   }
-  assert.equal([...read('sitemap.xml').matchAll(/<url>/g)].length, 157);
+  assert.equal([...read('sitemap.xml').matchAll(/<url>/g)].length, 161);
   assert.equal([...read('sitemap-index.xml').matchAll(/<sitemap>/g)].length, 1);
   assert.equal([...read('atlas/sitemap.xml').matchAll(/<url>/g)].length, 8);
   assert.match(read('robots.txt'), /Sitemap: https:\/\/zerostudio\.cc\/sitemap\.xml/);
-  checkHtml(readFileSync(resolve(studioRoot, 'eastasia-travel/dist/index.html'), 'utf8'), 'https://zerostudio.cc/travel/');
-  console.log('Build SEO checks passed: 157 unified URLs, portal pages, primary-domain guides, Atlas app and travel map.');
+  checkHtml(readFileSync(resolve(studioRoot, 'dist/travel/index.html'), 'utf8'), 'https://zerostudio.cc/travel/');
+  console.log('Build SEO checks passed: 161 unified URLs, portal pages, primary-domain guides, Atlas app and travel map.');
 }
 const personalityOrigin = option('--personality-origin');
 if (personalityOrigin) {
@@ -56,7 +56,7 @@ if (personalityOrigin) {
     assert.equal(title(html), metadata.title);
     assert.match(html, new RegExp('<html lang="' + metadata.language + '"'));
     assert.ok(html.includes(metadata.description));
-    assert.ok(html.includes('href="https://zerostudio.cc/"'));
+    assert.ok(html.includes('href="https://zerostudio.cc/'));
     assert.ok(html.includes('hreflang="x-default" href="' + X_DEFAULT_URL + '"'));
     const landing = html.slice(html.indexOf('<main v-if="nostart"'), html.indexOf('<main v-else-if="result_page"'));
     assert.doesNotMatch(landing, /\{\{/, 'landing page must not expose Vue templates');
@@ -67,8 +67,8 @@ if (personalityOrigin) {
   }
   const home = await fetch(personalityOrigin + '/index.html?lang=en', { redirect: 'manual' });
   assert.equal(home.status, 301);
-  assert.equal(new URL(home.headers.get('location'), personalityOrigin).search, '?lang=en');
-  for (const [from, to] of [['/theory', '/theory.html'], ['/jung-functions', '/jung-functions.html'], ['/zh/theory', '/zh/theory.html'], ['/subtypes', '/subtypes/index.html'], ['/subtypes/', '/subtypes/index.html'], ['/en/subtypes/sx9', '/en/subtypes/sx9.html'], ['/ja', '/ja/']]) {
+  assert.equal(new URL(home.headers.get('location'), personalityOrigin).pathname, '/en/');
+  for (const [from, to] of [['/theory', '/theory.html'], ['/jung-functions', '/jung-functions.html'], ['/zh/theory', '/zh/theory.html'], ['/subtypes', '/subtypes/'], ['/subtypes/index.html', '/subtypes/'], ['/en/subtypes/sx9', '/en/subtypes/sx9.html'], ['/ja', '/ja/']]) {
     const response = await fetch(personalityOrigin + from, { redirect: 'manual' });
     assert.equal(response.status, 301, from);
     const target = new URL(response.headers.get('location'), personalityOrigin);
@@ -76,8 +76,8 @@ if (personalityOrigin) {
     assert.equal((await fetch(personalityOrigin + to, { redirect: 'manual' })).status, 200, to);
   }
   assert.match(await get(personalityOrigin + '/seo.mjs'), /export function seoForLocale/);
-  assert.match(await get(personalityOrigin + '/robots.txt'), /https:\/\/personality\.zerostudio\.cc\/sitemap\.xml/);
-  const paths = Object.keys(articleLocales).flatMap(locale=>['/theory.html', '/jung-functions.html', '/subtypes/index.html', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
+  assert.match(await get(personalityOrigin + '/robots.txt'), /https:\/\/zerostudio\.cc\/personality\/sitemap\.xml/);
+  const paths = Object.keys(articleLocales).flatMap(locale=>['/theory.html', '/jung-functions.html', '/subtypes/', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
   for (const path of paths) {
     const response = await fetch(personalityOrigin + path, { redirect: 'manual' });
     assert.equal(response.status, 200, path + ' must serve directly without redirects');
@@ -92,8 +92,8 @@ if (personalityOrigin) {
   assert.equal([...sitemap.matchAll(/<url>/g)].length, 124);
   for (const path of paths) assert.ok(sitemap.includes('<loc>https://zerostudio.cc/personality' + path + '</loc>'));
   assert.equal((await fetch(personalityOrigin + '/missing-seo-article.html')).status, 404);
-  const result = await get(personalityOrigin + '/?lang=hk&statue=enneagram_result&Instincts=Sp&e_result_value=4');
-  assert.match(result, /<meta name="robots" content="noindex,follow"/);
+  const result = await fetch(personalityOrigin + '/?statue=enneagram_result&Instincts=Sp&e_result_value=4');
+  assert.match(result.headers.get('x-robots-tag'), /noindex/);
   console.log('Personality SEO checks passed: 4 languages, 120 content pages, 124 sitemap entries, result noindex and missing-page 404.');
 }
 if (args.includes('--live')) {

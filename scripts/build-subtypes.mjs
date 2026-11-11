@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE_ORIGIN, X_DEFAULT_URL, seoMetadata } from '../seo.mjs';
+import { SITE_ORIGIN, X_DEFAULT_LOCALE, X_DEFAULT_URL, seoMetadata } from '../seo.mjs';
 import { loadCharacterExamples, extractTypeCores } from './subtype-context.mjs';
 import { articleLocales, articlePath, homePath } from '../content-locales.mjs';
 import { buildTheory, translatedSubtype, translatedOverview, localizePage, ui } from './article-translations.mjs';
@@ -60,7 +60,7 @@ export function renderMarkdown(body) {
 
 export function contentPage({ title, seoTitle = title, description, path, body, headings, lede = description, tags = '', related = '', overview = false, locale = 'hk', basePath = path, modified }) {
   const url = SITE_ORIGIN + path;
-  const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Personality Atlas', item: SITE_ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '27 副型', item: SITE_ORIGIN + '/subtypes/index.html' }];
+  const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Personality Atlas', item: SITE_ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '27 副型', item: SITE_ORIGIN + '/subtypes/' }];
   if (!overview) crumbs.push({ '@type': 'ListItem', position: 3, name: title, item: url });
   const structured = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': overview ? 'CollectionPage' : 'Article', '@id': url + '#article', headline: title, name: title, description, inLanguage: 'zh-Hant', datePublished: '2026-10-11', dateModified: '2026-10-11', url, mainEntityOfPage: url, image: SITE_ORIGIN + '/img/personality-atlas-preview.png', author: { '@type': 'Organization', name: 'Zero Studio', url: 'https://zerostudio.cc/' }, publisher: { '@type': 'Organization', name: 'Zero Studio', url: 'https://zerostudio.cc/' }, isPartOf: { '@id': SITE_ORIGIN + '/#website' } },
@@ -81,11 +81,11 @@ export function contentPage({ title, seoTitle = title, description, path, body, 
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/polish.css"><link rel="stylesheet" href="/article.css">
 </head><body class="content-page">
 <a class="skip-link" href="#content">跳至正文</a>
-<nav class="site-nav" aria-label="主要導覽"><div class="site-nav-inner"><a class="brand" href="/?lang=hk"><span class="brand-mark" aria-hidden="true">Ψ</span><span class="brand-copy"><strong>人格心理類型測驗</strong><small>PERSONALITY ATLAS</small></span></a><div class="nav-links"><a class="nav-link" href="/?lang=hk">測驗首頁</a><a class="nav-link" href="/theory.html">理論指南</a><a class="nav-link" href="/jung-functions.html">八維隨筆</a><a class="nav-link" href="/subtypes/index.html"${overview ? ' aria-current="page"' : ''}>27 副型</a></div></div></nav>
-<main class="article-page"><header class="article-hero"><ol class="breadcrumb-trail" aria-label="麵包屑"><li><a href="/?lang=hk">首頁</a></li><li>${overview ? '27 副型' : '<a href="/subtypes/index.html">27 副型</a>'}</li>${overview ? '' : '<li>' + escapeHtml(title.split('｜')[0]) + '</li>'}</ol><p class="eyebrow">ENNEAGRAM · ${overview ? '27 SUBTYPES' : 'INSTINCT & MOTIVATION'}</p><h1>${escapeHtml(title)}</h1><p class="article-lede">${escapeHtml(lede)}</p><ul class="article-meta"><li>Personality Atlas 編輯部</li><li><time datetime="2026-10-11">2026 年 10 月 11 日</time></li><li>繁體中文</li></ul></header>
+<nav class="site-nav" aria-label="主要導覽"><div class="site-nav-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">Ψ</span><span class="brand-copy"><strong>人格心理類型測驗</strong><small>PERSONALITY ATLAS</small></span></a><div class="nav-links"><a class="nav-link" href="/">測驗首頁</a><a class="nav-link" href="/theory.html">理論指南</a><a class="nav-link" href="/jung-functions.html">八維隨筆</a><a class="nav-link" href="/subtypes/"${overview ? ' aria-current="page"' : ''}>27 副型</a></div></div></nav>
+<main class="article-page"><header class="article-hero"><ol class="breadcrumb-trail" aria-label="麵包屑"><li><a href="/">首頁</a></li><li>${overview ? '27 副型' : '<a href="/subtypes/">27 副型</a>'}</li>${overview ? '' : '<li>' + escapeHtml(title.split('｜')[0]) + '</li>'}</ol><p class="eyebrow">ENNEAGRAM · ${overview ? '27 SUBTYPES' : 'INSTINCT & MOTIVATION'}</p><h1>${escapeHtml(title)}</h1><p class="article-lede">${escapeHtml(lede)}</p><ul class="article-meta"><li>Personality Atlas 編輯部</li><li><time datetime="2026-10-11">2026 年 10 月 11 日</time></li><li>繁體中文</li></ul></header>
 <div class="article-layout"><nav class="article-toc" aria-label="本文目錄"><h2>CONTENTS</h2><ol>${headings.map(h => `<li><a href="#${h.id}">${escapeHtml(h.title)}</a></li>`).join('')}</ol></nav>
 <article class="article-body" id="content">${tags}${body}${related}<div class="callout"><p>八維對應與能量中心解釋是本站的詮釋模型，並非已驗證的心理測量結論。內容僅供自我探索，不構成心理診斷或治療建議。</p><p><a href="/theory.html#method">閱讀模型的理論邊界</a> · <a href="/theory.html#refs">參考文獻與免責聲明</a></p></div></article></div>
-<footer class="site-footer"><ul class="site-footer-links"><li><a href="/?lang=hk">測驗首頁</a></li><li><a href="/theory.html">理論指南</a></li><li><a href="/jung-functions.html">八維隨筆</a></li><li><a href="/subtypes/index.html">27 副型</a></li><li><a href="/theory.html#refs">免責聲明</a></li><li><a href="https://zerostudio.cc/">Zero Studio</a></li></ul><p>© 2026 Zero Studio · Personality Atlas。副型概念依據 Naranjo 與 Chestnut 的整理，以本站原創文字說明。</p></footer></main></body></html>\n`, locale, basePath, modified);
+<footer class="site-footer"><ul class="site-footer-links"><li><a href="/">測驗首頁</a></li><li><a href="/theory.html">理論指南</a></li><li><a href="/jung-functions.html">八維隨筆</a></li><li><a href="/subtypes/">27 副型</a></li><li><a href="/theory.html#refs">免責聲明</a></li><li><a href="https://zerostudio.cc/">Zero Studio</a></li></ul><p>© 2026 Zero Studio · Personality Atlas。副型概念依據 Naranjo 與 Chestnut 的整理，以本站原創文字說明。</p></footer></main></body></html>\n`, locale, basePath, modified);
 }
 
 export async function buildSubtypes() {
@@ -122,8 +122,10 @@ export async function buildSubtypes() {
       articleBody = common + tags + rendered.html + characters;
       headings = [{ id: 'core-type', title: strings.core(meta.type) }, ...headings, { id: 'characters', title: strings.characters }];
     }
-    const basePath = '/subtypes/' + slug + '.html', path = articlePath(locale,basePath);
-    await writeFile(resolve(root, '.'+path), contentPage({ title: meta.title, seoTitle: meta.seo_title, description: meta.description, lede: meta.oneliner || meta.description, path, basePath, locale, body: articleBody, headings, overview, related, modified: articleModified(root, locale, slug) }));
+    const basePath = overview ? '/subtypes/' : '/subtypes/' + slug + '.html';
+    const path = articlePath(locale, basePath);
+    const file = path.endsWith('/') ? path + 'index.html' : path;
+    await writeFile(resolve(root, '.'+file), contentPage({ title: meta.title, seoTitle: meta.seo_title, description: meta.description, lede: meta.oneliner || meta.description, path, basePath, locale, body: articleBody, headings, overview, related, modified: articleModified(root, locale, slug) }));
   }
   }
   const translations = JSON.parse(await readFile(resolve(root, 'content/subtype-translations.json'), 'utf8'));
@@ -140,13 +142,17 @@ export async function buildSubtypes() {
     }
   }
   await writeFile(resolve(root, 'subtype-summaries.mjs'), '// Generated by scripts/build-subtypes.mjs from content/.\nexport const subtypeMessages = ' + JSON.stringify(messages, null, 2) + ';\n');
-  const homeModified = lastModified(root, ['index.html', 'vuei18n.js', 'vuescript.js', 'seo.mjs', 'home-seo.mjs', 'worker.mjs', 'scripts/build-landing-copy.mjs']);
+  const homeModified = lastModified(root, ['index.html', 'vuei18n.js', 'vuescript.js', 'seo.mjs', 'home-seo.mjs', 'worker.mjs', 'scripts/build-landing-copy.mjs', 'scripts/build-home.mjs', 'scripts/personality-methodology.mjs']);
   const homeLocales = [['zh', '1.0'], ['hk', '1.0'], ['ja', '0.9'], ['en', '0.9']];
   const homeAlternates = homeLocales.map(([key]) => `    <xhtml:link rel="alternate" hreflang="${seoMetadata[key].language}" href="${SITE_ORIGIN}${homePath(key)}" />`).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${X_DEFAULT_URL}" />`).join('\n');
   const homeEntries = homeLocales.map(([key, priority]) => `  <url>\n    <loc>${SITE_ORIGIN}${homePath(key)}</loc>\n    <lastmod>${homeModified}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n${homeAlternates}\n  </url>`);
   const articleEntries = Object.keys(articleLocales).flatMap(locale => ['theory', 'jung-functions', ...sources.map(s => s.slug)].map(slug => {
-    const path = articlePath(locale, slug === 'theory' ? '/theory.html' : slug === 'jung-functions' ? '/jung-functions.html' : '/subtypes/' + slug + '.html');
-    return `  <url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${articleModified(root, locale, slug)}</lastmod></url>`;
+    const page = ['theory', 'jung-functions'].includes(slug) ? '/' + slug + '.html'
+      : slug === 'index' ? '/subtypes/' : '/subtypes/' + slug + '.html';
+    const path = articlePath(locale, page);
+    const alternates = [...Object.entries(articleLocales).map(([code, t]) => [t.language, code]), ['x-default', X_DEFAULT_LOCALE]]
+      .map(([language, code]) => `<xhtml:link rel="alternate" hreflang="${language}" href="${SITE_ORIGIN}${articlePath(code, page)}"/>`).join('');
+    return `  <url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${articleModified(root, locale, slug)}</lastmod>${alternates}</url>`;
   }));
   await writeFile(resolve(root, 'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Generated by scripts/build-subtypes.mjs. Do not edit by hand. -->', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '        xmlns:xhtml="http://www.w3.org/1999/xhtml">', ...homeEntries, ...articleEntries, '</urlset>', ''].join('\n'));
   console.log('Built 120 articles in four languages, result summaries and sitemap.');

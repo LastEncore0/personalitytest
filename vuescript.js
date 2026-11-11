@@ -1,6 +1,6 @@
 import { i18n } from './vuei18n.js'
 import { seoForLocale } from './seo.mjs'
-import { articlePath, homePath, localeForPath } from './content-locales.mjs'
+import { browserArticlePath, localeForPath } from './content-locales.mjs'
 function resultQueryBase() {
   const target = new URL(location.href)
   for (const key of ['lang','load','statue','dom','aux','Instincts','e_result_value','e_maybe','trifix','ti','te','fi','fe','ni','ne','si','se','T','F','S','N','I','E','II','III','IV','V','VI','VII','VIII','IX']) target.searchParams.delete(key)
@@ -232,32 +232,39 @@ var app = createApp({
       return 'https://zerostudio.cc/' + (lang === 'en' || lang === 'ja' ? lang + '/' : '')
     },
     homeUrl() {
-      return homePath(this.$i18n.locale)
+      return browserArticlePath(this.$i18n.locale, '/')
     },
     theoryArticleUrl() {
-      return articlePath(this.$i18n.locale, '/theory.html')
+      return browserArticlePath(this.$i18n.locale, '/theory.html')
     },
     essayArticleUrl() {
-      return articlePath(this.$i18n.locale, '/jung-functions.html')
+      return browserArticlePath(this.$i18n.locale, '/jung-functions.html')
     },
     subtypesOverviewUrl() {
-      return articlePath(this.$i18n.locale, '/subtypes/index.html')
+      return browserArticlePath(this.$i18n.locale, '/subtypes/')
     },
     subtypeArticleUrl() {
       const slug = String(this.enneagram_test_result).toLowerCase()
-      return articlePath(this.$i18n.locale, /^(sp|so|sx)[1-9]$/.test(slug) ? '/subtypes/' + slug + '.html' : '/subtypes/index.html')
+      return browserArticlePath(this.$i18n.locale, /^(sp|so|sx)[1-9]$/.test(slug) ? '/subtypes/' + slug + '.html' : '/subtypes/')
     }
   },
   watch: {
     '$i18n.locale'(locale) {
-      // Keep language selection in the URL so result pages remain shareable.
+      // The source template still has a select for standalone development.
       var newlangurl = new URL(location.href)
-      newlangurl.pathname = homePath(locale)
+      newlangurl.pathname = browserArticlePath(locale, '/')
       newlangurl.searchParams.delete('lang')
       location.href = newlangurl.toString()
     }
   },
   methods: {
+    languageUrl(locale) {
+      const url = new URL(location.href)
+      url.pathname = browserArticlePath(locale, '/')
+      url.searchParams.delete('lang')
+      url.searchParams.delete('l')
+      return url.pathname + url.search + url.hash
+    },
     translatedAnswer: function (key) {
       var text = this.$t(key)
       if (this.$i18n.locale === 'ja') {
