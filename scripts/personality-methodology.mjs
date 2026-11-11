@@ -1,4 +1,34 @@
 export const methodology = {
+  zh: `
+  <h2>测验设计方法：荣格八种认知功能与九型人格的本能副型</h2>
+  <p>本站用两份问卷探讨性格的不同方面。<strong>60 道荣格认知功能题</strong>关注你通常如何处理信息，<strong>30 多步的九型人格测验</strong>关注反复出现的动机、心理防御和本能副型。两份问卷都请根据自己的具体经历作答。</p>
+
+  <h3>一、分别为八种认知功能评分</h3>
+  <p>常见的四字母问卷在 E/I、S/N、T/F 和 J/P 四组维度上划分类型。得分接近分界线时，小幅波动也可能改变一个字母。本站依据卡尔·荣格的类型理论，对八种认知功能分别计分：</p>
+  <ul>
+    <li><strong>判断功能。</strong>内倾思考（<strong>Ti</strong>）重视逻辑自洽与分析，外倾思考（<strong>Te</strong>）重视外部标准与资源调配，内倾情感（<strong>Fi</strong>）依据个人价值观评估选择，外倾情感（<strong>Fe</strong>）关注他人的情绪和群体的共同期待。</li>
+    <li><strong>感知功能。</strong>内倾直觉（<strong>Ni</strong>）把观察汇总为模式和趋势，外倾直觉（<strong>Ne</strong>）探索联想和其他可能性，内倾感觉（<strong>Si</strong>）将当前印象与过去的经历对照，外倾感觉（<strong>Se</strong>）关注眼前的环境并及时回应。</li>
+  </ul>
+  <p>这些分数可用于讨论主导功能和辅助功能的偏好。理论指南也介绍第三功能循环和劣势功能在压力下的表现，供你结合经历理解自己的反应。</p>
+
+  <h3>二、对照九型人格的动机与认知功能</h3>
+  <p>荣格问卷关注处理信息的方式。九型人格问卷关注哪些反复出现的担忧和心理防御可能推动行为。本站提出以下对应关系，作为对两套理论的一种解读：</p>
+  <ul>
+    <li><strong>1 号（改革者）与 Te。</strong>重视外部标准、规则和纠错，借此维持秩序。</li>
+    <li><strong>2 号（助人者）与 Fe。</strong>留意他人的情绪、回应对方的需要，从中确认自己在关系中的位置。</li>
+    <li><strong>3 号（成就者）与 Fe 或 Te。</strong>追求高效达成目标，同时在意他人的评价和认可。</li>
+    <li><strong>4 号（自我探索者）与 Ni。</strong>重视与 Fi 相关的个人价值，也可能通过意象和象征探索失落感与身份认同。</li>
+    <li><strong>5 号（观察者）与 Ti。</strong>退一步建立逻辑自洽的知识框架，与外界要求保持距离。</li>
+    <li><strong>6 号（忠诚的怀疑者）与 Fi。</strong>在评估权威和盟友时，反复核对自己的信念与信任边界。</li>
+    <li><strong>7 号（热情者）与 Se 或 Ne。</strong>把注意力转向感官活动和新的可能性，缓解匮乏感或痛苦。</li>
+    <li><strong>8 号（挑战者）与 Ne 或 Se。</strong>发现突破口并迅速行动，争取自主决定的空间。</li>
+    <li><strong>9 号（调停者）与 Si。</strong>借助熟悉的感官体验和生活节奏缓解紧张。</li>
+  </ul>
+  <p>九个核心类型与<strong>自我保存（SP）、社交（SO）、一对一（SX）</strong>三种本能结合，形成 27 个副型。同一核心类型的人也可能有不同的日常表现，其中包括通常称为“反型”的表现。</p>
+
+  <h3>三、减少社会期许对回答的影响，并对照结果</h3>
+  <p>作答时可回想过去三年中比较自在的场合，尤其是没有外部要求时，你自然会怎么做。如果想到的是理想中的自己或工作场合要求的角色，请用实际经历帮助判断。完成测验后，可以结合本站的荣格与九型人格理论指南和 27 副型解析对照结果。</p>
+`,
   en: `
   <h2>Test methodology: Jung’s eight cognitive functions and the Enneagram instincts</h2>
   <p>The two questionnaires examine different aspects of personality. The <strong>60-question Jungian assessment</strong> asks how you tend to process information, while the <strong>Enneagram assessment, with more than 30 guided steps</strong>, explores recurring motivations, defenses and instinctual subtypes. Answer each from your own experience.</p>
