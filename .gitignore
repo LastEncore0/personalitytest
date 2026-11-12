@@ -79,3 +79,5 @@ node_modules/
 
 # Local Search Console exports, not website source.
 /reports/
+*.bak
+scripts/data/
