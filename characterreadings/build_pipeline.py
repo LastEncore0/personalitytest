@@ -326,16 +326,16 @@ class FullDictionaryBuilder:
             return ', '.join(subparts)
 
     def build(self):
-        raw_db_path = os.path.join(self.base_dir, 'mcpdict_raw_original.db')
+        raw_db_path = os.path.join(self.base_dir, 'characterreadings_raw_original.db')
         if not os.path.exists(raw_db_path):
-            raw_db_path = os.path.join(self.base_dir, 'mcpdict.db')
+            raw_db_path = os.path.join(self.base_dir, 'characterreadings.db')
         print(f"Reading original database: {raw_db_path}...")
         conn_in = sqlite3.connect(raw_db_path)
         c_in = conn_in.cursor()
 
         # Load variants
         variants_map = {}
-        for u, j in c_in.execute("SELECT unicode, json FROM mcpdict_variants").fetchall():
+        for u, j in c_in.execute("SELECT unicode, json FROM characterreadings_variants").fetchall():
             try:
                 v_list = json.loads(j)
                 variants_map[u] = [chr(int(x, 16)) for x in v_list]
@@ -344,7 +344,7 @@ class FullDictionaryBuilder:
 
         rows = c_in.execute("""
             SELECT unicode, mc, pu, ct, sh, mn, kr, vn, jp_go, jp_kan, jp_tou, jp_kwan, jp_other
-            FROM mcpdict
+            FROM characterreadings
         """).fetchall()
         conn_in.close()
 
@@ -423,15 +423,15 @@ class FullDictionaryBuilder:
 
         print(f"Processed {len(processed_records)} records.")
 
-        # 1. Output SQLite Database: mcpdict_custom.db
-        db_path = os.path.join(self.base_dir, 'mcpdict_custom.db')
+        # 1. Output SQLite Database: characterreadings_custom.db
+        db_path = os.path.join(self.base_dir, 'characterreadings_custom.db')
         if os.path.exists(db_path):
             os.remove(db_path)
         conn_out = sqlite3.connect(db_path)
         c_out = conn_out.cursor()
 
         c_out.execute("""
-            CREATE TABLE mcpdict (
+            CREATE TABLE characterreadings (
                 char TEXT PRIMARY KEY,
                 unicode TEXT,
                 mc TEXT,
@@ -453,13 +453,13 @@ class FullDictionaryBuilder:
                 variants TEXT
             )
         """)
-        c_out.execute("CREATE INDEX idx_char ON mcpdict(char)")
-        c_out.execute("CREATE INDEX idx_unicode ON mcpdict(unicode)")
-        c_out.execute("CREATE INDEX idx_sh_zh ON mcpdict(sh_zaonhe)")
-        c_out.execute("CREATE INDEX idx_sh_wl ON mcpdict(sh_uenlin)")
+        c_out.execute("CREATE INDEX idx_char ON characterreadings(char)")
+        c_out.execute("CREATE INDEX idx_unicode ON characterreadings(unicode)")
+        c_out.execute("CREATE INDEX idx_sh_zh ON characterreadings(sh_zaonhe)")
+        c_out.execute("CREATE INDEX idx_sh_wl ON characterreadings(sh_uenlin)")
 
         c_out.executemany("""
-            INSERT INTO mcpdict VALUES (
+            INSERT INTO characterreadings VALUES (
                 :char, :unicode, :mc, :mc_detail, :pu, :pu_raw, :ct,
                 :sh_zaonhe, :sh_uenlin, :mn, :kr, :kr_romaja, :vn,
                 :jp_go, :jp_kan, :jp_tou, :jp_kwan, :jp_other, :variants
@@ -469,8 +469,8 @@ class FullDictionaryBuilder:
         conn_out.close()
         print(f"Saved SQLite database: {db_path} ({os.path.getsize(db_path)} bytes)")
 
-        # 2. Output CSV file: mcpdict_custom.csv
-        csv_path = os.path.join(self.base_dir, 'mcpdict_custom.csv')
+        # 2. Output CSV file: characterreadings_custom.csv
+        csv_path = os.path.join(self.base_dir, 'characterreadings_custom.csv')
         headers = [
             '漢字', 'Unicode', '中古音(Baxter)', '中古音韻地位', '普通話拼音', '普通話原始',
             '粵語拼音', '吳語上海(無調統一-q)', '吳語台州(無調統一-q)', '閩南語', '韓語(帶羅馬字)', '韓語羅馬字',
@@ -516,8 +516,8 @@ class FullDictionaryBuilder:
 
         js_path = os.path.join(self.base_dir, 'dict_data.js')
         with open(js_path, 'w', encoding='utf-8') as f:
-            f.write("/* MCPDict with Wu Chinese (Shanghai & Wenling unified -q, JP/KR Romaji) - Built on " + datetime.now().isoformat() + " */\n")
-            f.write("window.MCP_DATA = ")
+            f.write("/* CharacterReadings with Wu Chinese (Shanghai & Wenling unified -q, JP/KR Romaji) - Built on " + datetime.now().isoformat() + " */\n")
+            f.write("window.CHARACTER_READINGS_DATA = ")
             json.dump(compact_data, f, ensure_ascii=False, separators=(',', ':'))
             f.write(";\n")
         print(f"Saved JS data: {js_path} ({os.path.getsize(js_path)} bytes)")

@@ -33,7 +33,7 @@ const files = [
   "sitemap.xml",
 ];
 
-const directories = ["vendor", "img", "sound", "subtypes", "zh", "en", "ja", "mcpdict"];
+const directories = ["vendor", "img", "sound", "subtypes", "zh", "en", "ja", "characterreadings"];
 
 await buildSubtypes();
 const landingCopy = await buildLandingCopy();

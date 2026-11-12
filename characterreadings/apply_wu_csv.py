@@ -2,12 +2,14 @@ import csv
 import json
 import re
 import sys
+import os
 
-csv_path = r'd:\Code\Web\personalitytest\mcpdict\wu_translation.csv'
-html_path = r'd:\Code\Web\personalitytest\mcpdict\index.html'
+base_dir = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(base_dir, 'wu_translation.csv')
+html_path = os.path.join(base_dir, 'index.html')
 
 def load_siauzy_map():
-    with open(r'd:\Code\Web\personalitytest\mcpdict\siauzy_data.js', 'r', encoding='utf-8') as f:
+    with open(os.path.join(base_dir, 'siauzy_data.js'), 'r', encoding='utf-8') as f:
         siauzy_code = f.read()
         idx1 = siauzy_code.find('const SIAUZY_MAP = {')
         idx2 = siauzy_code.find('};', idx1)
@@ -61,7 +63,7 @@ def convert_wu_string(text, key=""):
     s = re.sub(r'\{[a-zA-Z0-9_]+\}', save_prot, text)
     s = re.sub(r'\[[a-zA-Z0-9_]+\]', save_prot, s)
     s = re.sub(r'dict_data\.js', save_prot, s)
-    s = re.sub(r'MCPDict\+?', save_prot, s)
+    s = re.sub(r'CharacterReadings', save_prot, s)
     s = re.sub(r'CSV', save_prot, s)
     s = re.sub(r'JSON', save_prot, s)
     
@@ -98,8 +100,8 @@ def load_csv():
 
 def build_wuu_object(trans):
     return {
-        'title': trans.get('title', '漢語音典 · MCPDict+'),
-        'brandTitle': trans.get('brandTitle', '漢語音典'),
+        'title': trans.get('title', '漢字音典 CharacterReadings'),
+        'brandTitle': trans.get('brandTitle', '漢字音典'),
         'brandSub': trans.get('brandSub', f'20,903  {token_map["keq"]}漢字'),
         'favLabel': trans.get('favLabel', '生字簿'),
         'favViewTitle': trans.get('favViewTitle', '望生字簿'),

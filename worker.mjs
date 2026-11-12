@@ -12,9 +12,9 @@ export default {
     if (url.hostname === 'personality.zerostudio.cc') {
       return Response.redirect('https://zerostudio.cc/personality' + url.pathname + url.search, 301);
     }
-    const dictionary = url.pathname.match(/^\/(?:personality\/mcpdict|dict)(?:\/(.*))?$/);
-    if (dictionary) return redirect(url, '/mcpdict/' + (dictionary[1] ?? ''));
-    if (url.pathname === '/mcpdict') return redirect(url, '/mcpdict/');
+    const dictionary = url.pathname.match(/^\/(?:personality\/characterreadings|dict)(?:\/(.*))?$/);
+    if (dictionary) return redirect(url, '/characterreadings/' + (dictionary[1] ?? ''));
+    if (url.pathname === '/characterreadings') return redirect(url, '/characterreadings/');
 
     const page = canonicalPage(url.pathname);
     const locale = normalizeLocale(url.searchParams.get('lang') ?? url.searchParams.get('l'))
@@ -28,7 +28,7 @@ export default {
       }
       if (path !== url.pathname || hadLanguageQuery) return redirect(url, path);
       if (path.endsWith('/')) url.pathname += 'index.html';
-    } else if (url.pathname === '/mcpdict/') {
+    } else if (url.pathname === '/characterreadings/') {
       url.pathname += 'index.html';
     }
     const response = await env.ASSETS.fetch(new Request(url, request));
