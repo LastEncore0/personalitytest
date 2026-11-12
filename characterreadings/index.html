@@ -12,7 +12,7 @@
     <link rel="canonical" href="https://zerostudio.cc/characterreadings/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-body: #f5f4ef;
@@ -613,7 +613,7 @@
             padding: 18px 20px;
             box-shadow: var(--shadow-sm);
             display: grid;
-            grid-template-columns: 140px 1fr;
+            grid-template-columns: 172px minmax(0, 1fr);
             gap: 22px;
             transition: border-color .2s, box-shadow .2s;
         }
@@ -631,19 +631,51 @@
             justify-content: center;
             text-align: center;
         }
+        .glyph-forms {
+            display: grid;
+            gap: 7px;
+            min-width: 0;
+        }
+        .glyph-form {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+            text-align: start;
+        }
+        .glyph-form + .glyph-form {
+            border-top: 1px solid var(--border-soft);
+            padding-top: 7px;
+        }
+        .glyph-form:only-child {
+            grid-template-columns: 1fr;
+            gap: 2px;
+            text-align: center;
+        }
         .glyph {
-            font-family: var(--font-serif);
-            font-size: 4.6rem;
+            font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+            font-size: 3.9rem;
             font-weight: 600;
             line-height: 1.05;
             color: var(--text-main);
         }
+        .glyph[lang="zh-Hans"] {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+        }
+        .glyph[lang="ja"] {
+            font-family: "Noto Serif JP", "Source Han Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
+        }
+        .glyph-form:not(:first-child) .glyph { font-size: 2.5rem; }
+        .glyph-label {
+            display: block;
+            font-size: .76rem;
+            color: var(--text-muted);
+        }
         .ucode {
+            display: block;
             font-family: var(--font-mono);
             font-size: 0.74rem;
-            color: var(--text-faint);
-            margin-top: 4px;
-            letter-spacing: 0.5px;
+            color: var(--text-muted);
         }
         .glyph-actions {
             margin-top: 10px;
@@ -982,7 +1014,8 @@
             .search-input { height: 50px; font-size: 1.05rem; }
             .check { margin-left: 0; }
             .card { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
-            .glyph-panel { flex-direction: row; justify-content: space-between; padding: 10px 16px; background: var(--surface-2); border-right: none; border-radius: var(--radius-md); }
+            .glyph-panel { flex-direction: row; justify-content: space-between; gap: 8px; padding: 10px 16px; background: var(--surface-2); border-right: none; border-radius: var(--radius-md); }
+            .glyph-actions { flex: none; margin-top: 0; }
             .glyph { font-size: 3.2rem; }
             .grid, .grid.foreign { grid-template-columns: 1fr 1fr; }
             .lang.wide { grid-column: 1 / -1; }
@@ -1142,8 +1175,8 @@
                 </div>
 
                 <label class="check">
-                    <input type="checkbox" id="expand-variants" checked onchange="triggerSearch()">
-                    <span id="expand-variants-label"><ruby>同<rt>tóng</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>顯<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>簡<rt>jiǎn</rt></ruby> / <ruby>異<rt>yì</rt></ruby><ruby>體<rt>tǐ</rt></ruby></span>
+                    <input type="checkbox" id="expand-variants" onchange="triggerSearch()">
+                    <span id="expand-variants-label">展開其他異體字</span>
                 </label>
             </div>
 
@@ -1192,6 +1225,8 @@
     <div id="toast" class="toast"></div>
 
     <script src="dict_data.js"></script>
+    <script src="character_forms.js"></script>
+    <script src="character_index.js"></script>
     <script src="siauzy_data.js"></script>
     <script>
         // ───── i18n Translations ─────
@@ -1221,7 +1256,7 @@
                     "kr": "韓語 · 諺文 / 羅馬字",
                     "vn": "越南語 · 漢越音"
                 },
-                "expandVariants": "同時顯示繁簡 / 異體",
+                "expandVariants": "展開其他異體字",
                 "examplesLabel": "試試：",
                 "chipNong": "吳語「你」",
                 "chipSentence": "整句",
@@ -1238,7 +1273,8 @@
                 "loadMore": "載入更多…（{current} / {total}）",
                 "groupMcChinese": "中古 · 漢語",
                 "groupForeign": "域外漢字音",
-                "variantsLabel": "異體 / 繁簡",
+                "variantsLabel": "異體字",
+                "formLabels": {"traditional": "繁體", "simplified": "簡體", "japanese": "日語"},
                 "wuTags": {
                     "sh": "上海",
                     "tz": "台州"
@@ -1332,7 +1368,7 @@
                     "kr": "韩语 · 谚文 / 罗马字",
                     "vn": "越南语 · 汉越音"
                 },
-                "expandVariants": "同时显示繁简 / 异体",
+                "expandVariants": "展开其他异体字",
                 "examplesLabel": "试试：",
                 "chipNong": "吴语「你」",
                 "chipSentence": "整句",
@@ -1349,7 +1385,8 @@
                 "loadMore": "载入更多…（{current} / {total}）",
                 "groupMcChinese": "中古 · 汉语",
                 "groupForeign": "域外汉字音",
-                "variantsLabel": "异体 / 繁简",
+                "variantsLabel": "异体字",
+                "formLabels": {"traditional": "繁体", "simplified": "简体", "japanese": "日语"},
                 "wuTags": {
                     "sh": "上海",
                     "tz": "台州"
@@ -1443,7 +1480,7 @@
                     "kr": "韓語 · 諺文 / 羅馬字",
                     "vn": "越南語 · 漢越音"
                 },
-                "expandVariants": "一齊顯示繁簡 / 異體",
+                "expandVariants": "展開其他異體字",
                 "examplesLabel": "試下：",
                 "chipNong": "吳語「儂」",
                 "chipSentence": "成句",
@@ -1460,7 +1497,8 @@
                 "loadMore": "睇多啲…（{current} / {total}）",
                 "groupMcChinese": "中古 · 漢語",
                 "groupForeign": "域外漢字音",
-                "variantsLabel": "異體 / 繁簡",
+                "variantsLabel": "異體字",
+                "formLabels": {"traditional": "繁體", "simplified": "簡體", "japanese": "日語"},
                 "wuTags": {
                     "sh": "上海",
                     "tz": "台州"
@@ -1555,7 +1593,7 @@
                         "kr": "韓國語 · 諺文 / 羅馬字",
                         "vn": "越南語 · 漢越音"
             },
-            "expandVariants": "繁簡 / 異體 做伙列出",
+            "expandVariants": "展開其他異體字",
             "examplesLabel": "試看māi：",
             "chipNong": "吳語「儂」",
             "chipSentence": "規句",
@@ -1572,7 +1610,8 @@
             "loadMore": "Koh 載入閣較濟…（{current} / {total}）",
             "groupMcChinese": "中古 · 漢語",
             "groupForeign": "域外漢字音",
-            "variantsLabel": "異體 / 繁簡",
+            "variantsLabel": "異體字",
+            "formLabels": {"traditional": "繁體", "simplified": "簡體", "japanese": "日語"},
             "wuTags": {
                         "sh": "上海",
                         "tz": "台州"
@@ -1666,7 +1705,7 @@
                     "kr": "韓國言話 · 諺文 / 字",
                     "vn": "越南言話 · 漢越音"
                 },
-                "expandVariants": "繁簡寫 組隊 顯示",
+                "expandVariants": "展開其他異體字",
                 "examplesLabel": "試々",
                 "chipNong": "呉越言話「儂」",
                 "chipSentence": "整句話",
@@ -1682,7 +1721,8 @@
                 "emptyDesc": "查查輸入 ，要試々「繁簡寫 組隊 顯示」。",
                 "loadMore": "多 加入",
                 "groupMcChinese": "中古 ·中國言話",
-                "variantsLabel": "異體 / 繁簡",
+                "variantsLabel": "異體字",
+                "formLabels": {"traditional": "繁體", "simplified": "簡體", "japanese": "日語"},
                 "wuTags": {
                     "sh": "上海",
                     "tz": "台州"
@@ -1776,7 +1816,7 @@
                     "kr": "Korean · Hangul / Romaja",
                     "vn": "Vietnamese · Sino-Vietnamese"
                 },
-                "expandVariants": "Include Simp / Trad & Variants",
+                "expandVariants": "Include other variants",
                 "examplesLabel": "Try:",
                 "chipNong": "Wu: \"you\"",
                 "chipSentence": "Phrase",
@@ -1793,7 +1833,8 @@
                 "loadMore": "Load more... ({current} / {total})",
                 "groupMcChinese": "Middle Chinese & Sinitic",
                 "groupForeign": "Sino-Xenic Readings",
-                "variantsLabel": "Variants / Simp & Trad",
+                "variantsLabel": "Other variants",
+                "formLabels": {"traditional": "Traditional", "simplified": "Simplified", "japanese": "Japanese"},
                 "wuTags": {
                     "sh": "Shanghai",
                     "tz": "Taizhou"
@@ -1887,7 +1928,7 @@
                     "kr": "韓国語 · ハングル / ローマ字",
                     "vn": "ベトナム語 · 漢越音"
                 },
-                "expandVariants": "繁簡・異体字も同時に表示",
+                "expandVariants": "その他の異体字も表示",
                 "examplesLabel": "例：",
                 "chipNong": "呉語の「あなた」",
                 "chipSentence": "全文",
@@ -1904,7 +1945,8 @@
                 "loadMore": "さらに読み込む…（{current} / {total}）",
                 "groupMcChinese": "中古 · 漢語音",
                 "groupForeign": "域外漢字音",
-                "variantsLabel": "異体字 / 繁簡",
+                "variantsLabel": "異体字",
+                "formLabels": {"traditional": "繁体字", "simplified": "簡体字", "japanese": "日本字形"},
                 "wuTags": {
                     "sh": "上海",
                     "tz": "台州"
@@ -1998,7 +2040,7 @@
                     "kr": "한국어 · 한글 / 로마자",
                     "vn": "베트남어 · 한월음"
                 },
-                "expandVariants": "번체·간체 / 이체자 함께 표시",
+                "expandVariants": "다른 이체자 함께 표시",
                 "examplesLabel": "예시:",
                 "chipNong": "오어 '당신'",
                 "chipSentence": "전문",
@@ -2015,7 +2057,8 @@
                 "loadMore": "더 보기... ({current} / {total})",
                 "groupMcChinese": "중고 · 중국 방언음",
                 "groupForeign": "역외 한자음",
-                "variantsLabel": "이체자 / 번·간체",
+                "variantsLabel": "이체자",
+                "formLabels": {"traditional": "번체", "simplified": "간체", "japanese": "일본 자형"},
                 "wuTags": {
                     "sh": "상하이",
                     "tz": "타이저우"
@@ -2109,7 +2152,7 @@
                     "kr": "Tiếng Hàn · Hangul / Romaja",
                     "vn": "Tiếng Việt · Âm Hán Việt"
                 },
-                "expandVariants": "Hiển thị đồng thời Phồn / Giản / Dị thể",
+                "expandVariants": "Hiện các dị thể khác",
                 "examplesLabel": "Thử:",
                 "chipNong": "Tiếng Ngô: \"bạn\"",
                 "chipSentence": "Cả câu",
@@ -2126,7 +2169,8 @@
                 "loadMore": "Tải thêm... ({current} / {total})",
                 "groupMcChinese": "Trung Cổ & Phương ngữ Hán",
                 "groupForeign": "Âm Hán ngoại biên",
-                "variantsLabel": "Dị thể / Phồn - Giản",
+                "variantsLabel": "Dị thể",
+                "formLabels": {"traditional": "Phồn thể", "simplified": "Giản thể", "japanese": "Dạng Nhật"},
                 "wuTags": {
                     "sh": "Thượng Hải",
                     "tz": "Thai Châu"
@@ -2349,13 +2393,18 @@
         // ───── Data index ─────
         // Row schema: 0 char, 1 unicode, 2 mc, 3 pu, 4 ct, 5 wu-shanghai, 6 wu-taizhou,
         // 7 mn, 8 kr, 9 vn, 10 jp, 11 variants
-        const charMap = new Map();
-        if (window.CHARACTER_READINGS_DATA && Array.isArray(window.CHARACTER_READINGS_DATA)) {
-            for (const row of window.CHARACTER_READINGS_DATA) charMap.set(row[0], row);
-        } else {
+        const characterForms = window.CHARACTER_FORMS || {};
+        const dictionaryData = window.CHARACTER_READINGS_DATA;
+        const { rows: charMap, lookup: characterLookup, otherVariants } = buildCharacterIndex(
+            dictionaryData || [], characterForms, window.CHARACTER_FORMS_INDEPENDENT || ''
+        );
+        if (!dictionaryData) {
             const t = I18N[getInitialLang()] || I18N['zh-Hant'];
             $('results-count-text').innerHTML = t.dataNotFound;
         }
+        favorites = new Set([...favorites].flatMap(char =>
+            charMap.has(char) ? [char] : (characterLookup.get(char) || [])));
+        updateFavBadge();
 
         // ───── Search ─────
         function triggerSearch() {
@@ -2367,34 +2416,34 @@
             const expand = $('expand-variants').checked;
 
             if (!query) {
-                displayResults(window.CHARACTER_READINGS_DATA.slice(0, 15), t.recommended);
+                displayResults([...charMap.values()].slice(0, 15), t.recommended);
                 return;
             }
 
             if (searchMode === 'char') {
                 const seen = new Set();
-                const rows = [];
-                for (const ch of Array.from(query.replace(/\s+/g, ''))) {
-                    if (!charMap.has(ch)) continue;
-                    if (!seen.has(ch)) { seen.add(ch); rows.push(charMap.get(ch)); }
-                    if (expand) {
-                        const vs = charMap.get(ch)[11];
-                        if (vs) for (const v of vs.split(',').map(s => s.trim())) {
-                            if (v && charMap.has(v) && !seen.has(v)) { seen.add(v); rows.push(charMap.get(v)); }
+                const code = query.match(/^(?:U\+)?([0-9a-f]{4,6})$/i);
+                let chars = [...query.replace(/\s+/g, '')];
+                if (code && parseInt(code[1], 16) <= 0x10FFFF) {
+                    chars = [String.fromCodePoint(parseInt(code[1], 16))];
+                }
+                for (const input of chars) {
+                    for (const char of characterLookup.get(input) || []) {
+                        if (seen.has(char)) continue;
+                        seen.add(char);
+                        if (!expand) continue;
+                        for (const variant of otherVariants(charMap.get(char))) {
+                            for (const headword of characterLookup.get(variant) || []) seen.add(headword);
                         }
                     }
                 }
-                if (rows.length === 0 && /^[0-9a-fA-F]{4,5}$/.test(query)) {
-                    const u = query.toUpperCase();
-                    const hit = window.CHARACTER_READINGS_DATA.find(r => r[1] === u);
-                    if (hit) rows.push(hit);
-                }
+                const rows = [...seen].map(char => charMap.get(char));
                 displayResults(rows, t.resultCount.replace('{n}', rows.length));
             } else {
                 const lang = $('pron-lang-select').value;
                 const q = query.toLowerCase();
                 const rows = [];
-                for (const row of window.CHARACTER_READINGS_DATA) {
+                for (const row of charMap.values()) {
                     let matched = false;
                     if (lang === 'wu' || lang === 'sh_zaonhe') {
                         const v1 = (row[5] || '').toLowerCase();
@@ -2471,13 +2520,13 @@
                 "modePron": "<ruby>讀<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby>",
                 "favLabel": "<ruby>生<rt>shēng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>本<rt>běn</rt></ruby>",
                 "pronSelectLabel": "<ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>系<rt>xì</rt></ruby>",
-                "expandVariants": "<ruby>同<rt>tóng</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>顯<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>簡<rt>jiǎn</rt></ruby> / <ruby>異<rt>yì</rt></ruby><ruby>體<rt>tǐ</rt></ruby>",
+                "expandVariants": "<ruby>展開<rt>zhǎnkāi</rt></ruby><ruby>其他<rt>qítā</rt></ruby><ruby>異體字<rt>yìtǐzì</rt></ruby>",
                 "examplesLabel": "<ruby>試<rt>shì</rt></ruby><ruby>試<rt>shì</rt></ruby>：",
                 "emptyTitle": "<ruby>沒<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>找<rt>zhǎo</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>相<rt>xiāng</rt></ruby><ruby>符<rt>fú</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>或<rt>huò</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby>",
                 "emptyDesc": "<ruby>請<rt>qǐng</rt></ruby><ruby>檢<rt>jiǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>輸<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby>，<ruby>或<rt>huò</rt></ruby><ruby>試<rt>shì</rt></ruby><ruby>試<rt>shì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>開<rt>kāi</rt></ruby>「<ruby>同<rt>tóng</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>顯<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>簡<rt>jiǎn</rt></ruby> / <ruby>異<rt>yì</rt></ruby><ruby>體<rt>tǐ</rt></ruby>」。",
                 "resultCount": "<ruby>共<rt>gòng</rt></ruby> {n} <ruby>個<rt>gè</rt></ruby><ruby>字<rt>zì</rt></ruby>",
                 "recommended": "<ruby>常<rt>cháng</rt></ruby><ruby>用<rt>yòng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>推<rt>tuī</rt></ruby><ruby>薦<rt>jiàn</rt></ruby> · <ruby>輸<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>即<rt>jí</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>詢<rt>xún</rt></ruby>",
-                "variantsLabel": "<ruby>異<rt>yì</rt></ruby><ruby>體<rt>tǐ</rt></ruby> / <ruby>繁<rt>fán</rt></ruby><ruby>簡<rt>jiǎn</rt></ruby>",
+                "variantsLabel": "<ruby>異體字<rt>yìtǐzì</rt></ruby>",
                 "langs": {
                         "mc": {
                                 "name": "<ruby>中<rt>zhōng</rt></ruby><ruby>古<rt>gǔ</rt></ruby><ruby>漢<rt>hàn</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
@@ -2520,13 +2569,13 @@
                 "modePron": "<ruby>读<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby>",
                 "favLabel": "<ruby>生<rt>shēng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>本<rt>běn</rt></ruby>",
                 "pronSelectLabel": "<ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>系<rt>xì</rt></ruby>",
-                "expandVariants": "<ruby>同<rt>tóng</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>显<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>简<rt>jiǎn</rt></ruby> / <ruby>异<rt>yì</rt></ruby><ruby>体<rt>tǐ</rt></ruby>",
+                "expandVariants": "<ruby>展开<rt>zhǎnkāi</rt></ruby><ruby>其他<rt>qítā</rt></ruby><ruby>异体字<rt>yìtǐzì</rt></ruby>",
                 "examplesLabel": "<ruby>试<rt>shì</rt></ruby><ruby>试<rt>shì</rt></ruby>：",
                 "emptyTitle": "<ruby>没<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>找<rt>zhǎo</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>相<rt>xiāng</rt></ruby><ruby>符<rt>fú</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>汉<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>或<rt>huò</rt></ruby><ruby>读<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby>",
                 "emptyDesc": "<ruby>请<rt>qǐng</rt></ruby><ruby>检<rt>jiǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>输<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby>，<ruby>或<rt>huò</rt></ruby><ruby>试<rt>shì</rt></ruby><ruby>试<rt>shì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>开<rt>kāi</rt></ruby>「<ruby>同<rt>tóng</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>显<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>简<rt>jiǎn</rt></ruby> / <ruby>异<rt>yì</rt></ruby><ruby>体<rt>tǐ</rt></ruby>」。",
                 "resultCount": "<ruby>共<rt>gòng</rt></ruby> {n} <ruby>个<rt>gè</rt></ruby><ruby>字<rt>zì</rt></ruby>",
                 "recommended": "<ruby>常<rt>cháng</rt></ruby><ruby>用<rt>yòng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>推<rt>tuī</rt></ruby><ruby>荐<rt>jiàn</rt></ruby> · <ruby>输<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>即<rt>jí</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>询<rt>xún</rt></ruby>",
-                "variantsLabel": "<ruby>异<rt>yì</rt></ruby><ruby>体<rt>tǐ</rt></ruby> / <ruby>繁<rt>fán</rt></ruby><ruby>简<rt>jiǎn</rt></ruby>",
+                "variantsLabel": "<ruby>异体字<rt>yìtǐzì</rt></ruby>",
                 "langs": {
                         "mc": {
                                 "name": "<ruby>中<rt>zhōng</rt></ruby><ruby>古<rt>gǔ</rt></ruby><ruby>汉<rt>hàn</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
@@ -2569,13 +2618,13 @@
                 "modePron": "<ruby>讀<rt>duk6</rt></ruby><ruby>音<rt>jam1</rt></ruby><ruby>反<rt>faan2</rt></ruby><ruby>查<rt>caa4</rt></ruby>",
                 "favLabel": "<ruby>生<rt>saang1</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>簿<rt>bou2</rt></ruby>",
                 "pronSelectLabel": "<ruby>反<rt>faan2</rt></ruby><ruby>查<rt>caa4</rt></ruby><ruby>音<rt>jam1</rt></ruby><ruby>系<rt>hai6</rt></ruby>",
-                "expandVariants": "<ruby>一<rt>jat1</rt></ruby><ruby>齊<rt>cai4</rt></ruby><ruby>顯<rt>hin2</rt></ruby><ruby>示<rt>si6</rt></ruby><ruby>繁<rt>faan4</rt></ruby><ruby>簡<rt>gaan2</rt></ruby> / <ruby>異<rt>ji6</rt></ruby><ruby>體<rt>tai2</rt></ruby>",
+                "expandVariants": "<ruby>展開<rt>zin2 hoi1</rt></ruby><ruby>其他<rt>kei4 taa1</rt></ruby><ruby>異體字<rt>ji6 tai2 zi6</rt></ruby>",
                 "examplesLabel": "<ruby>試<rt>si3</rt></ruby><ruby>下<rt>haa5</rt></ruby>：",
                 "emptyTitle": "<ruby>搵<rt>wan2</rt></ruby><ruby>唔<rt>m4</rt></ruby><ruby>到<rt>dou2</rt></ruby><ruby>夾<rt>gaap3</rt></ruby><ruby>嘅<rt>ge3</rt></ruby><ruby>漢<rt>hon3</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>或<rt>waak6</rt></ruby><ruby>者<rt>ze2</rt></ruby><ruby>讀<rt>duk6</rt></ruby><ruby>音<rt>jam1</rt></ruby>",
                 "emptyDesc": "<ruby>請<rt>cing2</rt></ruby><ruby>檢<rt>gim2</rt></ruby><ruby>查<rt>caa4</rt></ruby><ruby>輸<rt>syu1</rt></ruby><ruby>入<rt>jap6</rt></ruby>，<ruby>或<rt>waak6</rt></ruby><ruby>者<rt>ze2</rt></ruby><ruby>試<rt>si3</rt></ruby><ruby>下<rt>haa5</rt></ruby><ruby>開<rt>hoi1</rt></ruby><ruby>返<rt>faan1</rt></ruby>「<ruby>一<rt>jat1</rt></ruby><ruby>齊<rt>cai4</rt></ruby><ruby>顯<rt>hin2</rt></ruby><ruby>示<rt>si6</rt></ruby><ruby>繁<rt>faan4</rt></ruby><ruby>簡<rt>gaan2</rt></ruby> / <ruby>異<rt>ji6</rt></ruby><ruby>體<rt>tai2</rt></ruby>」。",
                 "resultCount": "<ruby>一<rt>jat1</rt></ruby><ruby>共<rt>gung6</rt></ruby> {n} <ruby>個<rt>go3</rt></ruby><ruby>字<rt>zi6</rt></ruby>",
                 "recommended": "<ruby>常<rt>soeng4</rt></ruby><ruby>用<rt>jung6</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>推<rt>teoi1</rt></ruby><ruby>薦<rt>zin3</rt></ruby> · <ruby>入<rt>jap6</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>即<rt>zik1</rt></ruby><ruby>時<rt>si4</rt></ruby><ruby>查<rt>caa4</rt></ruby>",
-                "variantsLabel": "<ruby>異<rt>ji6</rt></ruby><ruby>體<rt>tai2</rt></ruby> / <ruby>繁<rt>faan4</rt></ruby><ruby>簡<rt>gaan2</rt></ruby>",
+                "variantsLabel": "<ruby>異體字<rt>ji6 tai2 zi6</rt></ruby>",
                 "langs": {
                         "mc": {
                                 "name": "<ruby>中<rt>zung1</rt></ruby><ruby>古<rt>gu2</rt></ruby><ruby>漢<rt>hon3</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
@@ -2618,13 +2667,13 @@
                 "modePron": "<ruby>照<rt>ciau</rt></ruby><ruby>讀<rt>doq</rt></ruby><ruby>音<rt>in</rt></ruby><ruby>尋<rt>zhin</rt></ruby>",
                 "favLabel": "<ruby>生<rt>san</rt></ruby><ruby>字<rt>zy</rt></ruby><ruby>簿<rt>bu</rt></ruby>",
                 "pronSelectLabel": "<ruby>反<rt>fae</rt></ruby><ruby><rt>ku</rt></ruby><ruby><rt>leq</rt></ruby><ruby>尋<rt>zhin</rt></ruby> <ruby>音<rt>in</rt></ruby><ruby>系<rt>ki</rt></ruby>",
-                "expandVariants": "<ruby>繁<rt>vae</rt></ruby><ruby>簡<rt>kiae</rt></ruby><ruby>寫<rt>shia</rt></ruby> <ruby>組<rt>tsou</rt></ruby><ruby>隊<rt>de</rt></ruby> <ruby>顯<rt>hie</rt></ruby><ruby>示<rt>zy</rt></ruby><ruby><rt>chiq</rt></ruby><ruby><rt>leq</rt></ruby>",
+                "expandVariants": "展開其他異體字",
                 "examplesLabel": "<ruby>試<rt>sy</rt></ruby><ruby>々<rt>sy</rt></ruby><ruby><rt>shian</rt></ruby>：",
                 "emptyTitle": "<ruby>尋<rt>zhin</rt></ruby><ruby><rt>feq</rt></ruby><ruby><rt>ciq</rt></ruby>",
                 "emptyDesc": "<ruby>查<rt>tso</rt></ruby><ruby>查<rt>tso</rt></ruby><ruby><rt>shian</rt></ruby><ruby>輸<rt>shiu</rt></ruby><ruby>入<rt>zhiq</rt></ruby> ，<ruby>要<rt>iau</rt></ruby><ruby><rt>veq</rt></ruby><ruby>試<rt>sy</rt></ruby><ruby>々<rt>sy</rt></ruby><ruby><rt>shian</rt></ruby>「<ruby>繁<rt>vae</rt></ruby><ruby>簡<rt>kiae</rt></ruby><ruby>寫<rt>shia</rt></ruby> <ruby>組<rt>tsou</rt></ruby><ruby>隊<rt>de</rt></ruby> <ruby>顯<rt>hie</rt></ruby><ruby>示<rt>zy</rt></ruby><ruby><rt>chiq</rt></ruby><ruby><rt>leq</rt></ruby>」。",
                 "resultCount": "<ruby>攏<rt>lhon</rt></ruby><ruby>共<rt>gion</rt></ruby> {n} <ruby>隻<rt>tsy</rt></ruby><ruby>字<rt>zy</rt></ruby>",
                 "recommended": "<ruby>常<rt>dzan</rt></ruby><ruby>日<rt>niq</rt></ruby><ruby>用<rt>yion</rt></ruby><ruby><rt>keq</rt></ruby><ruby>字<rt>zy</rt></ruby> · <ruby>輸<rt>shiu</rt></ruby><ruby>入<rt>zhiq</rt></ruby><ruby><rt>beq</rt></ruby><ruby>查<rt>tso</rt></ruby><ruby><rt>liau</rt></ruby>",
-                "variantsLabel": "<ruby>異<rt>yi</rt></ruby><ruby>體<rt>thi</rt></ruby> / <ruby>繁<rt>vae</rt></ruby><ruby>簡<rt>kiae</rt></ruby>",
+                "variantsLabel": "異體字",
                 "langs": {
                         "mc": {
                                 "name": "<ruby>中<rt>cion</rt></ruby><ruby>古<rt>ku</rt></ruby><ruby>中<rt>cion</rt></ruby><ruby>國<rt>kuoq</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
@@ -2667,13 +2716,13 @@
                 "modePron": "<ruby>読<rt>doku</rt></ruby><ruby>み<rt>mi</rt></ruby><ruby>か<rt>ka</rt></ruby><ruby>ら<rt>ra</rt></ruby><ruby>逆<rt>gyaku</rt></ruby><ruby>引<rt>in</rt></ruby><ruby>き<rt>ki</rt></ruby>",
                 "favLabel": "<ruby>単<rt>tan</rt></ruby><ruby>語<rt>go</rt></ruby><ruby>帳<rt>chou</rt></ruby>",
                 "pronSelectLabel": "<ruby>対<rt>tai</rt></ruby><ruby>象<rt>shou</rt></ruby><ruby>音<rt>on</rt></ruby><ruby>系<rt>kei</rt></ruby>",
-                "expandVariants": "<ruby>繁<rt>han</rt></ruby><ruby>簡<rt>kan</rt></ruby>・<ruby>異<rt>i</rt></ruby><ruby>体<rt>tai</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>も<rt>mo</rt></ruby><ruby>同<rt>dou</rt></ruby><ruby>時<rt>ji</rt></ruby><ruby>に<rt>ni</rt></ruby><ruby>表<rt>hyou</rt></ruby><ruby>示<rt>ji</rt></ruby>",
+                "expandVariants": "その他の<ruby>異体字<rt>いたいじ</rt></ruby>も<ruby>表示<rt>ひょうじ</rt></ruby>",
                 "examplesLabel": "<ruby>例<rt>rei</rt></ruby>：",
                 "emptyTitle": "<ruby>一<rt>it</rt></ruby><ruby>致<rt>chi</rt></ruby><ruby>す<rt>su</rt></ruby><ruby>る<rt>ru</rt></ruby><ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>ま<rt>ma</rt></ruby><ruby>た<rt>ta</rt></ruby><ruby>は<rt>ha</rt></ruby><ruby>読<rt>do</rt></ruby><ruby>み<rt>mi</rt></ruby><ruby>が<rt>ga</rt></ruby><ruby>見<rt>mi</rt></ruby><ruby>つ<rt>tsu</rt></ruby><ruby>か<rt>ka</rt></ruby><ruby>り<rt>ri</rt></ruby><ruby>ま<rt>ma</rt></ruby><ruby>せ<rt>se</rt></ruby><ruby>ん<rt>n</rt></ruby><ruby>で<rt>de</rt></ruby><ruby>し<rt>shi</rt></ruby><ruby>た<rt>ta</rt></ruby>",
                 "emptyDesc": "<ruby>入<rt>nyuu</rt></ruby><ruby>力<rt>ryoku</rt></ruby><ruby>内<rt>nai</rt></ruby><ruby>容<rt>you</rt></ruby><ruby>を<rt>wo</rt></ruby><ruby>確<rt>kaku</rt></ruby><ruby>認<rt>nin</rt></ruby><ruby>す<rt>su</rt></ruby><ruby>る<rt>ru</rt></ruby><ruby>か<rt>ka</rt></ruby>、「<ruby>繁<rt>han</rt></ruby><ruby>簡<rt>kan</rt></ruby>・<ruby>異<rt>i</rt></ruby><ruby>体<rt>tai</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>も<rt>mo</rt></ruby><ruby>同<rt>dou</rt></ruby><ruby>時<rt>ji</rt></ruby><ruby>に<rt>ni</rt></ruby><ruby>表<rt>hyou</rt></ruby><ruby>示<rt>ji</rt></ruby>」<ruby>を<rt>wo</rt></ruby><ruby>お<rt>o</rt></ruby><ruby>試<rt>tame</rt></ruby><ruby>し<rt>shi</rt></ruby><ruby>く<rt>ku</rt></ruby><ruby>だ<rt>da</rt></ruby><ruby>さ<rt>sa</rt></ruby><ruby>い<rt>i</rt></ruby>。",
                 "resultCount": "<ruby>全<rt>zen</rt></ruby> {n} <ruby>字<rt>ji</rt></ruby>",
                 "recommended": "<ruby>常<rt>jou</rt></ruby><ruby>用<rt>you</rt></ruby><ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby> · <ruby>入<rt>nyuu</rt></ruby><ruby>力<rt>ryoku</rt></ruby><ruby>即<rt>soku</rt></ruby><ruby>時<rt>ji</rt></ruby><ruby>検<rt>ken</rt></ruby><ruby>索<rt>saku</rt></ruby>",
-                "variantsLabel": "<ruby>異<rt>i</rt></ruby><ruby>体<rt>tai</rt></ruby><ruby>字<rt>ji</rt></ruby> / <ruby>繁<rt>han</rt></ruby><ruby>簡<rt>kan</rt></ruby>",
+                "variantsLabel": "<ruby>異体字<rt>いたいじ</rt></ruby>",
                 "langs": {
                         "mc": {
                                 "name": "<ruby>中<rt>chuu</rt></ruby><ruby>古<rt>ko</rt></ruby><ruby>漢<rt>kan</rt></ruby><ruby>語<rt>go</rt></ruby>",
@@ -2716,13 +2765,13 @@
                 "modePron": "<ruby>발<rt>bal</rt></ruby><ruby>음<rt>eum</rt></ruby><ruby>으<rt>eu</rt></ruby><ruby>로<rt>ro</rt></ruby> <ruby>역<rt>yeok</rt></ruby><ruby>조<rt>jo</rt></ruby><ruby>회<rt>hoe</rt></ruby>",
                 "favLabel": "<ruby>단<rt>dan</rt></ruby><ruby>어<rt>eo</rt></ruby><ruby>장<rt>jang</rt></ruby>",
                 "pronSelectLabel": "<ruby>대<rt>dae</rt></ruby><ruby>상<rt>sang</rt></ruby> <ruby>음<rt>eum</rt></ruby><ruby>계<rt>gye</rt></ruby>",
-                "expandVariants": "<ruby>번<rt>beon</rt></ruby><ruby>체<rt>che</rt></ruby>·<ruby>간<rt>gan</rt></ruby><ruby>체<rt>che</rt></ruby> / <ruby>이<rt>i</rt></ruby><ruby>체<rt>che</rt></ruby><ruby>자<rt>ja</rt></ruby> <ruby>함<rt>ham</rt></ruby><ruby>께<rt>kke</rt></ruby> <ruby>표<rt>pyo</rt></ruby><ruby>시<rt>si</rt></ruby>",
+                "expandVariants": "다른 <ruby>이체자<rt>icheja</rt></ruby> 함께 표시",
                 "examplesLabel": "<ruby>예<rt>ye</rt></ruby><ruby>시<rt>si</rt></ruby>:",
                 "emptyTitle": "<ruby>일<rt>il</rt></ruby><ruby>치<rt>chi</rt></ruby><ruby>하<rt>ha</rt></ruby><ruby>는<rt>neun</rt></ruby> <ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby> <ruby>또<rt>tto</rt></ruby><ruby>는<rt>neun</rt></ruby> <ruby>발<rt>bal</rt></ruby><ruby>음<rt>eum</rt></ruby><ruby>을<rt>eul</rt></ruby> <ruby>찾<rt>chat</rt></ruby><ruby>을<rt>eul</rt></ruby> <ruby>수<rt>su</rt></ruby> <ruby>없<rt>eop</rt></ruby><ruby>습<rt>seup</rt></ruby><ruby>니<rt>ni</rt></ruby><ruby>다<rt>da</rt></ruby>",
                 "emptyDesc": "<ruby>입<rt>ip</rt></ruby><ruby>력<rt>ryeok</rt></ruby> <ruby>내<rt>nae</rt></ruby><ruby>용<rt>yong</rt></ruby><ruby>을<rt>eul</rt></ruby> <ruby>확<rt>hwak</rt></ruby><ruby>인<rt>in</rt></ruby><ruby>하<rt>ha</rt></ruby><ruby>거<rt>geo</rt></ruby><ruby>나<rt>na</rt></ruby>, ' <ruby>번<rt>beon</rt></ruby><ruby>체<rt>che</rt></ruby>·<ruby>간<rt>gan</rt></ruby><ruby>체<rt>che</rt></ruby> / <ruby>이<rt>i</rt></ruby><ruby>체<rt>che</rt></ruby><ruby>자<rt>ja</rt></ruby> <ruby>함<rt>ham</rt></ruby><ruby>께<rt>kke</rt></ruby> <ruby>표<rt>pyo</rt></ruby><ruby>시<rt>si</rt></ruby> ' <ruby>를<rt>reul</rt></ruby> <ruby>켜<rt>kyeo</rt></ruby><ruby>보<rt>bo</rt></ruby><ruby>세<rt>se</rt></ruby><ruby>요<rt>yo</rt></ruby>.",
                 "resultCount": "<ruby>총<rt>chong</rt></ruby> {n} <ruby>개<rt>gae</rt></ruby><ruby>의<rt>ui</rt></ruby> <ruby>글<rt>geul</rt></ruby><ruby>자<rt>ja</rt></ruby>",
                 "recommended": "<ruby>상<rt>sang</rt></ruby><ruby>용<rt>yong</rt></ruby><ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby> · <ruby>입<rt>ip</rt></ruby><ruby>력<rt>ryeok</rt></ruby> <ruby>즉<rt>jeuk</rt></ruby><ruby>시<rt>si</rt></ruby> <ruby>조<rt>jo</rt></ruby><ruby>회<rt>hoe</rt></ruby>",
-                "variantsLabel": "<ruby>이<rt>i</rt></ruby><ruby>체<rt>che</rt></ruby><ruby>자<rt>ja</rt></ruby> / <ruby>번<rt>beon</rt></ruby><ruby>간<rt>gan</rt></ruby>",
+                "variantsLabel": "<ruby>이체자<rt>icheja</rt></ruby>",
                 "langs": {
                         "mc": {
                                 "name": "<ruby>중<rt>jung</rt></ruby><ruby>고<rt>go</rt></ruby> <ruby>한<rt>han</rt></ruby><ruby>어<rt>eo</rt></ruby>",
@@ -2868,15 +2917,33 @@
             return subRows(pairs);
         }
 
+        function glyphFormsHtml(char, unicode, labels) {
+            const [simplified, japanese, shared] = characterForms[char] || ['', '', ''];
+            const forms = [
+                [char, 'zh-Hant', labels.traditional, unicode],
+                ...[...simplified].map(glyph => [glyph, 'zh-Hans', labels.simplified]),
+                ...[...shared].map(glyph => [glyph, 'zh-Hans', `${labels.simplified} · ${labels.japanese}`]),
+                ...[...japanese].map(glyph => [glyph, 'ja', labels.japanese])
+            ];
+            return forms.map(([glyph, lang, label, code = glyph.codePointAt(0).toString(16).toUpperCase()]) => `
+                <div class="glyph-form">
+                    <span class="glyph" lang="${lang}">${escapeHtml(glyph)}</span>
+                    <span>
+                        ${forms.length > 1 ? `<span class="glyph-label">${label}</span>` : ''}
+                        <span class="ucode">U+${code}</span>
+                    </span>
+                </div>`).join('');
+        }
+
         function createCard(row) {
             const t = I18N[currentLang] || I18N['zh-Hant'];
-            const [char, unicode, mc, pu, ct, shZh, shWl, mn, kr, vn, jp, variants] = row;
+            const [char, unicode, mc, pu, ct, shZh, shWl, mn, kr, vn, jp] = row;
             const isFav = favorites.has(char);
             const safeChar = escapeHtml(char);
 
             let variantsHtml = '';
-            if (variants) {
-                const list = variants.split(',').map(s => s.trim()).filter(Boolean);
+            const list = otherVariants(row);
+            if (list.length) {
                 variantsHtml = `<div class="variants"><span>${t.variantsLabel}</span>${list.map(v =>
                     `<a href="javascript:void(0)" class="pill" onclick="searchExample('${escapeHtml(v)}')">${escapeHtml(v)}</a>`).join('')}</div>`;
             }
@@ -2891,8 +2958,7 @@
             card.id = `char-node-${char}`;
             card.innerHTML = `
                 <div class="glyph-panel">
-                    <div class="glyph">${safeChar}</div>
-                    <div class="ucode">U+${unicode}</div>
+                    <div class="glyph-forms">${glyphFormsHtml(char, unicode, t.formLabels)}</div>
                     <div class="glyph-actions">
                         <button class="mini fav-btn ${isFav ? 'fav' : ''}" title="${isFav ? t.favRemove : t.favAdd}" onclick="toggleFavorite('${safeChar}')">${icon('star')}</button>
                         <button class="mini" title="${t.copyReadings}" onclick="copyCardData('${safeChar}')">${icon('copy')}</button>
