@@ -945,66 +945,86 @@
             font-weight: 600;
         }
 
-        /* ───────── Responsive ───────── */
-        @media (max-width: 760px) {
-            
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
+        /* ───────── English documentation block (Sinosphere map) ───────── */
+        .tool-documentation {
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
         }
-        .portal-back-link {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            padding: 5px 11px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-soft);
-            white-space: nowrap;
-            transition: all .2s;
-            display: inline-flex;
-            align-items: center;
-            font-family: inherit;
-        }
-        .portal-back-link:hover {
+        .tool-documentation[hidden] { display: none; }
+        .methodology-container {
+            max-width: 860px;
+            margin: 0 auto;
             color: var(--text-main);
-            background: var(--surface-2);
+            line-height: 1.7;
+        }
+        .methodology-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .methodology-header h2 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            line-height: 1.3;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .methodology-lead {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+        .methodology-lead strong { color: var(--text-main); }
+
+        .methodology-map-figure { margin: 28px 0 8px; }
+        .methodology-map-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            background: var(--surface-3);
+        }
+        [data-theme="dark"] .methodology-map-figure img {
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
             border-color: var(--border-hover);
         }
-        .site-footer {
-            margin-top: 56px;
-            border-top: 1px solid var(--border-soft);
-            padding: 32px 0 48px;
-        }
-        .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            font-size: 0.82rem;
+        .methodology-map-figure figcaption {
+            margin-top: 12px;
+            font-size: 0.84rem;
+            line-height: 1.6;
             color: var(--text-muted);
         }
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
+        .methodology-map-figure figcaption strong { color: var(--text-main); }
+
+        .methodology-section { margin-top: 32px; }
+        .methodology-section h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
         }
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color .2s;
-        }
-        .footer-links a:hover {
+        .methodology-section p { color: var(--text-muted); margin-bottom: 12px; }
+        .methodology-section ul { margin: 0 0 12px 1.2em; padding: 0; }
+        .methodology-section li { margin-bottom: 10px; color: var(--text-muted); }
+        .methodology-section li strong { color: var(--text-main); }
+        .methodology-section code {
+            font-family: var(--font-mono);
+            font-size: 0.86em;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: var(--surface-3);
             color: var(--text-main);
         }
 
+        /* ───────── Responsive ───────── */
+        @media (max-width: 760px) {
+            .tool-documentation { margin-top: 40px; padding-top: 28px; }
+            .methodology-header h2 { font-size: 1.3rem; }
+            
         .nav { padding: 10px 14px; }
             .brand-text p, .btn-ghost .label { display: none; }
             main { padding: 18px 14px 48px; }
@@ -1025,63 +1045,6 @@
             .brand-text h1 { font-size: .95rem; white-space: normal; line-height: 1.25; }
             .brand { gap: 8px; }
             
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-        .portal-back-link {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            padding: 5px 11px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-soft);
-            white-space: nowrap;
-            transition: all .2s;
-            display: inline-flex;
-            align-items: center;
-            font-family: inherit;
-        }
-        .portal-back-link:hover {
-            color: var(--text-main);
-            background: var(--surface-2);
-            border-color: var(--border-hover);
-        }
-        .site-footer {
-            margin-top: 56px;
-            border-top: 1px solid var(--border-soft);
-            padding: 32px 0 48px;
-        }
-        .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color .2s;
-        }
-        .footer-links a:hover {
-            color: var(--text-main);
-        }
-
         .nav { gap: 8px; }
             .nav-actions { gap: 6px; }
             .grid, .grid.foreign { grid-template-columns: 1fr; }
@@ -1200,9 +1163,73 @@
 
         <div id="results-list" class="results"></div>
         <button id="load-more-btn" class="more" style="display:none" onclick="loadMore()">載入更多…</button>
+
+        <!-- English-only documentation block: static HTML so crawlers see it; shown when the UI language is English (see changeLanguage). -->
+        <article class="tool-documentation" id="characterreadings-methodology" lang="en" aria-labelledby="characterreadings-methodology-title">
+            <div class="methodology-container">
+                <header class="methodology-header">
+                    <p class="methodology-eyebrow">Sinosphere phonology &amp; lexicon · overview</p>
+                    <h2 id="characterreadings-methodology-title">Sinosphere Character Readings: Historical Phonology &amp; Linguistic Geography</h2>
+                    <p class="methodology-lead">
+                        Across East and Mainland Southeast Asia, Chinese characters&mdash;<strong>Hanzi</strong> in Chinese, <strong>Kanji</strong> in Japanese, <strong>Hanja</strong> in Korean and <strong>Ch&#7919; H&aacute;n</strong> in Vietnamese&mdash;have served as a shared literary carrier for more than two millennia. Written forms stayed largely unified while spoken pronunciations diverged across mountain ranges, river basins and national borders. <strong>CharacterReadings</strong> indexes <strong>20,902 characters</strong> across nine phonological traditions&mdash;Middle Chinese, Mandarin, Cantonese, Hokkien, Shanghainese, Taizhou Wu, Japanese, Korean and Vietnamese&mdash;pairing native orthographies with Latin romanization so readers anywhere can trace how ancient sounds evolved across the Sinosphere. Coverage differs by variety: Mandarin, Cantonese and Korean readings exist for almost every character, while Wu, Middle Chinese, Japanese and Vietnamese readings cover roughly 11,000&ndash;14,000 of them.
+                    </p>
+                </header>
+
+                <figure class="methodology-map-figure">
+                    <img
+                        src="/characterreadings/assets/sinosphere-languages-map.jpg"
+                        alt="Map of Sinosphere languages across East and Southeast Asia, colour-coded by language: Mandarin, Jin, Wu, Hui, Gan, Xiang, Hakka, Yue, Ping, the Min branches, Japanese, Okinawan, Korean, Jeju, Vietnamese, Zhuang, Miao and Hmong."
+                        width="2048"
+                        height="1626"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <figcaption>
+                        <strong>Geographic landscape of Sinitic and neighboring languages.</strong> Mandarin (red) covers the north, northwest and southwest, with Jin (dark maroon) on the Loess Plateau. Wu (purple) lies in the Yangtze Delta and Zhejiang; Hui (rose), Gan (slate blue) and Xiang (cyan) sit in between. Hakka (brown), Yue/Cantonese (orange) and Ping (rust) occupy the south, and the Min branches (green, teal and brown shades) line the southeastern coast, Hainan and Taiwan. Beyond the Sinitic family: Japanese and Okinawan (pink/magenta), Korean and Jeju (deep blue) and Vietnamese (yellow).
+                    </figcaption>
+                </figure>
+
+                <section class="methodology-section">
+                    <h3>1. Reading the map: Sinitic divergence &amp; Sino-Xenic layers</h3>
+                    <p>
+                        The phonological landscape of the Sinosphere is far from uniform. Historical migration, administrative standardization and geographic isolation produced distinct regional strata:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Northern &amp; interior Sinitic (Mandarin &amp; Jin).</strong> In most <strong>Mandarin</strong> varieties the Middle Chinese final <code>-m</code> merged into <code>-n</code> and the stop finals <code>-p</code>, <code>-t</code>, <code>-k</code> were lost (some Mandarin varieties keep a glottal stop). On the Loess Plateau, <strong>Jin</strong> stands apart by retaining a glottal-stop ending (<code>-&#660;</code>) in syllables that descend from the Middle Chinese entering tone.
+                        </li>
+                        <li>
+                            <strong>Eastern Yangtze &amp; central transition zones (Wu, Hui, Gan &amp; Xiang).</strong> <strong>Wu</strong>&mdash;represented here by northern <strong>Shanghainese</strong> and southern <strong>Taizhou Wu</strong>&mdash;is one of the few Sinitic groups (along with Old Xiang) that keeps the Middle Chinese three-way contrast between voiceless, aspirated and voiced obstruents, and many varieties retain glottal-stop endings in entering-tone syllables. <strong>Hui</strong>, <strong>Gan</strong> and <strong>Xiang</strong> form transition belts between the northern plains and the southern highlands.
+                        </li>
+                        <li>
+                            <strong>Southern Sinitic conservatism (Yue, Ping &amp; Hakka).</strong> <strong>Yue / Cantonese</strong> and neighboring <strong>Ping</strong> in Guangdong and Guangxi, together with <strong>Hakka</strong> across Guangdong, Fujian, Jiangxi and Taiwan, largely preserve the Middle Chinese nasal codas (<code>-m</code>, <code>-n</code>, <code>-ng</code>) and stop endings (<code>-p</code>, <code>-t</code>, <code>-k</code>), which makes them a practical window into Tang&ndash;Song rhyming practice.
+                        </li>
+                        <li>
+                            <strong>The coastal Min continuum (Hokkien &amp; sister varieties).</strong> The <strong>Min</strong> group&mdash;<strong>Hokkien</strong>, <strong>Teochew</strong>, <strong>Puxian</strong>, <strong>Fuzhounese</strong>, <strong>Northern</strong> and <strong>Central Min</strong>, <strong>Leizhounese</strong> and <strong>Hainanese</strong>&mdash;is generally thought to have split from the rest of Chinese earlier than the Sui&ndash;Tang standard, around the Han and Six Dynasties period. It keeps archaic traits such as bilabial initials where Mandarin has <em>f-</em>, and dental stops where Mandarin has <em>zh-</em>/<em>ch-</em>. CharacterReadings indexes it through Hokkien in T&acirc;i-l&ocirc; romanization, including the layered literary (<em>wen</em>) and colloquial (<em>bai</em>) readings.
+                        </li>
+                        <li>
+                            <strong>Sino-Xenic traditions (Japanese, Korean &amp; Vietnamese).</strong> Neighboring languages absorbed large layers of Chinese vocabulary. <strong>Japanese</strong> (with Okinawan on the Ryukyu Islands) preserves both the Southern Dynasties-era <em>Go-on</em> and the Tang-era, Chang&rsquo;an-based <em>Kan-on</em> readings. <strong>Korean</strong> (with Jeju) keeps the final <code>-m</code>, <code>-p</code> and <code>-k</code> and renders the old <code>-t</code> as <code>-l</code>. <strong>Vietnamese</strong>, bordered by Kra-Dai and Hmong-Mien speaking regions (Zhuang, Miao, Hmong on the map), keeps six tones and faithful consonantal finals in its <em>H&aacute;n-Vi&#7879;t</em> vocabulary.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="methodology-section">
+                    <h3>2. Notation &amp; reverse phonetic search</h3>
+                    <p>
+                        Comparing readings across nine traditions normally requires fluency in Chinese phonological notation, Japanese kana, Korean Hangul and the International Phonetic Alphabet. CharacterReadings puts each tradition next to an accessible Latin transcription:
+                    </p>
+                    <ul>
+                        <li><strong>Middle Chinese:</strong> a Latin reconstruction shown with its <em>Guangyun</em> category&mdash;initial, rime group, grade, open/closed type, tone and rhyme.</li>
+                        <li><strong>Mandarin, Cantonese &amp; Hokkien:</strong> Hanyu Pinyin with tone marks, LSHK Jyutping with tone numbers 1&ndash;6, and T&acirc;i-l&ocirc;.</li>
+                        <li><strong>Shanghainese &amp; Taizhou Wu:</strong> Wugniu-style Latin romanization, given without tone marks.</li>
+                        <li><strong>Japanese, Korean &amp; Sino-Vietnamese:</strong> kana with romaji (Go-on and Kan-on shown separately), Hangul with Revised Romanization, and Vietnamese Qu&#7889;c ng&#7919;.</li>
+                    </ul>
+                    <p>
+                        Type a single character, a word or a line of classical poetry into the search bar to compare readings side by side, or switch to <strong>Reverse Lookup</strong> to find characters by their romanized pronunciation in Mandarin, Cantonese, Hokkien, Wu, Middle Chinese, Japanese, Korean or Vietnamese.
+                    </p>
+                </section>
             </div>
-        </div>
-    </div>
+        </article>
 
         <footer class="site-footer">
             <div class="footer-inner">
@@ -2307,6 +2334,9 @@
             try { localStorage.setItem('characterreadings_lang', lang); } catch (e) {}
             document.documentElement.lang = lang;
             $('lang-select').value = lang;
+            // The Sinosphere documentation block is English text: show it on the English page only.
+            const docBlock = $('characterreadings-methodology');
+            if (docBlock) docBlock.hidden = lang !== 'en';
 
             const t = I18N[lang];
             document.title = t.title;
