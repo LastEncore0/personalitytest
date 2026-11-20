@@ -12,7 +12,7 @@
     <link rel="canonical" href="https://zerostudio.cc/characterreadings/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-body: #f5f4ef;
@@ -20,12 +20,12 @@
             --surface-1: #ffffff;
             --surface-2: #f8f7f2;
             --surface-3: #edebe2;
-            --text-main: #2b2b2b;
-            --text-muted: #6e6b63;
-            --text-faint: #9c978b;
-            --border: #e3e0d3;
-            --border-soft: #ece9dd;
-            --border-hover: #b8b3a2;
+            --text-main: #222d28;
+            --text-muted: #5e6a62;
+            --text-faint: #8e8a7f;
+            --border: rgba(34, 45, 40, 0.13);
+            --border-soft: rgba(34, 45, 40, 0.08);
+            --border-hover: rgba(34, 45, 40, 0.28);
             --accent: #9e2a2b;
             --accent-soft: rgba(158, 42, 43, 0.08);
             --accent-hover: #7f2122;
@@ -40,8 +40,8 @@
             --c-kr: #319795;
             --c-vn: #38a169;
 
-            --radius-sm: 6px;
-            --radius-md: 10px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
             --radius-lg: 16px;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
             --shadow-md: 0 4px 14px rgba(0,0,0,0.06);
@@ -49,6 +49,8 @@
 
             --font-serif: "Siauzy", "Noto Serif TC", "Source Han Serif TC", "Songti TC", "Songti SC", Georgia, serif;
             --font-sans: "Siauzy", "Noto Sans TC", "PingFang TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-display-en: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            --font-sans-en: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
             --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
         }
 
@@ -61,9 +63,9 @@
             --text-main: #ecebe6;
             --text-muted: #9e9c94;
             --text-faint: #6e6c64;
-            --border: #2c2c32;
-            --border-soft: #26262b;
-            --border-hover: #484852;
+            --border: rgba(236, 235, 230, 0.13);
+            --border-soft: rgba(236, 235, 230, 0.08);
+            --border-hover: rgba(236, 235, 230, 0.28);
             --accent: #d74e50;
             --accent-soft: rgba(215, 78, 80, 0.14);
             --accent-hover: #e56b6d;
@@ -83,6 +85,7 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             background: var(--bg-body);
             color: var(--text-main);
@@ -92,8 +95,21 @@
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
         }
+        html[lang="en"] {
+            --font-sans: var(--font-sans-en);
+        }
+        html[lang="en"] body {
+            font-family: var(--font-sans-en);
+        }
 
         button { font: inherit; color: inherit; }
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
         /* Every inline SVG icon must be sized, otherwise it fills its container */
         svg.i {
             width: 1em; height: 1em; flex: none;
@@ -106,80 +122,61 @@
         .mini.fav svg.i { fill: currentColor; }
 
         /* ───────── Header ───────── */
-        header {
+        body > header {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: var(--bg-card);
+            background: rgba(255, 255, 255, 0.9);
             border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(12px);
         }
-        
+        [data-theme="dark"] body > header {
+            background: rgba(28, 28, 31, 0.9);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
         .nav-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             min-width: 0;
+            flex: 1 1 auto;
         }
         .portal-back-link {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
+            font-weight: 500;
             color: var(--text-muted);
             text-decoration: none;
-            padding: 5px 11px;
+            height: 36px;
+            padding: 0 12px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-soft);
+            background: var(--surface-2);
             white-space: nowrap;
             transition: all .2s;
             display: inline-flex;
             align-items: center;
+            flex-shrink: 0;
             font-family: inherit;
         }
         .portal-back-link:hover {
             color: var(--text-main);
-            background: var(--surface-2);
+            background: var(--surface-3);
             border-color: var(--border-hover);
         }
-        .site-footer {
-            margin-top: 56px;
-            border-top: 1px solid var(--border-soft);
-            padding: 32px 0 48px;
-        }
-        .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color .2s;
-        }
-        .footer-links a:hover {
-            color: var(--text-main);
-        }
-
-        .nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+            flex-shrink: 0;
         }
         .brand {
             display: flex;
@@ -192,55 +189,52 @@
         .brand-text { min-width: 0; }
         .brand-text h1, .brand-text p { white-space: nowrap; }
         .brand-text p { overflow: hidden; text-overflow: ellipsis; }
-                .brand-logo {
+        .brand-logo {
             flex: none;
             width: 38px;
             height: 38px;
             border-radius: var(--radius-sm);
-            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
             display: block;
             transition: transform .2s, box-shadow .2s;
         }
         .brand:hover .brand-logo {
-            transform: scale(1.05);
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
-        }
-        .brand-seal {
-            flex: none;
-            width: 38px;
-            height: 38px;
-            background: var(--accent);
-            color: #fff;
-            border-radius: var(--radius-sm);
-            display: grid;
-            place-items: center;
-            font-family: var(--font-serif);
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            box-shadow: 0 2px 6px rgba(158, 42, 43, 0.35);
+            transform: scale(1.04);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
         }
         .brand-text h1 {
             font-family: var(--font-serif);
             font-size: 1.18rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: baseline;
             gap: 8px;
+            line-height: 1.25;
+        }
+        html[lang="en"] .brand-text h1 {
+            font-family: var(--font-display-en);
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
         }
         .brand-text h1 em {
             font-style: normal;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-family: var(--font-mono);
             color: var(--accent);
             border: 1px solid var(--accent);
-            padding: 1px 6px;
+            padding: 1px 7px;
             border-radius: 999px;
         }
         .brand-text p {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
+            margin-top: 1px;
+        }
+        html[lang="en"] .brand-text p {
+            letter-spacing: 0.01em;
         }
 
         .nav-actions {
@@ -253,16 +247,23 @@
             background: transparent;
             border: 1px solid var(--border-soft);
             color: var(--text-muted);
-            padding: 7px 12px;
+            height: 36px;
+            padding: 0 12px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
             transition: all .2s;
+        }
+        .btn-ghost#theme-btn {
+            width: 36px;
+            padding: 0;
+            justify-content: center;
         }
         .btn-ghost:hover {
             background: var(--surface-2);
@@ -314,6 +315,7 @@
             cursor: pointer;
             outline: none;
             padding: 0 2px;
+            height: 100%;
         }
         .lang-select option {
             background: var(--bg-card);
@@ -324,7 +326,7 @@
         main {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 28px 20px 80px;
+            padding: 28px 24px 80px;
         }
 
         /* ───────── Search Box ───────── */
@@ -332,7 +334,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 22px 24px 18px;
+            padding: 22px 24px 20px;
             box-shadow: var(--shadow-sm);
             margin-bottom: 24px;
         }
@@ -358,15 +360,22 @@
         .search-input {
             width: 100%;
             height: 48px;
-            padding: 0 46px 0 48px;
+            padding: 0 46px 0 46px;
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             font-family: var(--font-serif);
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: var(--text-main);
             outline: none;
             transition: all .2s;
+        }
+        html[lang="en"] .search-input {
+            font-family: var(--font-sans-en);
+            font-size: 0.98rem;
+        }
+        .search-input::placeholder {
+            color: var(--text-faint);
         }
         .search-input:focus {
             background: var(--bg-card);
@@ -395,14 +404,18 @@
             background: var(--accent);
             color: #fff;
             border: none;
-            padding: 0 24px;
+            height: 48px;
+            padding: 0 26px;
             border-radius: var(--radius-md);
             font-family: inherit;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             transition: background .2s, transform .1s;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         .search-btn:hover { background: var(--accent-hover); }
         .search-btn:active { transform: translateY(1px); }
@@ -410,27 +423,31 @@
         .options {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px 16px;
             align-items: center;
             margin-top: 14px;
             padding-top: 14px;
             border-top: 1px dashed var(--border);
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
         }
         .seg {
             display: inline-flex;
+            align-items: center;
+            height: 38px;
             background: var(--surface-2);
             padding: 3px;
-            border-radius: var(--radius-sm);
+            border-radius: 9px;
             border: 1px solid var(--border-soft);
+            gap: 2px;
         }
         .seg button {
             background: transparent;
             border: none;
-            padding: 4px 14px;
-            border-radius: 4px;
-            font-size: 0.85rem;
+            height: 30px;
+            padding: 0 14px;
+            border-radius: 6px;
+            font-size: 0.84rem;
             color: var(--text-muted);
             cursor: pointer;
             font-family: inherit;
@@ -439,69 +456,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 36px;
-        }
-        .seg button ruby, .search-btn ruby, .fav-toggle-btn ruby, .pron-select ruby, .check ruby, #examples-label ruby, .brand-title ruby, .empty-state ruby, .lang-head ruby, .variants ruby, #results-count-text ruby, .ui-ruby ruby {
-            display: inline-flex;
-            flex-direction: column-reverse;
-            align-items: center;
-            line-height: 1.15;
-            padding: 0 1px;
-            vertical-align: text-bottom;
-        }
-        .seg button rt, .fav-toggle-btn rt, .pron-select rt, .check rt, #examples-label rt, .brand-title rt, .empty-state rt, .lang-head rt, .variants rt, #results-count-text rt, .ui-ruby rt {
-            display: block;
-            font-size: 0.58em;
-            line-height: 1;
-            margin-bottom: 2px;
-            color: var(--text-faint);
-            font-family: var(--font-mono, monospace);
-            font-weight: 500;
-            letter-spacing: -0.01em;
             white-space: nowrap;
-        }
-        .lang-head ruby {
-            font-family: var(--font-sans);
-        }
-        .lang-head .lang-name ruby {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-        .lang-head .lang-note ruby {
-            color: var(--text-faint);
-            font-weight: 400;
-        }
-        .empty-state h3 ruby {
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-        .empty-state p ruby {
-            font-size: 0.88rem;
-        }
-        .variants ruby {
-            font-size: 0.76rem;
-        }
-        #results-count-text ruby {
-            font-size: 0.84rem;
-        }
-        .seg button.active rt {
-            color: var(--accent);
-            font-weight: 600;
-        }
-        .search-btn rt {
-            display: block;
-            font-size: 0.6em;
             line-height: 1;
-            margin-bottom: 2px;
-            color: rgba(255, 255, 255, 0.85);
-            font-family: var(--font-mono, monospace);
-            font-weight: 400;
-            white-space: nowrap;
-        }
-        .brand-title rt {
-            font-size: 0.42em;
-            margin-bottom: 3px;
-            font-weight: 400;
         }
         .seg button.active {
             background: var(--bg-card);
@@ -509,33 +465,67 @@
             box-shadow: var(--shadow-sm);
             font-weight: 600;
         }
-        .select {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 5px 10px;
-            border-radius: var(--radius-sm);
-            font-family: inherit;
-            font-size: 0.84rem;
-            outline: none;
-        }
         .pron-select {
             display: none;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            height: 38px;
+        }
+        .pron-select span {
+            white-space: nowrap;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .select {
+            height: 38px;
+            min-width: 245px;
+            padding: 0 34px 0 12px;
+            background-color: var(--surface-2);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6b63' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 11px center;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            white-space: nowrap;
+            line-height: 36px;
+            transition: border-color .15s, background-color .15s;
+        }
+        .select:hover, .select:focus {
+            border-color: var(--border-hover);
+            background-color: var(--bg-card);
+        }
+        [data-theme="dark"] .select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239e9c94' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
         }
         .check {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
+            height: 38px;
             cursor: pointer;
             user-select: none;
             margin-left: auto;
+            white-space: nowrap;
+            font-size: 0.84rem;
         }
-        .check input { accent-color: var(--accent); cursor: pointer; }
+        .check input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
 
         .examples {
-            margin-top: 12px;
+            margin-top: 14px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -543,51 +533,92 @@
             font-size: 0.8rem;
             color: var(--text-faint);
         }
+        #examples-label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-faint);
+            margin-right: 2px;
+            white-space: nowrap;
+        }
         .chip {
-            background: var(--surface-2);
-            border: 1px solid var(--border-soft);
-            color: var(--text-muted);
-            padding: 2px 9px;
+            height: 32px;
+            padding: 0 12px;
             border-radius: 999px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
             cursor: pointer;
             transition: all .15s;
-            font-family: var(--font-serif);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            line-height: 1;
+            font-family: inherit;
         }
         .chip:hover {
             border-color: var(--accent);
             color: var(--accent);
             background: var(--accent-soft);
         }
-        .chip small {
-            font-family: var(--font-sans);
-            color: var(--text-faint);
-            margin-left: 4px;
+        .chip-main {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-main);
         }
+        .chip:hover .chip-main { color: var(--accent); }
+        .chip-sep {
+            color: var(--text-faint);
+            font-size: 0.78rem;
+        }
+        .chip-meta {
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .chip:hover .chip-meta { color: var(--accent); }
+        .chip-code {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 0.77rem;
+            color: var(--text-main);
+        }
+        #chip-sh-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .chip:hover .chip-code { color: var(--accent); }
 
         /* ───────── Stats bar ───────── */
         .stats {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
             margin-bottom: 14px;
             font-size: 0.84rem;
             color: var(--text-muted);
         }
-        .stats .tools { display: flex; gap: 8px; }
+        .stats .tools { display: flex; gap: 8px; flex-shrink: 0; }
         .btn-sm {
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text-muted);
-            padding: 3px 8px;
-            border-radius: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
             font-size: 0.76rem;
+            font-weight: 500;
             cursor: pointer;
-            font-family: inherit;
+            font-family: var(--font-mono);
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            transition: all .15s;
         }
-        .btn-sm:hover { background: var(--surface-2); color: var(--text-main); }
+        .btn-sm:hover { background: var(--surface-2); border-color: var(--border-hover); color: var(--text-main); }
 
         /* ───────── Results Grid ───────── */
         .results {
@@ -610,11 +641,11 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 18px 20px;
+            padding: 20px 22px;
             box-shadow: var(--shadow-sm);
             display: grid;
-            grid-template-columns: 172px minmax(0, 1fr);
-            gap: 22px;
+            grid-template-columns: 186px minmax(0, 1fr);
+            gap: 24px;
             transition: border-color .2s, box-shadow .2s;
         }
         .card:hover {
@@ -624,7 +655,7 @@
 
         .glyph-panel {
             border-right: 1px dashed var(--border);
-            padding-right: 18px;
+            padding-right: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -633,23 +664,23 @@
         }
         .glyph-forms {
             display: grid;
-            gap: 7px;
+            gap: 8px;
             min-width: 0;
         }
         .glyph-form {
             display: grid;
             grid-template-columns: max-content minmax(0, 1fr);
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             text-align: start;
         }
         .glyph-form + .glyph-form {
             border-top: 1px solid var(--border-soft);
-            padding-top: 7px;
+            padding-top: 8px;
         }
         .glyph-form:only-child {
             grid-template-columns: 1fr;
-            gap: 2px;
+            gap: 3px;
             text-align: center;
         }
         .glyph {
@@ -665,26 +696,27 @@
         .glyph[lang="ja"] {
             font-family: "Noto Serif JP", "Source Han Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
         }
-        .glyph-form:not(:first-child) .glyph { font-size: 2.5rem; }
+        .glyph-form:not(:first-child) .glyph { font-size: 2.45rem; }
         .glyph-label {
             display: block;
-            font-size: .76rem;
+            font-size: .74rem;
             color: var(--text-muted);
+            line-height: 1.3;
         }
         .ucode {
             display: block;
             font-family: var(--font-mono);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
         }
         .glyph-actions {
-            margin-top: 10px;
+            margin-top: 12px;
             display: flex;
             gap: 6px;
         }
         .mini {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-soft);
             background: var(--surface-2);
@@ -694,7 +726,7 @@
             place-items: center;
             transition: all .15s;
         }
-        .mini:hover { background: var(--surface-3); color: var(--text-main); }
+        .mini:hover { background: var(--surface-3); border-color: var(--border-hover); color: var(--text-main); }
         .mini.fav.fav-btn {
             background: #fff5f5;
             border-color: #feb2b2;
@@ -713,41 +745,23 @@
             gap: 12px;
             min-width: 0;
         }
-        .group-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-faint);
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .group-label::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border-soft);
-        }
-
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 8px 12px;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 10px 12px;
         }
-        .grid.foreign {
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        html[lang="en"] .grid {
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
         }
 
         .lang {
             background: var(--surface-2);
             border: 1px solid var(--border-soft);
-            border-radius: var(--radius-sm);
-            padding: 8px 11px;
+            border-radius: 10px;
+            padding: 10px 13px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
             min-width: 0;
         }
         .lang.wide {
@@ -756,15 +770,17 @@
         .lang-head {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
+            gap: 8px;
+            font-size: 0.8rem;
             color: var(--text-muted);
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-soft);
         }
         /* Language icon: always ONE Han character on a coloured tile, never translated */
         .lang-head .ico {
             font-family: var(--font-serif);
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1;
             width: 24px;
             height: 24px;
@@ -779,22 +795,30 @@
         .lang-name {
             font-weight: 600;
             color: var(--text-main);
+            white-space: nowrap;
         }
         .lang-note {
-            font-size: 0.7rem;
-            color: var(--text-faint);
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            color: var(--text-muted);
+            background: var(--surface-1);
+            border: 1px solid var(--border-soft);
+            padding: 2px 7px;
+            border-radius: 999px;
             margin-left: auto;
             white-space: nowrap;
+            line-height: 1.25;
         }
 
         .vals {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 6px;
+            gap: 4px 8px;
             align-items: baseline;
+            min-width: 0;
         }
         .val {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--text-main);
             font-weight: 500;
             word-break: break-word;
@@ -809,53 +833,96 @@
             margin-left: 2px;
         }
 
-        /* Middle Chinese list */
+        /* Middle Chinese list & English Guangyun pill badges */
         .mc-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 12px;
+            gap: 8px 14px;
+        }
+        html[lang="en"] .mc-list {
+            flex-direction: column;
+            gap: 7px;
         }
         .mc-item {
             display: inline-flex;
-            align-items: baseline;
-            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 8px;
         }
         .mc-item .val {
             font-family: var(--font-serif);
             font-weight: 600;
             color: var(--accent);
-            font-size: 1.02rem;
+            font-size: 1.05rem;
+            min-width: 58px;
+        }
+        html[lang="en"] .mc-item .val {
+            font-family: var(--font-mono);
+            font-size: 0.96rem;
         }
         .mc-item .gloss {
             font-size: 0.78rem;
             color: var(--text-muted);
             background: var(--surface-1);
-            padding: 1px 6px;
-            border-radius: 3px;
+            padding: 2px 7px;
+            border-radius: 5px;
             border: 1px solid var(--border-soft);
         }
+        .mc-pills {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+        .mc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            line-height: 1.25;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--surface-1);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        .mc-pill-k {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-faint);
+        }
 
-        /* Sub-dialects (Wu: Shanghai, Taizhou) */
+        /* Sub-dialects (Wu: Shanghai, Taizhou; Japanese: Go-on / Kan-on) */
         .subs {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
         }
         .sub {
-            display: flex;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
             align-items: baseline;
             gap: 8px;
             font-size: 0.88rem;
         }
+        html[lang="en"] .sub {
+            grid-template-columns: 102px minmax(0, 1fr);
+            gap: 10px;
+        }
         .sub-tag {
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             color: var(--text-muted);
             background: var(--surface-1);
             border: 1px solid var(--border-soft);
-            padding: 0 5px;
-            border-radius: 3px;
+            padding: 1px 7px;
+            border-radius: 5px;
             font-weight: 600;
-            flex-shrink: 0;
+            white-space: nowrap;
+            text-align: center;
         }
 
         /* Variants row */
@@ -866,7 +933,7 @@
             flex-wrap: wrap;
             font-size: 0.8rem;
             color: var(--text-muted);
-            padding-top: 6px;
+            padding-top: 8px;
             border-top: 1px dashed var(--border-soft);
         }
         .variants span { color: var(--text-faint); font-size: 0.74rem; }
@@ -877,7 +944,7 @@
             border: 1px solid var(--border-soft);
             color: var(--text-main);
             padding: 0 8px;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             text-decoration: none;
             transition: all .15s;
@@ -921,13 +988,13 @@
             border-radius: 999px;
             opacity: 0;
             pointer-events: none;
-            font-size: .88rem; box-shadow: var(--shadow-lg);
+            font-size: .88rem;
+            box-shadow: var(--shadow-lg);
             transition: opacity .25s, transform .25s;
             z-index: 100;
         }
         .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-        
         /* ───────── Wu Xiaozi (Siauzy / 思源宋體) ───────── */
         @font-face {
             font-family: 'Siauzy';
@@ -945,111 +1012,612 @@
             font-weight: 600;
         }
 
-        /* ───────── English documentation block (Sinosphere map) ───────── */
+        /* ───────── Editorial Linguistic Atlas (Sinosphere article) ───────── */
         .tool-documentation {
-            margin-top: 56px;
-            padding-top: 40px;
+            margin-top: 64px;
+            padding-top: 48px;
             border-top: 1px solid var(--border);
         }
         .tool-documentation[hidden] { display: none; }
         .methodology-container {
-            max-width: 860px;
+            max-width: 100%;
             margin: 0 auto;
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.75;
+            font-family: var(--font-sans-en);
+        }
+        .methodology-header {
+            display: grid;
+            gap: 20px;
         }
         .methodology-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: var(--font-mono);
             font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
+            font-weight: 500;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--accent);
-            margin-bottom: 8px;
+            margin: 0;
+        }
+        .eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
         }
         .methodology-header h2 {
-            font-family: var(--font-serif);
-            font-size: 1.6rem;
-            line-height: 1.3;
-            font-weight: 700;
-            margin-bottom: 14px;
+            font-family: var(--font-display-en);
+            font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+            line-height: 1.18;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+            max-width: 24ch;
+            margin: 0;
         }
         .methodology-lead {
-            font-size: 1rem;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 68ch;
+        }
+        .methodology-lead strong { color: var(--text-main); font-weight: 600; }
+
+        .methodology-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .metric-value {
+            font-family: var(--font-display-en);
+            font-size: 1.55rem;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+        .metric-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
             color: var(--text-muted);
         }
-        .methodology-lead strong { color: var(--text-main); }
 
-        .methodology-map-figure { margin: 28px 0 8px; }
-        .methodology-map-figure img {
+        /* FIG. 01 Two-column cartographic gallery */
+        .methodology-map-gallery {
+            margin: 34px 0 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            box-shadow: var(--shadow-sm);
+        }
+        .map-stage {
+            background: #14191e;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .map-zoom-btn {
             display: block;
             width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: zoom-in;
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .map-zoom-btn img {
+            display: block;
+            width: 100%;
+            max-height: 480px;
             height: auto;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-md);
-            background: var(--surface-3);
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            transition: transform .35s ease;
         }
-        [data-theme="dark"] .methodology-map-figure img {
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
-            border-color: var(--border-hover);
+        .map-zoom-btn:hover img {
+            transform: scale(1.012);
         }
-        .methodology-map-figure figcaption {
-            margin-top: 12px;
+        .map-zoom-pill {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(20, 25, 30, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f5f4ef;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+            backdrop-filter: blur(6px);
+            transition: background .2s, border-color .2s;
+        }
+        .map-zoom-btn:hover .map-zoom-pill {
+            background: rgba(158, 42, 43, 0.92);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .map-sidebar {
+            padding: 24px 26px;
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: var(--bg-card);
+        }
+        .map-fig-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .map-legend {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-main);
+            min-width: 0;
+        }
+        .legend-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+        }
+        .map-caption-text {
             font-size: 0.84rem;
-            line-height: 1.6;
+            line-height: 1.68;
             color: var(--text-muted);
+            border-top: 1px solid var(--border-soft);
+            padding-top: 14px;
         }
-        .methodology-map-figure figcaption strong { color: var(--text-main); }
+        .map-caption-text strong { color: var(--text-main); font-weight: 600; }
 
-        .methodology-section { margin-top: 32px; }
-        .methodology-section h3 {
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
-            margin-bottom: 10px;
+        /* Editorial Sections */
+        .methodology-section {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-soft);
         }
-        .methodology-section p { color: var(--text-muted); margin-bottom: 12px; }
-        .methodology-section ul { margin: 0 0 12px 1.2em; padding: 0; }
-        .methodology-section li { margin-bottom: 10px; color: var(--text-muted); }
-        .methodology-section li strong { color: var(--text-main); }
+        .section-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 6px;
+        }
+        .methodology-section h3 {
+            font-family: var(--font-display-en);
+            font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .methodology-section > p {
+            color: var(--text-muted);
+            max-width: 68ch;
+            margin-bottom: 20px;
+            font-size: 0.94rem;
+            line-height: 1.75;
+        }
         .methodology-section code {
             font-family: var(--font-mono);
-            font-size: 0.86em;
-            padding: 1px 5px;
-            border-radius: 4px;
-            background: var(--surface-3);
+            font-size: 0.84em;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
             color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        /* Section 1: 5 Phonological Strata Bento Grid */
+        .strata-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .strata-card {
+            grid-column: span 2;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .strata-card:nth-child(4),
+        .strata-card:nth-child(5) {
+            grid-column: span 3;
+        }
+        .strata-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-sm);
+        }
+        .strata-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .strata-index {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+        .strata-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .strata-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14);
+        }
+        .strata-card h4 {
+            font-family: var(--font-display-en);
+            font-size: 1.08rem;
+            font-weight: 400;
+            line-height: 1.35;
+            color: var(--text-main);
+            margin: 0;
+        }
+        .strata-card p {
+            font-size: 0.89rem;
+            line-height: 1.72;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .strata-card strong { color: var(--text-main); font-weight: 600; }
+
+        /* Section 2: 2x2 Notation Specification Matrix */
+        .notation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .notation-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .notation-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .notation-card h4 {
+            font-family: var(--font-display-en);
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin: 0;
+        }
+        .notation-badges {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .notation-badges span {
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .notation-card p {
+            font-size: 0.89rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .methodology-cta {
+            margin-top: 20px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .methodology-cta p {
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            max-width: 72ch;
+            margin: 0;
+        }
+        .methodology-cta strong { color: var(--text-main); }
+        .cta-top-btn {
+            flex-shrink: 0;
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            transition: all .15s;
+        }
+        .cta-top-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* ───────── Map Lightbox ───────── */
+        .map-lightbox[hidden] { display: none; }
+        .map-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(14, 17, 20, 0.88);
+            backdrop-filter: blur(8px);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+        .map-lightbox-dialog {
+            max-width: min(94vw, 1320px);
+            max-height: 92vh;
+            background: #14191e;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+        }
+        .map-lightbox-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ecebe6;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .map-lightbox-close {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ecebe6;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background .15s;
+        }
+        .map-lightbox-close:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .map-lightbox-body {
+            padding: 14px;
+            display: grid;
+            place-items: center;
+            overflow: auto;
+        }
+        .map-lightbox-body img {
+            max-width: 100%;
+            max-height: calc(90vh - 86px);
+            width: auto;
+            height: auto;
+            display: block;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ───────── Footer ───────── */
+        .site-footer {
+            margin-top: 64px;
+            border-top: 1px solid var(--border);
+            padding: 32px 0 48px;
+        }
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px 28px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        #footer-brand-title {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .footer-links a:hover {
+            color: var(--text-main);
+            text-decoration: underline;
+            text-underline-offset: 4px;
         }
 
         /* ───────── Responsive ───────── */
+        @media (max-width: 960px) {
+            .methodology-map-gallery {
+                grid-template-columns: 1fr;
+            }
+            .map-sidebar {
+                border-left: none;
+                border-top: 1px solid var(--border);
+            }
+            .strata-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .strata-card {
+                grid-column: span 1;
+            }
+            .strata-card:nth-child(4) {
+                grid-column: span 1;
+            }
+            .strata-card:nth-child(5) {
+                grid-column: 1 / -1;
+            }
+            .card {
+                grid-template-columns: 168px minmax(0, 1fr);
+                gap: 18px;
+            }
+            .grid, html[lang="en"] .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 760px) {
-            .tool-documentation { margin-top: 40px; padding-top: 28px; }
-            .methodology-header h2 { font-size: 1.3rem; }
-            
-        .nav { padding: 10px 14px; }
-            .brand-text p, .btn-ghost .label { display: none; }
-            main { padding: 18px 14px 48px; }
-            .search-card { padding: 14px; }
+            .tool-documentation { margin-top: 44px; padding-top: 32px; }
+            .nav {
+                padding: 10px 14px;
+                gap: 10px 12px;
+                flex-wrap: wrap;
+                min-height: 0;
+            }
+            .nav-left {
+                flex: 1 1 100%;
+                gap: 10px;
+            }
+            .nav-divider { display: none; }
+            .brand-text p { display: none; }
+            .nav-actions {
+                flex: 1 1 100%;
+                justify-content: flex-end;
+                padding-top: 8px;
+                border-top: 1px solid var(--border-soft);
+                gap: 8px;
+            }
+            main { padding: 18px 14px 56px; }
+            .search-card { padding: 16px 14px; }
             .search-row { flex-direction: column; }
             .search-btn { height: 46px; }
-            .search-input { height: 50px; font-size: 1.05rem; }
+            .search-input { height: 48px; font-size: 1rem; }
             .check { margin-left: 0; }
+            .pron-select { width: 100%; }
+            .select { flex: 1; min-width: 0; width: 100%; }
             .card { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
-            .glyph-panel { flex-direction: row; justify-content: space-between; gap: 8px; padding: 10px 16px; background: var(--surface-2); border-right: none; border-radius: var(--radius-md); }
+            .glyph-panel {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 10px 14px;
+                background: var(--surface-2);
+                border-right: none;
+                border-radius: var(--radius-md);
+            }
             .glyph-actions { flex: none; margin-top: 0; }
-            .glyph { font-size: 3.2rem; }
-            .grid, .grid.foreign { grid-template-columns: 1fr 1fr; }
+            .glyph { font-size: 3.1rem; }
+            .grid, html[lang="en"] .grid { grid-template-columns: 1fr; }
             .lang.wide { grid-column: 1 / -1; }
+            .methodology-metrics { grid-template-columns: 1fr; }
+            .strata-grid { grid-template-columns: 1fr; }
+            .strata-card:nth-child(5) { grid-column: auto; }
+            .notation-grid { grid-template-columns: 1fr; }
+            .methodology-cta { flex-direction: column; align-items: flex-start; }
         }
+
         @media (max-width: 520px) {
             .brand-text h1 em { display: none; }
-            .brand-text h1 { font-size: .95rem; white-space: normal; line-height: 1.25; }
+            .brand-text h1 { font-size: 1rem; white-space: normal; line-height: 1.25; }
+            html[lang="en"] .brand-text h1 { font-size: 1.08rem; }
             .brand { gap: 8px; }
-            
-        .nav { gap: 8px; }
-            .nav-actions { gap: 6px; }
-            .grid, .grid.foreign { grid-template-columns: 1fr; }
-            .lang-select-wrap { padding: 0 4px 0 6px; height: 34px; }
+            .brand-logo { width: 32px; height: 32px; }
+            .portal-back-link { height: 32px; padding: 0 9px; font-size: 0.75rem; }
+            .nav-actions { justify-content: space-between; }
+            .lang-select-wrap { padding: 0 6px 0 8px; height: 34px; }
             .lang-select { font-size: .8rem; }
+            .btn-ghost { height: 34px; padding: 0 10px; font-size: 0.8rem; }
+            .btn-ghost#theme-btn { width: 34px; }
+            .map-sidebar { padding: 18px 16px; }
+            .map-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .strata-card, .notation-card { padding: 16px; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
         }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
@@ -1066,16 +1634,19 @@
         <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
         <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
         <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
     </svg>
 
     <header>
         <div class="nav">
             <div class="nav-left">
-                <a href="https://zerostudio.cc/" class="portal-back-link" title="Zero Studio">← Zero Studio</a>
+                <a id="portal-back-link" href="https://zerostudio.cc/" class="portal-back-link" title="Zero Studio">← Zero Studio</a>
+                <span class="nav-divider" aria-hidden="true"></span>
                 <a href="/characterreadings/" class="brand">
                     <img src="favicon.svg" class="brand-logo" alt="典" width="38" height="38">
                     <div class="brand-text">
-                        <h1 id="brand-title"><ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>典<rt>diǎn</rt></ruby><em>CharacterReadings</em></h1>
+                        <h1 id="brand-title">漢字音典<em>CharacterReadings</em></h1>
                         <p id="brand-sub">20,902 漢字 · 中古音韻 · 方言語音</p>
                     </div>
                 </a>
@@ -1114,13 +1685,13 @@
                     <input type="text" id="search-input" class="search-input" placeholder="輸入漢字（支援多字 / 整段文字）…" autocomplete="off" autofocus>
                     <button id="clear-btn" class="clear-btn" onclick="clearSearch()" aria-label="清除"><svg class="i"><use href="#i-x"/></svg></button>
                 </div>
-                <button class="search-btn" id="search-btn" onclick="triggerSearch()"><ruby>查<rt>chá</rt></ruby><ruby>詢<rt>xún</rt></ruby></button>
+                <button class="search-btn" id="search-btn" onclick="triggerSearch()">查詢</button>
             </div>
 
             <div class="options">
                 <div class="seg">
-                    <button class="active" id="mode-char" onclick="setSearchMode('char')"><ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby></button>
-                    <button id="mode-pron" onclick="setSearchMode('pron')"><ruby>讀<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby></button>
+                    <button class="active" id="mode-char" onclick="setSearchMode('char')">漢字查音</button>
+                    <button id="mode-pron" onclick="setSearchMode('pron')">讀音反查</button>
                 </div>
 
                 <div class="pron-select" id="pron-select-wrapper">
@@ -1144,12 +1715,12 @@
             </div>
 
             <div class="examples">
-                <span id="examples-label"><ruby>試<rt>shì</rt></ruby><ruby>試<rt>shì</rt></ruby>：</span>
-                <span class="chip" onclick="searchExample('漢')">漢<small>汉</small></span>
-                <span class="chip" onclick="searchExample('儂')">儂<small id="chip-nong-tag">吳語「你」</small></span>
-                <span class="chip" onclick="searchExample('上海')">上海</span>
-                <span class="chip" onclick="searchExample('春江潮水連海平')">春江潮水連海平<small id="chip-sentence-tag">整句</small></span>
-                <span class="chip" onclick="searchExamplePron('wu', 'hoe')"><span id="chip-sh-text">反查吳語 hoe</span></span>
+                <span id="examples-label">試試：</span>
+                <button type="button" class="chip" onclick="searchExample('漢')"><span class="chip-main">漢</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta">汉</span></button>
+                <button type="button" class="chip" onclick="searchExample('儂')"><span class="chip-main">儂</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta" id="chip-nong-tag">吳語「你」</span></button>
+                <button type="button" class="chip" onclick="searchExample('上海')"><span class="chip-main">上海</span></button>
+                <button type="button" class="chip" onclick="searchExample('春江潮水連海平')"><span class="chip-main">春江潮水連海平</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta" id="chip-sentence-tag">整句</span></button>
+                <button type="button" class="chip" onclick="searchExamplePron('wu', 'hoe')"><span id="chip-sh-text"><span class="chip-meta">反查吳語</span><span class="chip-code">hoe</span></span></button>
             </div>
         </section>
 
@@ -1168,65 +1739,171 @@
         <article class="tool-documentation" id="characterreadings-methodology" lang="en" aria-labelledby="characterreadings-methodology-title">
             <div class="methodology-container">
                 <header class="methodology-header">
-                    <p class="methodology-eyebrow">Sinosphere phonology &amp; lexicon · overview</p>
+                    <p class="methodology-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FIELD NOTES · SINOSPHERE PHONOLOGY</p>
                     <h2 id="characterreadings-methodology-title">Sinosphere Character Readings: Historical Phonology &amp; Linguistic Geography</h2>
                     <p class="methodology-lead">
                         Across East and Mainland Southeast Asia, Chinese characters&mdash;<strong>Hanzi</strong> in Chinese, <strong>Kanji</strong> in Japanese, <strong>Hanja</strong> in Korean and <strong>Ch&#7919; H&aacute;n</strong> in Vietnamese&mdash;have served as a shared literary carrier for more than two millennia. Written forms stayed largely unified while spoken pronunciations diverged across mountain ranges, river basins and national borders. <strong>CharacterReadings</strong> indexes <strong>20,902 characters</strong> across nine phonological traditions&mdash;Middle Chinese, Mandarin, Cantonese, Hokkien, Shanghainese, Taizhou Wu, Japanese, Korean and Vietnamese&mdash;pairing native orthographies with Latin romanization so readers anywhere can trace how ancient sounds evolved across the Sinosphere. Coverage differs by variety: Mandarin, Cantonese and Korean readings exist for almost every character, while Wu, Middle Chinese, Japanese and Vietnamese readings cover roughly 11,000&ndash;14,000 of them.
                     </p>
+                    <div class="methodology-metrics" aria-label="Corpus summary">
+                        <div class="metric-card">
+                            <span class="metric-value">20,902</span>
+                            <span class="metric-label">Indexed Characters</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value">9</span>
+                            <span class="metric-label">Phonological Systems</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value">Latin</span>
+                            <span class="metric-label">Unified Latin Romanization</span>
+                        </div>
+                    </div>
                 </header>
 
-                <figure class="methodology-map-figure">
-                    <img
-                        src="/characterreadings/assets/sinosphere-languages-map.jpg"
-                        alt="Map of Sinosphere languages across East and Southeast Asia, colour-coded by language: Mandarin, Jin, Wu, Hui, Gan, Xiang, Hakka, Yue, Ping, the Min branches, Japanese, Okinawan, Korean, Jeju, Vietnamese, Zhuang, Miao and Hmong."
-                        width="2048"
-                        height="1626"
-                        loading="lazy"
-                        decoding="async"
-                    >
-                    <figcaption>
-                        <strong>Geographic landscape of Sinitic and neighboring languages.</strong> Mandarin (red) covers the north, northwest and southwest, with Jin (dark maroon) on the Loess Plateau. Wu (purple) lies in the Yangtze Delta and Zhejiang; Hui (rose), Gan (slate blue) and Xiang (cyan) sit in between. Hakka (brown), Yue/Cantonese (orange) and Ping (rust) occupy the south, and the Min branches (green, teal and brown shades) line the southeastern coast, Hainan and Taiwan. Beyond the Sinitic family: Japanese and Okinawan (pink/magenta), Korean and Jeju (deep blue) and Vietnamese (yellow).
+                <figure class="methodology-map-gallery">
+                    <div class="map-stage">
+                        <button type="button" class="map-zoom-btn" onclick="openMapLightbox()" aria-label="View full-resolution Sinosphere languages map">
+                            <img
+                                src="/characterreadings/assets/sinosphere-languages-map.jpg"
+                                alt="Map of Sinosphere languages across East and Southeast Asia, colour-coded by language: Mandarin, Jin, Wu, Hui, Gan, Xiang, Hakka, Yue, Ping, the Min branches, Japanese, Okinawan, Korean, Jeju, Vietnamese, Zhuang, Miao and Hmong."
+                                width="2048"
+                                height="1626"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <span class="map-zoom-pill" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg>Expand plate</span>
+                        </button>
+                    </div>
+                    <figcaption class="map-sidebar">
+                        <div class="map-fig-label">FIG. 01 / LINGUISTIC GEOGRAPHY</div>
+                        <div class="map-legend" aria-label="Map language color key">
+                            <div class="legend-item"><span class="legend-swatch" style="background:#df2323"></span><span>Mandarin</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#680e10"></span><span>Jin</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#9945d6"></span><span>Wu</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#f0832e"></span><span>Yue</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#319444"></span><span>Min</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#f2aec1"></span><span>Japanese</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#2e3375"></span><span>Korean</span></div>
+                            <div class="legend-item"><span class="legend-swatch" style="background:#d4c22b"></span><span>Vietnamese</span></div>
+                        </div>
+                        <p class="map-caption-text">
+                            <strong>Geographic landscape of Sinitic and neighboring languages.</strong> Mandarin (red) covers the north, northwest and southwest, with Jin (dark maroon) on the Loess Plateau. Wu (purple) lies in the Yangtze Delta and Zhejiang; Hui (rose), Gan (slate blue) and Xiang (cyan) sit in between. Hakka (brown), Yue/Cantonese (orange) and Ping (rust) occupy the south, and the Min branches (green, teal and brown shades) line the southeastern coast, Hainan and Taiwan. Beyond the Sinitic family: Japanese and Okinawan (pink/magenta), Korean and Jeju (deep blue) and Vietnamese (yellow).
+                        </p>
                     </figcaption>
                 </figure>
 
                 <section class="methodology-section">
+                    <p class="section-kicker">01 · REGIONAL STRATA</p>
                     <h3>1. Reading the map: Sinitic divergence &amp; Sino-Xenic layers</h3>
                     <p>
                         The phonological landscape of the Sinosphere is far from uniform. Historical migration, administrative standardization and geographic isolation produced distinct regional strata:
                     </p>
-                    <ul>
-                        <li>
-                            <strong>Northern &amp; interior Sinitic (Mandarin &amp; Jin).</strong> In most <strong>Mandarin</strong> varieties the Middle Chinese final <code>-m</code> merged into <code>-n</code> and the stop finals <code>-p</code>, <code>-t</code>, <code>-k</code> were lost (some Mandarin varieties keep a glottal stop). On the Loess Plateau, <strong>Jin</strong> stands apart by retaining a glottal-stop ending (<code>-&#660;</code>) in syllables that descend from the Middle Chinese entering tone.
-                        </li>
-                        <li>
-                            <strong>Eastern Yangtze &amp; central transition zones (Wu, Hui, Gan &amp; Xiang).</strong> <strong>Wu</strong>&mdash;represented here by northern <strong>Shanghainese</strong> and southern <strong>Taizhou Wu</strong>&mdash;is one of the few Sinitic groups (along with Old Xiang) that keeps the Middle Chinese three-way contrast between voiceless, aspirated and voiced obstruents, and many varieties retain glottal-stop endings in entering-tone syllables. <strong>Hui</strong>, <strong>Gan</strong> and <strong>Xiang</strong> form transition belts between the northern plains and the southern highlands.
-                        </li>
-                        <li>
-                            <strong>Southern Sinitic conservatism (Yue, Ping &amp; Hakka).</strong> <strong>Yue / Cantonese</strong> and neighboring <strong>Ping</strong> in Guangdong and Guangxi, together with <strong>Hakka</strong> across Guangdong, Fujian, Jiangxi and Taiwan, largely preserve the Middle Chinese nasal codas (<code>-m</code>, <code>-n</code>, <code>-ng</code>) and stop endings (<code>-p</code>, <code>-t</code>, <code>-k</code>), which makes them a practical window into Tang&ndash;Song rhyming practice.
-                        </li>
-                        <li>
-                            <strong>The coastal Min continuum (Hokkien &amp; sister varieties).</strong> The <strong>Min</strong> group&mdash;<strong>Hokkien</strong>, <strong>Teochew</strong>, <strong>Puxian</strong>, <strong>Fuzhounese</strong>, <strong>Northern</strong> and <strong>Central Min</strong>, <strong>Leizhounese</strong> and <strong>Hainanese</strong>&mdash;is generally thought to have split from the rest of Chinese earlier than the Sui&ndash;Tang standard, around the Han and Six Dynasties period. It keeps archaic traits such as bilabial initials where Mandarin has <em>f-</em>, and dental stops where Mandarin has <em>zh-</em>/<em>ch-</em>. CharacterReadings indexes it through Hokkien in T&acirc;i-l&ocirc; romanization, including the layered literary (<em>wen</em>) and colloquial (<em>bai</em>) readings.
-                        </li>
-                        <li>
-                            <strong>Sino-Xenic traditions (Japanese, Korean &amp; Vietnamese).</strong> Neighboring languages absorbed large layers of Chinese vocabulary. <strong>Japanese</strong> (with Okinawan on the Ryukyu Islands) preserves both the Southern Dynasties-era <em>Go-on</em> and the Tang-era, Chang&rsquo;an-based <em>Kan-on</em> readings. <strong>Korean</strong> (with Jeju) keeps the final <code>-m</code>, <code>-p</code> and <code>-k</code> and renders the old <code>-t</code> as <code>-l</code>. <strong>Vietnamese</strong>, bordered by Kra-Dai and Hmong-Mien speaking regions (Zhuang, Miao, Hmong on the map), keeps six tones and faithful consonantal finals in its <em>H&aacute;n-Vi&#7879;t</em> vocabulary.
-                        </li>
-                    </ul>
+                    <div class="strata-grid">
+                        <div class="strata-card">
+                            <div class="strata-card-top">
+                                <span class="strata-index">01 / Mandarin &amp; Jin</span>
+                                <span class="strata-dots" aria-hidden="true"><span style="background:#df2323"></span><span style="background:#680e10"></span></span>
+                            </div>
+                            <h4>Northern &amp; interior Sinitic (Mandarin &amp; Jin)</h4>
+                            <p>
+                                In most <strong>Mandarin</strong> varieties the Middle Chinese final <code>-m</code> merged into <code>-n</code> and the stop finals <code>-p</code>, <code>-t</code>, <code>-k</code> were lost (some Mandarin varieties keep a glottal stop). On the Loess Plateau, <strong>Jin</strong> stands apart by retaining a glottal-stop ending (<code>-&#660;</code>) in syllables that descend from the Middle Chinese entering tone.
+                            </p>
+                        </div>
+
+                        <div class="strata-card">
+                            <div class="strata-card-top">
+                                <span class="strata-index">02 / Wu, Hui, Gan &amp; Xiang</span>
+                                <span class="strata-dots" aria-hidden="true"><span style="background:#9945d6"></span><span style="background:#e699cf"></span><span style="background:#7485a3"></span><span style="background:#3de0f2"></span></span>
+                            </div>
+                            <h4>Eastern Yangtze &amp; central transition zones (Wu, Hui, Gan &amp; Xiang)</h4>
+                            <p>
+                                <strong>Wu</strong>&mdash;represented here by northern <strong>Shanghainese</strong> and southern <strong>Taizhou Wu</strong>&mdash;is one of the few Sinitic groups (along with Old Xiang) that keeps the Middle Chinese three-way contrast between voiceless, aspirated and voiced obstruents, and many varieties retain glottal-stop endings in entering-tone syllables. <strong>Hui</strong>, <strong>Gan</strong> and <strong>Xiang</strong> form transition belts between the northern plains and the southern highlands.
+                            </p>
+                        </div>
+
+                        <div class="strata-card">
+                            <div class="strata-card-top">
+                                <span class="strata-index">03 / Yue, Ping &amp; Hakka</span>
+                                <span class="strata-dots" aria-hidden="true"><span style="background:#f0832e"></span><span style="background:#b05018"></span><span style="background:#a37652"></span></span>
+                            </div>
+                            <h4>Southern Sinitic conservatism (Yue, Ping &amp; Hakka)</h4>
+                            <p>
+                                <strong>Yue / Cantonese</strong> and neighboring <strong>Ping</strong> in Guangdong and Guangxi, together with <strong>Hakka</strong> across Guangdong, Fujian, Jiangxi and Taiwan, largely preserve the Middle Chinese nasal codas (<code>-m</code>, <code>-n</code>, <code>-ng</code>) and stop endings (<code>-p</code>, <code>-t</code>, <code>-k</code>), which makes them a practical window into Tang&ndash;Song rhyming practice.
+                            </p>
+                        </div>
+
+                        <div class="strata-card">
+                            <div class="strata-card-top">
+                                <span class="strata-index">04 / Coastal Min Continuum</span>
+                                <span class="strata-dots" aria-hidden="true"><span style="background:#319444"></span><span style="background:#39b885"></span><span style="background:#6d781a"></span></span>
+                            </div>
+                            <h4>The coastal Min continuum (Hokkien &amp; sister varieties)</h4>
+                            <p>
+                                The <strong>Min</strong> group&mdash;<strong>Hokkien</strong>, <strong>Teochew</strong>, <strong>Puxian</strong>, <strong>Fuzhounese</strong>, <strong>Northern</strong> and <strong>Central Min</strong>, <strong>Leizhounese</strong> and <strong>Hainanese</strong>&mdash;is generally thought to have split from the rest of Chinese earlier than the Sui&ndash;Tang standard, around the Han and Six Dynasties period. It keeps archaic traits such as bilabial initials where Mandarin has <em>f-</em>, and dental stops where Mandarin has <em>zh-</em>/<em>ch-</em>. CharacterReadings indexes it through Hokkien in T&acirc;i-l&ocirc; romanization, including the layered literary (<em>wen</em>) and colloquial (<em>bai</em>) readings.
+                            </p>
+                        </div>
+
+                        <div class="strata-card">
+                            <div class="strata-card-top">
+                                <span class="strata-index">05 / Japanese, Korean &amp; Vietnamese</span>
+                                <span class="strata-dots" aria-hidden="true"><span style="background:#f2aec1"></span><span style="background:#2e3375"></span><span style="background:#d4c22b"></span></span>
+                            </div>
+                            <h4>Sino-Xenic traditions (Japanese, Korean &amp; Vietnamese)</h4>
+                            <p>
+                                Neighboring languages absorbed large layers of Chinese vocabulary. <strong>Japanese</strong> (with Okinawan on the Ryukyu Islands) preserves both the Southern Dynasties-era <em>Go-on</em> and the Tang-era, Chang&rsquo;an-based <em>Kan-on</em> readings. <strong>Korean</strong> (with Jeju) keeps the final <code>-m</code>, <code>-p</code> and <code>-k</code> and renders the old <code>-t</code> as <code>-l</code>. <strong>Vietnamese</strong>, bordered by Kra-Dai and Hmong-Mien speaking regions (Zhuang, Miao, Hmong on the map), keeps six tones and faithful consonantal finals in its <em>H&aacute;n-Vi&#7879;t</em> vocabulary.
+                            </p>
+                        </div>
+                    </div>
                 </section>
 
                 <section class="methodology-section">
+                    <p class="section-kicker">02 · TRANSCRIPTION &amp; REVERSE LOOKUP</p>
                     <h3>2. Notation &amp; reverse phonetic search</h3>
                     <p>
                         Comparing readings across nine traditions normally requires fluency in Chinese phonological notation, Japanese kana, Korean Hangul and the International Phonetic Alphabet. CharacterReadings puts each tradition next to an accessible Latin transcription:
                     </p>
-                    <ul>
-                        <li><strong>Middle Chinese:</strong> a Latin reconstruction shown with its <em>Guangyun</em> category&mdash;initial, rime group, grade, open/closed type, tone and rhyme.</li>
-                        <li><strong>Mandarin, Cantonese &amp; Hokkien:</strong> Hanyu Pinyin with tone marks, LSHK Jyutping with tone numbers 1&ndash;6, and T&acirc;i-l&ocirc;.</li>
-                        <li><strong>Shanghainese &amp; Taizhou Wu:</strong> Wugniu-style Latin romanization, given without tone marks.</li>
-                        <li><strong>Japanese, Korean &amp; Sino-Vietnamese:</strong> kana with romaji (Go-on and Kan-on shown separately), Hangul with Revised Romanization, and Vietnamese Qu&#7889;c ng&#7919;.</li>
-                    </ul>
-                    <p>
-                        Type a single character, a word or a line of classical poetry into the search bar to compare readings side by side, or switch to <strong>Reverse Lookup</strong> to find characters by their romanized pronunciation in Mandarin, Cantonese, Hokkien, Wu, Middle Chinese, Japanese, Korean or Vietnamese.
-                    </p>
+                    <div class="notation-grid">
+                        <div class="notation-card">
+                            <div class="notation-card-head">
+                                <h4>Middle Chinese</h4>
+                                <div class="notation-badges"><span>Baxter Latin</span><span>Guangyun</span></div>
+                            </div>
+                            <p>A Latin reconstruction shown with its <em>Guangyun</em> category&mdash;initial, rime group, grade, open/closed type, tone and rhyme.</p>
+                        </div>
+
+                        <div class="notation-card">
+                            <div class="notation-card-head">
+                                <h4>Mandarin, Cantonese &amp; Hokkien</h4>
+                                <div class="notation-badges"><span>Pinyin</span><span>Jyutping 1&ndash;6</span><span>T&acirc;i-l&ocirc;</span></div>
+                            </div>
+                            <p>Hanyu Pinyin with tone marks, LSHK Jyutping with tone numbers 1&ndash;6, and T&acirc;i-l&ocirc;.</p>
+                        </div>
+
+                        <div class="notation-card">
+                            <div class="notation-card-head">
+                                <h4>Shanghainese &amp; Taizhou Wu</h4>
+                                <div class="notation-badges"><span>Siauzy</span><span>Wugniu</span></div>
+                            </div>
+                            <p>Wugniu-style Latin romanization, given without tone marks.</p>
+                        </div>
+
+                        <div class="notation-card">
+                            <div class="notation-card-head">
+                                <h4>Japanese, Korean &amp; Sino-Vietnamese</h4>
+                                <div class="notation-badges"><span>Kana / Romaji</span><span>Hangul / Romaja</span><span>Qu&#7889;c ng&#7919;</span></div>
+                            </div>
+                            <p>Kana with romaji (Go-on and Kan-on shown separately), Hangul with Revised Romanization, and Vietnamese Qu&#7889;c ng&#7919;.</p>
+                        </div>
+                    </div>
+                    <div class="methodology-cta">
+                        <p>
+                            Type a single character, a word or a line of classical poetry into the search bar to compare readings side by side, or switch to <strong>Reverse Lookup</strong> to find characters by their romanized pronunciation in Mandarin, Cantonese, Hokkien, Wu, Middle Chinese, Japanese, Korean or Vietnamese.
+                        </p>
+                        <button type="button" class="cta-top-btn" onclick="focusDictionarySearch()">
+                            <svg class="i"><use href="#i-arrow-up"/></svg>
+                            <span>Return to Search</span>
+                        </button>
+                    </div>
                 </section>
             </div>
         </article>
@@ -1234,20 +1911,34 @@
         <footer class="site-footer">
             <div class="footer-inner">
                 <div class="footer-brand">
-                    <span>© 2026 Zero Studio · 漢字音典 CharacterReadings</span>
-                    <span class="footer-desc">中古漢語 · 方言音系 · 域外漢音 對照字典</span>
+                    <span id="footer-brand-title">© 2026 Zero Studio · 漢字音典 CharacterReadings</span>
+                    <span id="footer-brand-desc" class="footer-desc">中古漢語 · 方言音系 · 域外漢音 對照字典</span>
                 </div>
-                <nav class="footer-links" aria-label="導覽列">
-                    <a href="https://zerostudio.cc/">Zero Studio</a>
-                    <a href="https://zerostudio.cc/atlas/">世界地圖</a>
-                    <a href="https://zerostudio.cc/personality/">性格診斷</a>
-                    <a href="https://zerostudio.cc/about/">關於工作室</a>
-                    <a href="https://zerostudio.cc/privacy/">隱私說明</a>
-                    <a href="mailto:contact@zerostudio.cc">聯絡</a>
+                <nav id="footer-nav" class="footer-links" aria-label="導覽列">
+                    <a id="footer-link-studio" href="https://zerostudio.cc/">Zero Studio</a>
+                    <a id="footer-link-atlas" href="https://zerostudio.cc/atlas/">世界地圖</a>
+                    <a id="footer-link-personality" href="https://zerostudio.cc/personality/">性格診斷</a>
+                    <a id="footer-link-about" href="https://zerostudio.cc/about/">關於工作室</a>
+                    <a id="footer-link-privacy" href="https://zerostudio.cc/privacy/">隱私說明</a>
+                    <a id="footer-link-contact" href="https://zerostudio.cc/contact/">聯絡</a>
                 </nav>
             </div>
         </footer>
     </main>
+
+    <div id="map-lightbox" class="map-lightbox" role="dialog" aria-modal="true" aria-label="Sinosphere languages map" hidden>
+        <div class="map-lightbox-dialog">
+            <div class="map-lightbox-bar">
+                <span>FIG. 01 / LINGUISTIC GEOGRAPHY · SINOSPHERE LANGUAGES (2048×1626)</span>
+                <button type="button" id="map-lightbox-close" class="map-lightbox-close" onclick="closeMapLightbox()" aria-label="Close full-resolution map">
+                    <svg class="i"><use href="#i-x"/></svg>
+                </button>
+            </div>
+            <div class="map-lightbox-body">
+                <img src="/characterreadings/assets/sinosphere-languages-map.jpg" alt="Full-resolution map of Sinosphere languages across East and Southeast Asia" width="2048" height="1626">
+            </div>
+        </div>
+    </div>
 
     <div id="toast" class="toast"></div>
 
@@ -1596,7 +2287,7 @@
             },
         'nan': {
             "title": "漢字音典 CharacterReadings",
-            "brandTitle": "<ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>jī</rt></ruby><ruby>音<rt>im</rt></ruby><ruby>典<rt>tián</rt></ruby>",
+            "brandTitle": "漢字音典",
             "brandSub": "20,902 漢字 · 中古音韻 · 方言字音",
             "favLabel": "生字簿",
             "favViewTitle": "看生字簿",
@@ -1819,36 +2510,36 @@
                 }
             },
         'en': {
-                "title": "CharacterReadings",
-                "brandTitle": "CharacterReadings",
-                "brandSub": "20,902 Characters · Middle Chinese · Chinese Dialects",
+                "title": "Character Readings · Sinosphere Historical Phonology | Zero Studio",
+                "brandTitle": "Character Readings",
+                "brandSub": "20,902 Characters · Middle Chinese · Sinitic & Sino-Xenic",
                 "favLabel": "Notebook",
                 "favViewTitle": "View notebook",
                 "themeBtnTitle": "Toggle dark/light theme",
-                "searchPlaceholderChar": "Enter Han characters (supports multiple / phrases)...",
-                "searchPlaceholderPron": "Lookup pronunciation, e.g. han, hoe, hie...",
+                "searchPlaceholderChar": "Enter Han characters, words, or classical verses...",
+                "searchPlaceholderPron": "Lookup romanization, e.g. han, hoe, hie...",
                 "searchBtn": "Search",
                 "clearBtn": "Clear",
                 "modeChar": "By Character",
-                "modePron": "By Reading",
+                "modePron": "Reverse Lookup",
                 "pronSelectLabel": "Phonology",
                 "pronOptions": {
                     "pu": "Mandarin · Pinyin",
                     "ct": "Cantonese · Jyutping",
                     "mn": "Southern Min · Tâi-lô",
-                    "wu": "Wu · Pinyin",
-                    "sh_zaonhe": "Wu · Pinyin",
+                    "wu": "Wu · Wugniu Pinyin",
+                    "sh_zaonhe": "Wu · Wugniu Pinyin",
                     "mc": "Middle Chinese",
                     "jp": "Japanese · Kana / Romaji",
                     "kr": "Korean · Hangul / Romaja",
-                    "vn": "Vietnamese · Sino-Vietnamese"
+                    "vn": "Vietnamese · Quốc ngữ"
                 },
                 "expandVariants": "Include other variants",
                 "examplesLabel": "Try:",
-                "chipNong": "Wu: \"you\"",
-                "chipSentence": "Phrase",
-                "chipSh": "Lookup Shanghai: hoe",
-                "chipTz": "Lookup Taizhou: hie",
+                "chipNong": "Wu \"you\"",
+                "chipSentence": "Full verse",
+                "chipSh": "Reverse Wu: hoe",
+                "chipTz": "Reverse Taizhou: hie",
                 "loadingData": "Loading dictionary data...",
                 "dataNotFound": "dict_data.js not found. Please ensure it is in the same directory.",
                 "recommended": "Featured Characters · Type to search instantly",
@@ -1856,15 +2547,15 @@
                 "pronResultCount": "{label} lookup \"{q}\": {n} character(s){suffix}",
                 "top300Suffix": " (showing first 300)",
                 "emptyTitle": "No matching characters or readings found",
-                "emptyDesc": "Please check your query or enable \"Include Simp / Trad & Variants\".",
+                "emptyDesc": "Please check your query or enable \"Include other variants\".",
                 "loadMore": "Load more... ({current} / {total})",
                 "groupMcChinese": "Middle Chinese & Sinitic",
                 "groupForeign": "Sino-Xenic Readings",
                 "variantsLabel": "Other variants",
                 "formLabels": {"traditional": "Traditional", "simplified": "Simplified", "japanese": "Japanese"},
                 "wuTags": {
-                    "sh": "Shanghai",
-                    "tz": "Taizhou"
+                    "sh": "Shanghainese",
+                    "tz": "Taizhou Wu"
                 },
                 "jpTags": {
                     "吳": "Go-on",
@@ -1889,8 +2580,8 @@
                     "pu": "Mandarin",
                     "ct": "Cantonese",
                     "mn": "Southern Min",
-                    "shZh": "Wu (Shanghai)",
-                    "shWl": "Wu (Taizhou)",
+                    "shZh": "Wu (Shanghainese)",
+                    "shWl": "Wu (Taizhou Wu)",
                     "jp": "Japanese",
                     "kr": "Korean",
                     "vn": "Vietnamese"
@@ -1898,7 +2589,7 @@
                 "langs": {
                     "mc": {
                         "name": "Middle Chinese",
-                        "note": "Qieyun · Guangyun"
+                        "note": "Guangyun"
                     },
                     "pu": {
                         "name": "Mandarin",
@@ -1913,20 +2604,20 @@
                         "note": "Tâi-lô"
                     },
                     "wu": {
-                        "name": "Wu / Ng",
-                        "note": "Siauzy · Pinyin"
+                        "name": "Wu",
+                        "note": "Wugniu"
                     },
                     "jp": {
                         "name": "Japanese",
-                        "note": "Sino-Japanese · Romaji"
+                        "note": "Go-on / Kan-on"
                     },
                     "kr": {
                         "name": "Korean",
-                        "note": "Sino-Korean · Romaja"
+                        "note": "Romaja"
                     },
                     "vn": {
                         "name": "Vietnamese",
-                        "note": "Sino-Vietnamese"
+                        "note": "Quốc ngữ"
                     }
                 }
             },
@@ -2328,6 +3019,75 @@
             return 'zh-Hant';
         }
 
+        const FOOTER_I18N = {
+            'zh-Hant': {
+                brand: '© 2026 Zero Studio · 漢字音典 CharacterReadings',
+                desc: '中古漢語 · 方言音系 · 域外漢音 對照字典',
+                navLabel: '導覽列',
+                studio: 'Zero Studio', studioUrl: 'https://zerostudio.cc/',
+                atlas: '世界地圖', atlasUrl: 'https://zerostudio.cc/atlas/',
+                personality: '性格診斷', personalityUrl: 'https://zerostudio.cc/personality/',
+                about: '關於工作室', aboutUrl: 'https://zerostudio.cc/about/',
+                privacy: '隱私說明', privacyUrl: 'https://zerostudio.cc/privacy/',
+                contact: '聯絡', contactUrl: 'https://zerostudio.cc/contact/'
+            },
+            'zh-Hans': {
+                brand: '© 2026 Zero Studio · 汉字音典 CharacterReadings',
+                desc: '中古汉语 · 方言音系 · 域外汉音 对照字典',
+                navLabel: '导航栏',
+                studio: 'Zero Studio', studioUrl: 'https://zerostudio.cc/',
+                atlas: '世界地图', atlasUrl: 'https://zerostudio.cc/atlas/',
+                personality: '性格诊断', personalityUrl: 'https://zerostudio.cc/personality/zh/',
+                about: '关于工作室', aboutUrl: 'https://zerostudio.cc/about/',
+                privacy: '隐私说明', privacyUrl: 'https://zerostudio.cc/privacy/',
+                contact: '联系', contactUrl: 'https://zerostudio.cc/contact/'
+            },
+            'en': {
+                brand: '© 2026 Zero Studio · Character Readings',
+                desc: 'Historical Phonology · Sinitic Varieties · Sino-Xenic Lexicon',
+                navLabel: 'Footer navigation',
+                studio: 'Zero Studio', studioUrl: 'https://zerostudio.cc/en/',
+                atlas: 'Atlas Studio', atlasUrl: 'https://zerostudio.cc/atlas/en/',
+                personality: 'Personality Tests', personalityUrl: 'https://zerostudio.cc/personality/en/',
+                about: 'About', aboutUrl: 'https://zerostudio.cc/en/about/',
+                privacy: 'Privacy', privacyUrl: 'https://zerostudio.cc/en/privacy/',
+                contact: 'Contact', contactUrl: 'https://zerostudio.cc/en/contact/'
+            },
+            'ja': {
+                brand: '© 2026 Zero Studio · 漢字音典 CharacterReadings',
+                desc: '中古漢語 · 方言音系 · 域外漢字音 対照辞典',
+                navLabel: 'フッターナビゲーション',
+                studio: 'Zero Studio', studioUrl: 'https://zerostudio.cc/ja/',
+                atlas: '世界地図', atlasUrl: 'https://zerostudio.cc/atlas/ja/',
+                personality: '性格診断', personalityUrl: 'https://zerostudio.cc/personality/ja/',
+                about: 'スタジオについて', aboutUrl: 'https://zerostudio.cc/ja/about/',
+                privacy: 'プライバシー', privacyUrl: 'https://zerostudio.cc/ja/privacy/',
+                contact: 'お問い合わせ', contactUrl: 'https://zerostudio.cc/ja/contact/'
+            },
+            'ko': {
+                brand: '© 2026 Zero Studio · 한자음전 CharacterReadings',
+                desc: '중고한어 · 중국 방언 · 역외 한자음 대조 사전',
+                navLabel: '하단 내비게이션',
+                studio: 'Zero Studio', studioUrl: 'https://zerostudio.cc/en/',
+                atlas: 'Atlas Studio', atlasUrl: 'https://zerostudio.cc/atlas/ko/',
+                personality: 'Personality Tests', personalityUrl: 'https://zerostudio.cc/personality/en/',
+                about: 'About', aboutUrl: 'https://zerostudio.cc/en/about/',
+                privacy: 'Privacy', privacyUrl: 'https://zerostudio.cc/en/privacy/',
+                contact: 'Contact', contactUrl: 'https://zerostudio.cc/en/contact/'
+            },
+            'vi': {
+                brand: '© 2026 Zero Studio · Hán tự âm điển CharacterReadings',
+                desc: 'Hán ngữ Trung Cổ · Phương ngôn · Âm Hán ngoại biên',
+                navLabel: 'Điều hướng chân trang',
+                studio: 'Zero Studio', studioUrl: 'https://zerostudio.cc/en/',
+                atlas: 'Atlas Studio', atlasUrl: 'https://zerostudio.cc/atlas/en/',
+                personality: 'Personality Tests', personalityUrl: 'https://zerostudio.cc/personality/en/',
+                about: 'Giới thiệu', aboutUrl: 'https://zerostudio.cc/en/about/',
+                privacy: 'Bảo mật', privacyUrl: 'https://zerostudio.cc/en/privacy/',
+                contact: 'Liên hệ', contactUrl: 'https://zerostudio.cc/en/contact/'
+            }
+        };
+
         function changeLanguage(lang) {
             if (!I18N[lang]) lang = 'zh-Hant';
             currentLang = lang;
@@ -2340,29 +3100,56 @@
 
             const t = I18N[lang];
             document.title = t.title;
-            $('brand-title').innerHTML = lang === 'en' ? 'CharacterReadings' : `${t.brandTitle}<em>CharacterReadings</em>`;
+            $('portal-back-link').href = lang === 'en' ? 'https://zerostudio.cc/en/' : (lang === 'ja' ? 'https://zerostudio.cc/ja/' : 'https://zerostudio.cc/');
+            $('brand-title').innerHTML = lang === 'en' ? escapeHtml(t.brandTitle) : `${escapeHtml(t.brandTitle)}<em>CharacterReadings</em>`;
             $('brand-sub').textContent = t.brandSub;
-            $('fav-btn-label').innerHTML = t.favLabel;
+            $('fav-btn-label').textContent = t.favLabel;
             $('fav-toggle-btn').title = t.favViewTitle;
             $('theme-btn').title = t.themeBtnTitle;
 
-            $('search-btn').innerHTML = t.searchBtn;
+            $('search-btn').textContent = t.searchBtn;
             $('clear-btn').setAttribute('aria-label', t.clearBtn);
-            $('mode-char').innerHTML = t.modeChar;
-            $('mode-pron').innerHTML = t.modePron;
-            $('pron-select-label').innerHTML = t.pronSelectLabel;
-            $('expand-variants-label').innerHTML = t.expandVariants;
+            $('mode-char').textContent = t.modeChar;
+            $('mode-pron').textContent = t.modePron;
+            $('pron-select-label').textContent = t.pronSelectLabel;
+            $('expand-variants-label').textContent = t.expandVariants;
 
-            $('examples-label').innerHTML = t.examplesLabel;
+            $('examples-label').textContent = t.examplesLabel;
             $('chip-nong-tag').textContent = t.chipNong;
             $('chip-sentence-tag').textContent = t.chipSentence;
-            $('chip-sh-text').textContent = t.chipSh;
+            const shParts = t.chipSh.split(/(\bhoe\b|\[hoe\])/);
+            $('chip-sh-text').innerHTML = shParts.map(part => {
+                const clean = part.trim();
+                if (!clean) return '';
+                return clean === 'hoe' || clean === '[hoe]'
+                    ? `<span class="chip-code">${escapeHtml(clean)}</span>`
+                    : `<span class="chip-meta">${escapeHtml(clean)}</span>`;
+            }).join('');
             if ($('chip-tz-text')) $('chip-tz-text').textContent = t.chipTz || '';
             searchInput.placeholder = searchMode === 'char' ? t.searchPlaceholderChar : t.searchPlaceholderPron;
 
             const pronSel = $('pron-lang-select');
             for (const opt of pronSel.options) {
                 if (t.pronOptions[opt.value]) opt.textContent = t.pronOptions[opt.value];
+            }
+
+            const f = FOOTER_I18N[lang] || FOOTER_I18N['zh-Hant'];
+            $('footer-brand-title').textContent = f.brand;
+            $('footer-brand-desc').textContent = f.desc;
+            $('footer-nav').setAttribute('aria-label', f.navLabel);
+            for (const [id, label, href] of [
+                ['footer-link-studio', f.studio, f.studioUrl],
+                ['footer-link-atlas', f.atlas, f.atlasUrl],
+                ['footer-link-personality', f.personality, f.personalityUrl],
+                ['footer-link-about', f.about, f.aboutUrl],
+                ['footer-link-privacy', f.privacy, f.privacyUrl],
+                ['footer-link-contact', f.contact, f.contactUrl]
+            ]) {
+                const el = $(id);
+                if (el) {
+                    el.textContent = label;
+                    el.href = href;
+                }
             }
 
             if (isFavoritesView) {
@@ -2505,7 +3292,7 @@
             const t = I18N[currentLang] || I18N['zh-Hant'];
             currentResults = rows;
             displayedCount = 0;
-            $('results-count-text').innerHTML = summary;
+            $('results-count-text').textContent = summary;
             const box = $('results-list');
             box.innerHTML = '';
 
@@ -2513,8 +3300,8 @@
                 box.innerHTML = `
                     <div class="empty-state">
                         ${icon('search')}
-                        <h3>${t.emptyTitle}</h3>
-                        <p style="margin-top:6px;font-size:.88rem">${t.emptyDesc}</p>
+                        <h3>${escapeHtml(t.emptyTitle)}</h3>
+                        <p style="margin-top:6px;font-size:.88rem">${escapeHtml(t.emptyDesc)}</p>
                     </div>`;
                 $('load-more-btn').style.display = 'none';
                 return;
@@ -2541,402 +3328,53 @@
         }
 
         // ───── Card rendering ─────
-        
-        const UI_RUBY_ADDITIONS = {
-        "zh-Hant": {
-                "brandTitle": "<ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>典<rt>diǎn</rt></ruby>",
-                "searchBtn": "<ruby>查<rt>chá</rt></ruby><ruby>詢<rt>xún</rt></ruby>",
-                "modeChar": "<ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby>",
-                "modePron": "<ruby>讀<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby>",
-                "favLabel": "<ruby>生<rt>shēng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>本<rt>běn</rt></ruby>",
-                "pronSelectLabel": "<ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>系<rt>xì</rt></ruby>",
-                "expandVariants": "<ruby>展開<rt>zhǎnkāi</rt></ruby><ruby>其他<rt>qítā</rt></ruby><ruby>異體字<rt>yìtǐzì</rt></ruby>",
-                "examplesLabel": "<ruby>試<rt>shì</rt></ruby><ruby>試<rt>shì</rt></ruby>：",
-                "emptyTitle": "<ruby>沒<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>找<rt>zhǎo</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>相<rt>xiāng</rt></ruby><ruby>符<rt>fú</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>或<rt>huò</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby>",
-                "emptyDesc": "<ruby>請<rt>qǐng</rt></ruby><ruby>檢<rt>jiǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>輸<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby>，<ruby>或<rt>huò</rt></ruby><ruby>試<rt>shì</rt></ruby><ruby>試<rt>shì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>開<rt>kāi</rt></ruby>「<ruby>同<rt>tóng</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>顯<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>簡<rt>jiǎn</rt></ruby> / <ruby>異<rt>yì</rt></ruby><ruby>體<rt>tǐ</rt></ruby>」。",
-                "resultCount": "<ruby>共<rt>gòng</rt></ruby> {n} <ruby>個<rt>gè</rt></ruby><ruby>字<rt>zì</rt></ruby>",
-                "recommended": "<ruby>常<rt>cháng</rt></ruby><ruby>用<rt>yòng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>推<rt>tuī</rt></ruby><ruby>薦<rt>jiàn</rt></ruby> · <ruby>輸<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>即<rt>jí</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>詢<rt>xún</rt></ruby>",
-                "variantsLabel": "<ruby>異體字<rt>yìtǐzì</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>中<rt>zhōng</rt></ruby><ruby>古<rt>gǔ</rt></ruby><ruby>漢<rt>hàn</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>切<rt>qiè</rt></ruby><ruby>韻<rt>yùn</rt></ruby> · <ruby>廣<rt>guǎng</rt></ruby><ruby>韻<rt>yùn</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>普<rt>pǔ</rt></ruby><ruby>通<rt>tōng</rt></ruby><ruby>話<rt>huà</rt></ruby>",
-                                "note": "<ruby>拼<rt>pīn</rt></ruby><ruby>音<rt>yīn</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>粵<rt>yuè</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>粵<rt>yuè</rt></ruby><ruby>拼<rt>pīn</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>閩<rt>mǐn</rt></ruby><ruby>南<rt>nán</rt></ruby><ruby>話<rt>huà</rt></ruby>",
-                                "note": "<ruby>臺<rt>tái</rt></ruby><ruby>羅<rt>luó</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>吳<rt>wú</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>小<rt>xiǎo</rt></ruby><ruby>字<rt>zì</rt></ruby> · <ruby>拼<rt>pīn</rt></ruby><ruby>音<rt>yīn</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>日<rt>rì</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>音<rt>yīn</rt></ruby> · <ruby>羅<rt>luó</rt></ruby><ruby>馬<rt>mǎ</rt></ruby><ruby>字<rt>zì</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>韓<rt>hán</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>諺<rt>yàn</rt></ruby><ruby>文<rt>wén</rt></ruby> · <ruby>羅<rt>luó</rt></ruby><ruby>馬<rt>mǎ</rt></ruby><ruby>字<rt>zì</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>越<rt>yuè</rt></ruby><ruby>南<rt>nán</rt></ruby><ruby>語<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>漢<rt>hàn</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>音<rt>yīn</rt></ruby>"
-                        }
-                }
-        },
-        "zh-Hans": {
-                "brandTitle": "<ruby>汉<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>典<rt>diǎn</rt></ruby>",
-                "searchBtn": "<ruby>查<rt>chá</rt></ruby><ruby>询<rt>xún</rt></ruby>",
-                "modeChar": "<ruby>汉<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby>",
-                "modePron": "<ruby>读<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby>",
-                "favLabel": "<ruby>生<rt>shēng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>本<rt>běn</rt></ruby>",
-                "pronSelectLabel": "<ruby>反<rt>fǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>音<rt>yīn</rt></ruby><ruby>系<rt>xì</rt></ruby>",
-                "expandVariants": "<ruby>展开<rt>zhǎnkāi</rt></ruby><ruby>其他<rt>qítā</rt></ruby><ruby>异体字<rt>yìtǐzì</rt></ruby>",
-                "examplesLabel": "<ruby>试<rt>shì</rt></ruby><ruby>试<rt>shì</rt></ruby>：",
-                "emptyTitle": "<ruby>没<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>找<rt>zhǎo</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>相<rt>xiāng</rt></ruby><ruby>符<rt>fú</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>汉<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>或<rt>huò</rt></ruby><ruby>读<rt>dú</rt></ruby><ruby>音<rt>yīn</rt></ruby>",
-                "emptyDesc": "<ruby>请<rt>qǐng</rt></ruby><ruby>检<rt>jiǎn</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>输<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby>，<ruby>或<rt>huò</rt></ruby><ruby>试<rt>shì</rt></ruby><ruby>试<rt>shì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>开<rt>kāi</rt></ruby>「<ruby>同<rt>tóng</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>显<rt>xiǎn</rt></ruby><ruby>示<rt>shì</rt></ruby><ruby>繁<rt>fán</rt></ruby><ruby>简<rt>jiǎn</rt></ruby> / <ruby>异<rt>yì</rt></ruby><ruby>体<rt>tǐ</rt></ruby>」。",
-                "resultCount": "<ruby>共<rt>gòng</rt></ruby> {n} <ruby>个<rt>gè</rt></ruby><ruby>字<rt>zì</rt></ruby>",
-                "recommended": "<ruby>常<rt>cháng</rt></ruby><ruby>用<rt>yòng</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>推<rt>tuī</rt></ruby><ruby>荐<rt>jiàn</rt></ruby> · <ruby>输<rt>shū</rt></ruby><ruby>入<rt>rù</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>即<rt>jí</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>查<rt>chá</rt></ruby><ruby>询<rt>xún</rt></ruby>",
-                "variantsLabel": "<ruby>异体字<rt>yìtǐzì</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>中<rt>zhōng</rt></ruby><ruby>古<rt>gǔ</rt></ruby><ruby>汉<rt>hàn</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>切<rt>qiè</rt></ruby><ruby>韵<rt>yùn</rt></ruby> · <ruby>广<rt>guǎng</rt></ruby><ruby>韵<rt>yùn</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>普<rt>pǔ</rt></ruby><ruby>通<rt>tōng</rt></ruby><ruby>话<rt>huà</rt></ruby>",
-                                "note": "<ruby>拼<rt>pīn</rt></ruby><ruby>音<rt>yīn</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>粤<rt>yuè</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>粤<rt>yuè</rt></ruby><ruby>拼<rt>pīn</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>闽<rt>mǐn</rt></ruby><ruby>南<rt>nán</rt></ruby><ruby>话<rt>huà</rt></ruby>",
-                                "note": "<ruby>台<rt>tái</rt></ruby><ruby>罗<rt>luó</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>吴<rt>wú</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>小<rt>xiǎo</rt></ruby><ruby>字<rt>zì</rt></ruby> · <ruby>拼<rt>pīn</rt></ruby><ruby>音<rt>yīn</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>日<rt>rì</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>汉<rt>hàn</rt></ruby><ruby>字<rt>zì</rt></ruby><ruby>音<rt>yīn</rt></ruby> · <ruby>罗<rt>luó</rt></ruby><ruby>马<rt>mǎ</rt></ruby><ruby>字<rt>zì</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>韩<rt>hán</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>谚<rt>yàn</rt></ruby><ruby>文<rt>wén</rt></ruby> · <ruby>罗<rt>luó</rt></ruby><ruby>马<rt>mǎ</rt></ruby><ruby>字<rt>zì</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>越<rt>yuè</rt></ruby><ruby>南<rt>nán</rt></ruby><ruby>语<rt>yǔ</rt></ruby>",
-                                "note": "<ruby>汉<rt>hàn</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>音<rt>yīn</rt></ruby>"
-                        }
-                }
-        },
-        "yue": {
-                "brandTitle": "<ruby>漢<rt>hon3</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>音<rt>jam1</rt></ruby><ruby>典<rt>din2</rt></ruby>",
-                "searchBtn": "<ruby>搵<rt>wan2</rt></ruby><ruby>字<rt>zi6</rt></ruby>",
-                "modeChar": "<ruby>漢<rt>hon3</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>查<rt>caa4</rt></ruby><ruby>音<rt>jam1</rt></ruby>",
-                "modePron": "<ruby>讀<rt>duk6</rt></ruby><ruby>音<rt>jam1</rt></ruby><ruby>反<rt>faan2</rt></ruby><ruby>查<rt>caa4</rt></ruby>",
-                "favLabel": "<ruby>生<rt>saang1</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>簿<rt>bou2</rt></ruby>",
-                "pronSelectLabel": "<ruby>反<rt>faan2</rt></ruby><ruby>查<rt>caa4</rt></ruby><ruby>音<rt>jam1</rt></ruby><ruby>系<rt>hai6</rt></ruby>",
-                "expandVariants": "<ruby>展開<rt>zin2 hoi1</rt></ruby><ruby>其他<rt>kei4 taa1</rt></ruby><ruby>異體字<rt>ji6 tai2 zi6</rt></ruby>",
-                "examplesLabel": "<ruby>試<rt>si3</rt></ruby><ruby>下<rt>haa5</rt></ruby>：",
-                "emptyTitle": "<ruby>搵<rt>wan2</rt></ruby><ruby>唔<rt>m4</rt></ruby><ruby>到<rt>dou2</rt></ruby><ruby>夾<rt>gaap3</rt></ruby><ruby>嘅<rt>ge3</rt></ruby><ruby>漢<rt>hon3</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>或<rt>waak6</rt></ruby><ruby>者<rt>ze2</rt></ruby><ruby>讀<rt>duk6</rt></ruby><ruby>音<rt>jam1</rt></ruby>",
-                "emptyDesc": "<ruby>請<rt>cing2</rt></ruby><ruby>檢<rt>gim2</rt></ruby><ruby>查<rt>caa4</rt></ruby><ruby>輸<rt>syu1</rt></ruby><ruby>入<rt>jap6</rt></ruby>，<ruby>或<rt>waak6</rt></ruby><ruby>者<rt>ze2</rt></ruby><ruby>試<rt>si3</rt></ruby><ruby>下<rt>haa5</rt></ruby><ruby>開<rt>hoi1</rt></ruby><ruby>返<rt>faan1</rt></ruby>「<ruby>一<rt>jat1</rt></ruby><ruby>齊<rt>cai4</rt></ruby><ruby>顯<rt>hin2</rt></ruby><ruby>示<rt>si6</rt></ruby><ruby>繁<rt>faan4</rt></ruby><ruby>簡<rt>gaan2</rt></ruby> / <ruby>異<rt>ji6</rt></ruby><ruby>體<rt>tai2</rt></ruby>」。",
-                "resultCount": "<ruby>一<rt>jat1</rt></ruby><ruby>共<rt>gung6</rt></ruby> {n} <ruby>個<rt>go3</rt></ruby><ruby>字<rt>zi6</rt></ruby>",
-                "recommended": "<ruby>常<rt>soeng4</rt></ruby><ruby>用<rt>jung6</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>推<rt>teoi1</rt></ruby><ruby>薦<rt>zin3</rt></ruby> · <ruby>入<rt>jap6</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>即<rt>zik1</rt></ruby><ruby>時<rt>si4</rt></ruby><ruby>查<rt>caa4</rt></ruby>",
-                "variantsLabel": "<ruby>異體字<rt>ji6 tai2 zi6</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>中<rt>zung1</rt></ruby><ruby>古<rt>gu2</rt></ruby><ruby>漢<rt>hon3</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
-                                "note": "<ruby>切<rt>cit3</rt></ruby><ruby>韻<rt>wan5</rt></ruby> · <ruby>廣<rt>gwong2</rt></ruby><ruby>韻<rt>wan5</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>普<rt>pou2</rt></ruby><ruby>通<rt>tung1</rt></ruby><ruby>話<rt>waa2</rt></ruby>",
-                                "note": "<ruby>拼<rt>ping3</rt></ruby><ruby>音<rt>jam1</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>粵<rt>jyut6</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
-                                "note": "<ruby>粵<rt>jyut6</rt></ruby><ruby>拼<rt>ping3</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>閩<rt>man5</rt></ruby><ruby>南<rt>naam4</rt></ruby><ruby>話<rt>waa2</rt></ruby>",
-                                "note": "<ruby>臺<rt>toi4</rt></ruby><ruby>羅<rt>lo4</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>吳<rt>ng4</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
-                                "note": "<ruby>小<rt>siu2</rt></ruby><ruby>字<rt>zi6</rt></ruby> · <ruby>拼<rt>ping3</rt></ruby><ruby>音<rt>jam1</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>日<rt>jat6</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
-                                "note": "<ruby>漢<rt>hon3</rt></ruby><ruby>字<rt>zi6</rt></ruby><ruby>音<rt>jam1</rt></ruby> · <ruby>羅<rt>lo4</rt></ruby><ruby>馬<rt>maa5</rt></ruby><ruby>字<rt>zi6</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>韓<rt>hon4</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
-                                "note": "<ruby>諺<rt>jin6</rt></ruby><ruby>文<rt>man4</rt></ruby> · <ruby>羅<rt>lo4</rt></ruby><ruby>馬<rt>maa5</rt></ruby><ruby>字<rt>zi6</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>越<rt>jyut6</rt></ruby><ruby>南<rt>naam4</rt></ruby><ruby>語<rt>jyu5</rt></ruby>",
-                                "note": "<ruby>漢<rt>hon3</rt></ruby><ruby>越<rt>jyut6</rt></ruby><ruby>音<rt>jam1</rt></ruby>"
-                        }
-                }
-        },
-        "nan": {
-                "brandTitle": "<ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>jī</rt></ruby><ruby>音<rt>im</rt></ruby><ruby>典<rt>tián</rt></ruby>",
-                "searchBtn": "<ruby>查<rt>tshâ</rt></ruby><ruby>字<rt>jī</rt></ruby>",
-                "modeChar": "<ruby>照<rt>tsiàu</rt></ruby><ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>jī</rt></ruby><ruby>來<rt>lâi</rt></ruby><ruby>查<rt>tshâ</rt></ruby>",
-                "modePron": "<ruby>Tùi<rt>&nbsp;</rt></ruby> <ruby>讀<rt>tho̍k</rt></ruby><ruby>音<rt>im</rt></ruby><ruby>倒<rt>tò</rt></ruby><ruby>反<rt>huán</rt></ruby><ruby>查<rt>tshâ</rt></ruby>",
-                "favLabel": "<ruby>生<rt>tshenn</rt></ruby><ruby>字<rt>jī</rt></ruby><ruby>簿<rt>phōo</rt></ruby>",
-                "pronSelectLabel": "<ruby>Tùi<rt>&nbsp;</rt></ruby> <ruby>音<rt>im</rt></ruby><ruby>系<rt>hē</rt></ruby><ruby>倒<rt>tò</rt></ruby><ruby>反<rt>huán</rt></ruby><ruby>查<rt>tshâ</rt></ruby>",
-                "expandVariants": "<ruby>繁<rt>huân</rt></ruby><ruby>簡<rt>kán</rt></ruby> / <ruby>異<rt>ī</rt></ruby><ruby>體<rt>thé</rt></ruby> <ruby>做<rt>tsò</rt></ruby><ruby>伙<rt>hué</rt></ruby><ruby>列<rt>lia̍t</rt></ruby><ruby>出<rt>tshut</rt></ruby>",
-                "examplesLabel": "<ruby>試<rt>tshì</rt></ruby><ruby>看<rt>khuànn</rt></ruby><ruby>māi<rt>&nbsp;</rt></ruby>：",
-                "emptyTitle": "<ruby>相<rt>siong</rt></ruby><ruby>關<rt>kuan</rt></ruby> <ruby>ê<rt>&nbsp;</rt></ruby> <ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>jī</rt></ruby> <ruby>iah-sī<rt>&nbsp;</rt></ruby> <ruby>讀<rt>tho̍k</rt></ruby><ruby>音<rt>im</rt></ruby> <ruby>tshuē<rt>&nbsp;</rt></ruby><ruby>無<rt>bô</rt></ruby>",
-                "emptyDesc": "<ruby>請<rt>tshiánn</rt></ruby><ruby>檢<rt>kiám</rt></ruby><ruby>查<rt>tsa</rt></ruby> <ruby>phah<rt>&nbsp;</rt></ruby><ruby>入<rt>ji̍p</rt></ruby> <ruby>ê<rt>&nbsp;</rt></ruby> <ruby>字<rt>jī</rt></ruby>，<ruby>iah-sī<rt>&nbsp;</rt></ruby> <ruby>試<rt>tshì</rt></ruby><ruby>看<rt>khuànn</rt></ruby><ruby>māi<rt>&nbsp;</rt></ruby> <ruby>kā<rt>&nbsp;</rt></ruby>「<ruby>繁<rt>huân</rt></ruby><ruby>簡<rt>kán</rt></ruby> / <ruby>異<rt>ī</rt></ruby><ruby>體<rt>thé</rt></ruby> <ruby>做<rt>tsò</rt></ruby><ruby>伙<rt>hué</rt></ruby><ruby>列<rt>lia̍t</rt></ruby><ruby>出<rt>tshut</rt></ruby>」<ruby>phah<rt>&nbsp;</rt></ruby><ruby>開<rt>khui</rt></ruby>。",
-                "resultCount": "<ruby>攏<rt>lóng</rt></ruby><ruby>總<rt>tsóng</rt></ruby> {n} <ruby>字<rt>jī</rt></ruby>",
-                "recommended": "<ruby>常<rt>siông</rt></ruby><ruby>用<rt>iōng</rt></ruby><ruby>字<rt>jī</rt></ruby><ruby>推<rt>thui</rt></ruby><ruby>薦<rt>tsiàn</rt></ruby> · <ruby>字<rt>jī</rt></ruby> <ruby>phah<rt>&nbsp;</rt></ruby><ruby>入<rt>ji̍p</rt></ruby><ruby>去<rt>khì</rt></ruby><ruby>隨<rt>suî</rt></ruby><ruby>時<rt>sî</rt></ruby><ruby>查<rt>tshâ</rt></ruby>",
-                "variantsLabel": "<ruby>異<rt>ī</rt></ruby><ruby>體<rt>thé</rt></ruby><ruby>字<rt>jī</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>中<rt>tiong</rt></ruby><ruby>古<rt>kóo</rt></ruby><ruby>漢<rt>hàn</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>切<rt>tset</rt></ruby><ruby>韻<rt>ūn</rt></ruby> · <ruby>廣<rt>kóng</rt></ruby><ruby>韻<rt>ūn</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>華<rt>huâ</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>拼<rt>phin</rt></ruby><ruby>音<rt>im</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>粵<rt>ua̍t</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>粵<rt>ua̍t</rt></ruby><ruby>拼<rt>phin</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>閩<rt>bân</rt></ruby><ruby>南<rt>lâm</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>臺<rt>tâi</rt></ruby><ruby>羅<rt>lô</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>吳<rt>ngôo</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>小<rt>sió</rt></ruby><ruby>字<rt>jī</rt></ruby> · <ruby>拼<rt>phin</rt></ruby><ruby>音<rt>im</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>日<rt>ji̍t</rt></ruby><ruby>本<rt>pún</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>漢<rt>hàn</rt></ruby><ruby>字<rt>jī</rt></ruby><ruby>音<rt>im</rt></ruby> · <ruby>羅<rt>lô</rt></ruby><ruby>馬<rt>má</rt></ruby><ruby>字<rt>jī</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>韓<rt>hân</rt></ruby><ruby>國<rt>kok</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>諺<rt>gān</rt></ruby><ruby>文<rt>bûn</rt></ruby> · <ruby>羅<rt>lô</rt></ruby><ruby>馬<rt>má</rt></ruby><ruby>字<rt>jī</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>越<rt>ua̍t</rt></ruby><ruby>南<rt>lâm</rt></ruby><ruby>語<rt>gí</rt></ruby>",
-                                "note": "<ruby>漢<rt>hàn</rt></ruby><ruby>越<rt>ua̍t</rt></ruby><ruby>音<rt>im</rt></ruby>"
-                        }
-                }
-        },
-"wuu": {
-                "brandTitle": "<ruby>漢<rt>hie</rt></ruby><ruby>字<rt>zy</rt></ruby><ruby>音<rt>in</rt></ruby><ruby>典<rt>tie</rt></ruby>",
-                "searchBtn": "<ruby>尋<rt>zhin</rt></ruby><ruby>字<rt>zy</rt></ruby>",
-                "modeChar": "<ruby>照<rt>ciau</rt></ruby><ruby>漢<rt>hie</rt></ruby><ruby>字<rt>zy</rt></ruby><ruby>尋<rt>zhin</rt></ruby>",
-                "modePron": "<ruby>照<rt>ciau</rt></ruby><ruby>讀<rt>doq</rt></ruby><ruby>音<rt>in</rt></ruby><ruby>尋<rt>zhin</rt></ruby>",
-                "favLabel": "<ruby>生<rt>san</rt></ruby><ruby>字<rt>zy</rt></ruby><ruby>簿<rt>bu</rt></ruby>",
-                "pronSelectLabel": "<ruby>反<rt>fae</rt></ruby><ruby><rt>ku</rt></ruby><ruby><rt>leq</rt></ruby><ruby>尋<rt>zhin</rt></ruby> <ruby>音<rt>in</rt></ruby><ruby>系<rt>ki</rt></ruby>",
-                "expandVariants": "展開其他異體字",
-                "examplesLabel": "<ruby>試<rt>sy</rt></ruby><ruby>々<rt>sy</rt></ruby><ruby><rt>shian</rt></ruby>：",
-                "emptyTitle": "<ruby>尋<rt>zhin</rt></ruby><ruby><rt>feq</rt></ruby><ruby><rt>ciq</rt></ruby>",
-                "emptyDesc": "<ruby>查<rt>tso</rt></ruby><ruby>查<rt>tso</rt></ruby><ruby><rt>shian</rt></ruby><ruby>輸<rt>shiu</rt></ruby><ruby>入<rt>zhiq</rt></ruby> ，<ruby>要<rt>iau</rt></ruby><ruby><rt>veq</rt></ruby><ruby>試<rt>sy</rt></ruby><ruby>々<rt>sy</rt></ruby><ruby><rt>shian</rt></ruby>「<ruby>繁<rt>vae</rt></ruby><ruby>簡<rt>kiae</rt></ruby><ruby>寫<rt>shia</rt></ruby> <ruby>組<rt>tsou</rt></ruby><ruby>隊<rt>de</rt></ruby> <ruby>顯<rt>hie</rt></ruby><ruby>示<rt>zy</rt></ruby><ruby><rt>chiq</rt></ruby><ruby><rt>leq</rt></ruby>」。",
-                "resultCount": "<ruby>攏<rt>lhon</rt></ruby><ruby>共<rt>gion</rt></ruby> {n} <ruby>隻<rt>tsy</rt></ruby><ruby>字<rt>zy</rt></ruby>",
-                "recommended": "<ruby>常<rt>dzan</rt></ruby><ruby>日<rt>niq</rt></ruby><ruby>用<rt>yion</rt></ruby><ruby><rt>keq</rt></ruby><ruby>字<rt>zy</rt></ruby> · <ruby>輸<rt>shiu</rt></ruby><ruby>入<rt>zhiq</rt></ruby><ruby><rt>beq</rt></ruby><ruby>查<rt>tso</rt></ruby><ruby><rt>liau</rt></ruby>",
-                "variantsLabel": "異體字",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>中<rt>cion</rt></ruby><ruby>古<rt>ku</rt></ruby><ruby>中<rt>cion</rt></ruby><ruby>國<rt>kuoq</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>切<rt>chiq</rt></ruby><ruby>韻<rt>yon</rt></ruby> · <ruby>廣<rt>kuaon</rt></ruby><ruby>韻<rt>yon</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>普<rt>phu</rt></ruby><ruby>通<rt>thon</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>拼<rt>phin</rt></ruby><ruby>音<rt>in</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>廣<rt>kuaon</rt></ruby><ruby>東<rt>ton</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>粵<rt>yuiq</rt></ruby><ruby>拼<rt>phin</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>閩<rt>mhin</rt></ruby><ruby>南<rt>nae</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>臺<rt>de</rt></ruby><ruby>羅<rt>lu</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>吳<rt>ng</rt></ruby><ruby>越<rt>yuiq</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>小<rt>shiau</rt></ruby><ruby>字<rt>zy</rt></ruby> · <ruby>拼<rt>phin</rt></ruby><ruby>音<rt>in</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>日<rt>niq</rt></ruby><ruby>本<rt>pen</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>漢<rt>hie</rt></ruby><ruby>字<rt>zy</rt></ruby><ruby>音<rt>in</rt></ruby> · <ruby><rt>lo</rt></ruby><ruby><rt>ma</rt></ruby><ruby>字<rt>zy</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>韓<rt>ye</rt></ruby><ruby>國<rt>kuoq</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>諺<rt>yie</rt></ruby><ruby>文<rt>ven</rt></ruby> · <ruby><rt>lo</rt></ruby><ruby><rt>ma</rt></ruby><ruby>字<rt>zy</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>越<rt>yuiq</rt></ruby><ruby>南<rt>nae</rt></ruby><ruby>言<rt>nie</rt></ruby><ruby>話<rt>gho</rt></ruby>",
-                                "note": "<ruby>漢<rt>hie</rt></ruby><ruby>越<rt>yuiq</rt></ruby><ruby>音<rt>in</rt></ruby>"
-                        }
-                }
-        },
-        "ja": {
-                "brandTitle": "<ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>音<rt>on</rt></ruby><ruby>典<rt>ten</rt></ruby>",
-                "searchBtn": "<ruby>検<rt>ken</rt></ruby><ruby>索<rt>saku</rt></ruby>",
-                "modeChar": "<ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>か<rt>ka</rt></ruby><ruby>ら<rt>ra</rt></ruby><ruby>検<rt>ken</rt></ruby><ruby>索<rt>saku</rt></ruby>",
-                "modePron": "<ruby>読<rt>doku</rt></ruby><ruby>み<rt>mi</rt></ruby><ruby>か<rt>ka</rt></ruby><ruby>ら<rt>ra</rt></ruby><ruby>逆<rt>gyaku</rt></ruby><ruby>引<rt>in</rt></ruby><ruby>き<rt>ki</rt></ruby>",
-                "favLabel": "<ruby>単<rt>tan</rt></ruby><ruby>語<rt>go</rt></ruby><ruby>帳<rt>chou</rt></ruby>",
-                "pronSelectLabel": "<ruby>対<rt>tai</rt></ruby><ruby>象<rt>shou</rt></ruby><ruby>音<rt>on</rt></ruby><ruby>系<rt>kei</rt></ruby>",
-                "expandVariants": "その他の<ruby>異体字<rt>いたいじ</rt></ruby>も<ruby>表示<rt>ひょうじ</rt></ruby>",
-                "examplesLabel": "<ruby>例<rt>rei</rt></ruby>：",
-                "emptyTitle": "<ruby>一<rt>it</rt></ruby><ruby>致<rt>chi</rt></ruby><ruby>す<rt>su</rt></ruby><ruby>る<rt>ru</rt></ruby><ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>ま<rt>ma</rt></ruby><ruby>た<rt>ta</rt></ruby><ruby>は<rt>ha</rt></ruby><ruby>読<rt>do</rt></ruby><ruby>み<rt>mi</rt></ruby><ruby>が<rt>ga</rt></ruby><ruby>見<rt>mi</rt></ruby><ruby>つ<rt>tsu</rt></ruby><ruby>か<rt>ka</rt></ruby><ruby>り<rt>ri</rt></ruby><ruby>ま<rt>ma</rt></ruby><ruby>せ<rt>se</rt></ruby><ruby>ん<rt>n</rt></ruby><ruby>で<rt>de</rt></ruby><ruby>し<rt>shi</rt></ruby><ruby>た<rt>ta</rt></ruby>",
-                "emptyDesc": "<ruby>入<rt>nyuu</rt></ruby><ruby>力<rt>ryoku</rt></ruby><ruby>内<rt>nai</rt></ruby><ruby>容<rt>you</rt></ruby><ruby>を<rt>wo</rt></ruby><ruby>確<rt>kaku</rt></ruby><ruby>認<rt>nin</rt></ruby><ruby>す<rt>su</rt></ruby><ruby>る<rt>ru</rt></ruby><ruby>か<rt>ka</rt></ruby>、「<ruby>繁<rt>han</rt></ruby><ruby>簡<rt>kan</rt></ruby>・<ruby>異<rt>i</rt></ruby><ruby>体<rt>tai</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>も<rt>mo</rt></ruby><ruby>同<rt>dou</rt></ruby><ruby>時<rt>ji</rt></ruby><ruby>に<rt>ni</rt></ruby><ruby>表<rt>hyou</rt></ruby><ruby>示<rt>ji</rt></ruby>」<ruby>を<rt>wo</rt></ruby><ruby>お<rt>o</rt></ruby><ruby>試<rt>tame</rt></ruby><ruby>し<rt>shi</rt></ruby><ruby>く<rt>ku</rt></ruby><ruby>だ<rt>da</rt></ruby><ruby>さ<rt>sa</rt></ruby><ruby>い<rt>i</rt></ruby>。",
-                "resultCount": "<ruby>全<rt>zen</rt></ruby> {n} <ruby>字<rt>ji</rt></ruby>",
-                "recommended": "<ruby>常<rt>jou</rt></ruby><ruby>用<rt>you</rt></ruby><ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby> · <ruby>入<rt>nyuu</rt></ruby><ruby>力<rt>ryoku</rt></ruby><ruby>即<rt>soku</rt></ruby><ruby>時<rt>ji</rt></ruby><ruby>検<rt>ken</rt></ruby><ruby>索<rt>saku</rt></ruby>",
-                "variantsLabel": "<ruby>異体字<rt>いたいじ</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>中<rt>chuu</rt></ruby><ruby>古<rt>ko</rt></ruby><ruby>漢<rt>kan</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>切<rt>setsu</rt></ruby><ruby>韻<rt>in</rt></ruby> · <ruby>広<rt>kou</rt></ruby><ruby>韻<rt>in</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>普<rt>fu</rt></ruby><ruby>通<rt>tsuu</rt></ruby><ruby>話<rt>wa</rt></ruby>",
-                                "note": "<ruby>ピ<rt>pi</rt></ruby><ruby>ン<rt>n</rt></ruby><ruby>イ<rt>i</rt></ruby><ruby>ン<rt>n</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>広<rt>kou</rt></ruby><ruby>東<rt>ton</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>広<rt>kou</rt></ruby><ruby>東<rt>ton</rt></ruby><ruby>ピ<rt>pi</rt></ruby><ruby>ン<rt>n</rt></ruby><ruby>イ<rt>i</rt></ruby><ruby>ン<rt>n</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>台<rt>tai</rt></ruby><ruby>湾<rt>wan</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>台<rt>tai</rt></ruby><ruby>羅<rt>ra</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>呉<rt>go</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>小<rt>shou</rt></ruby><ruby>字<rt>ji</rt></ruby> · <ruby>ピ<rt>pi</rt></ruby><ruby>ン<rt>n</rt></ruby><ruby>イ<rt>i</rt></ruby><ruby>ン<rt>n</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>日<rt>ni</rt></ruby><ruby>本<rt>hon</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>漢<rt>kan</rt></ruby><ruby>字<rt>ji</rt></ruby><ruby>音<rt>on</rt></ruby> · <ruby>ロ<rt>ro</rt></ruby><ruby>ー<rt>-</rt></ruby><ruby>マ<rt>ma</rt></ruby><ruby>字<rt>ji</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>韓<rt>kan</rt></ruby><ruby>国<rt>koku</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>ハ<rt>ha</rt></ruby><ruby>ン<rt>n</rt></ruby><ruby>グ<rt>gu</rt></ruby><ruby>ル<rt>ru</rt></ruby> · <ruby>ロ<rt>ro</rt></ruby><ruby>ー<rt>-</rt></ruby><ruby>マ<rt>ma</rt></ruby><ruby>字<rt>ji</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>ベ<rt>be</rt></ruby><ruby>ト<rt>to</rt></ruby><ruby>ナ<rt>na</rt></ruby><ruby>ム<rt>mu</rt></ruby><ruby>語<rt>go</rt></ruby>",
-                                "note": "<ruby>漢<rt>kan</rt></ruby><ruby>越<rt>etsu</rt></ruby><ruby>音<rt>on</rt></ruby>"
-                        }
-                }
-        },
-        "ko": {
-                "brandTitle": "<ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby><ruby>음<rt>eum</rt></ruby><ruby>전<rt>jeon</rt></ruby>",
-                "searchBtn": "<ruby>검<rt>geom</rt></ruby><ruby>색<rt>saek</rt></ruby>",
-                "modeChar": "<ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby><ruby>로<rt>ro</rt></ruby> <ruby>검<rt>geom</rt></ruby><ruby>색<rt>saek</rt></ruby>",
-                "modePron": "<ruby>발<rt>bal</rt></ruby><ruby>음<rt>eum</rt></ruby><ruby>으<rt>eu</rt></ruby><ruby>로<rt>ro</rt></ruby> <ruby>역<rt>yeok</rt></ruby><ruby>조<rt>jo</rt></ruby><ruby>회<rt>hoe</rt></ruby>",
-                "favLabel": "<ruby>단<rt>dan</rt></ruby><ruby>어<rt>eo</rt></ruby><ruby>장<rt>jang</rt></ruby>",
-                "pronSelectLabel": "<ruby>대<rt>dae</rt></ruby><ruby>상<rt>sang</rt></ruby> <ruby>음<rt>eum</rt></ruby><ruby>계<rt>gye</rt></ruby>",
-                "expandVariants": "다른 <ruby>이체자<rt>icheja</rt></ruby> 함께 표시",
-                "examplesLabel": "<ruby>예<rt>ye</rt></ruby><ruby>시<rt>si</rt></ruby>:",
-                "emptyTitle": "<ruby>일<rt>il</rt></ruby><ruby>치<rt>chi</rt></ruby><ruby>하<rt>ha</rt></ruby><ruby>는<rt>neun</rt></ruby> <ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby> <ruby>또<rt>tto</rt></ruby><ruby>는<rt>neun</rt></ruby> <ruby>발<rt>bal</rt></ruby><ruby>음<rt>eum</rt></ruby><ruby>을<rt>eul</rt></ruby> <ruby>찾<rt>chat</rt></ruby><ruby>을<rt>eul</rt></ruby> <ruby>수<rt>su</rt></ruby> <ruby>없<rt>eop</rt></ruby><ruby>습<rt>seup</rt></ruby><ruby>니<rt>ni</rt></ruby><ruby>다<rt>da</rt></ruby>",
-                "emptyDesc": "<ruby>입<rt>ip</rt></ruby><ruby>력<rt>ryeok</rt></ruby> <ruby>내<rt>nae</rt></ruby><ruby>용<rt>yong</rt></ruby><ruby>을<rt>eul</rt></ruby> <ruby>확<rt>hwak</rt></ruby><ruby>인<rt>in</rt></ruby><ruby>하<rt>ha</rt></ruby><ruby>거<rt>geo</rt></ruby><ruby>나<rt>na</rt></ruby>, ' <ruby>번<rt>beon</rt></ruby><ruby>체<rt>che</rt></ruby>·<ruby>간<rt>gan</rt></ruby><ruby>체<rt>che</rt></ruby> / <ruby>이<rt>i</rt></ruby><ruby>체<rt>che</rt></ruby><ruby>자<rt>ja</rt></ruby> <ruby>함<rt>ham</rt></ruby><ruby>께<rt>kke</rt></ruby> <ruby>표<rt>pyo</rt></ruby><ruby>시<rt>si</rt></ruby> ' <ruby>를<rt>reul</rt></ruby> <ruby>켜<rt>kyeo</rt></ruby><ruby>보<rt>bo</rt></ruby><ruby>세<rt>se</rt></ruby><ruby>요<rt>yo</rt></ruby>.",
-                "resultCount": "<ruby>총<rt>chong</rt></ruby> {n} <ruby>개<rt>gae</rt></ruby><ruby>의<rt>ui</rt></ruby> <ruby>글<rt>geul</rt></ruby><ruby>자<rt>ja</rt></ruby>",
-                "recommended": "<ruby>상<rt>sang</rt></ruby><ruby>용<rt>yong</rt></ruby><ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby> · <ruby>입<rt>ip</rt></ruby><ruby>력<rt>ryeok</rt></ruby> <ruby>즉<rt>jeuk</rt></ruby><ruby>시<rt>si</rt></ruby> <ruby>조<rt>jo</rt></ruby><ruby>회<rt>hoe</rt></ruby>",
-                "variantsLabel": "<ruby>이체자<rt>icheja</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "<ruby>중<rt>jung</rt></ruby><ruby>고<rt>go</rt></ruby> <ruby>한<rt>han</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>절<rt>jeol</rt></ruby><ruby>운<rt>un</rt></ruby> · <ruby>광<rt>gwang</rt></ruby><ruby>운<rt>un</rt></ruby>"
-                        },
-                        "pu": {
-                                "name": "<ruby>보<rt>bo</rt></ruby><ruby>통<rt>tong</rt></ruby><ruby>화<rt>hwa</rt></ruby>",
-                                "note": "<ruby>한<rt>han</rt></ruby><ruby>어<rt>eo</rt></ruby><ruby>병<rt>byeong</rt></ruby><ruby>음<rt>eum</rt></ruby>"
-                        },
-                        "ct": {
-                                "name": "<ruby>광<rt>gwang</rt></ruby><ruby>둥<rt>dung</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>월<rt>wol</rt></ruby><ruby>병<rt>byeong</rt></ruby>"
-                        },
-                        "mn": {
-                                "name": "<ruby>민<rt>min</rt></ruby><ruby>남<rt>nam</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>대<rt>dae</rt></ruby><ruby>라<rt>ra</rt></ruby>"
-                        },
-                        "wu": {
-                                "name": "<ruby>오<rt>o</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>소<rt>so</rt></ruby><ruby>자<rt>ja</rt></ruby> · <ruby>병<rt>byeong</rt></ruby><ruby>음<rt>eum</rt></ruby>"
-                        },
-                        "jp": {
-                                "name": "<ruby>일<rt>il</rt></ruby><ruby>본<rt>bon</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>한<rt>han</rt></ruby><ruby>자<rt>ja</rt></ruby><ruby>음<rt>eum</rt></ruby> · <ruby>로<rt>ro</rt></ruby><ruby>마<rt>ma</rt></ruby><ruby>자<rt>ja</rt></ruby>"
-                        },
-                        "kr": {
-                                "name": "<ruby>한<rt>han</rt></ruby><ruby>국<rt>guk</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>한<rt>han</rt></ruby><ruby>글<rt>geul</rt></ruby> · <ruby>로<rt>ro</rt></ruby><ruby>마<rt>ma</rt></ruby><ruby>자<rt>ja</rt></ruby>"
-                        },
-                        "vn": {
-                                "name": "<ruby>베<rt>be</rt></ruby><ruby>트<rt>teu</rt></ruby><ruby>남<rt>nam</rt></ruby><ruby>어<rt>eo</rt></ruby>",
-                                "note": "<ruby>한<rt>han</rt></ruby><ruby>월<rt>wol</rt></ruby><ruby>음<rt>eum</rt></ruby>"
-                        }
-                }
-        },
-        "vi": {
-                "brandTitle": "<ruby>Hán<rt>Hán</rt></ruby> <ruby>tự<rt>tự</rt></ruby> <ruby>âm<rt>âm</rt></ruby> <ruby>điển<rt>điển</rt></ruby>",
-                "langs": {
-                        "mc": {
-                                "name": "Hán ngữ Trung cổ",
-                                "note": "Thiết vận · Quảng vận"
-                        },
-                        "pu": {
-                                "name": "Tiếng Phổ thông",
-                                "note": "Bính âm"
-                        },
-                        "ct": {
-                                "name": "Tiếng Quảng Đông",
-                                "note": "Việt bính"
-                        },
-                        "mn": {
-                                "name": "Tiếng Mân Nam",
-                                "note": "Đài La"
-                        },
-                        "wu": {
-                                "name": "Tiếng Ngô",
-                                "note": "Tiểu tự · Bính âm"
-                        },
-                        "jp": {
-                                "name": "Tiếng Nhật",
-                                "note": "Âm Hán · La-tinh"
-                        },
-                        "kr": {
-                                "name": "Tiếng Hàn",
-                                "note": "Hangul · La-tinh"
-                        },
-                        "vn": {
-                                "name": "Tiếng Việt",
-                                "note": "Hán Việt"
-                        }
-                }
-        }
-};
-        for (const [lKey, vals] of Object.entries(UI_RUBY_ADDITIONS)) {
-            if (I18N[lKey]) {
-                for (const [k, v] of Object.entries(vals)) {
-                    if (k === 'langs' && typeof v === 'object') {
-                        if (!I18N[lKey].langs) I18N[lKey].langs = {};
-                        for (const [subK, subV] of Object.entries(v)) {
-                            I18N[lKey].langs[subK] = Object.assign({}, I18N[lKey].langs[subK], subV);
-                        }
-                    } else {
-                        I18N[lKey][k] = v;
-                    }
-                }
+        const MC_INITIALS_EN = {
+            '幫': 'Bāng', '滂': 'Pāng', '並': 'Bìng', '明': 'Míng',
+            '端': 'Duān', '透': 'Tòu', '定': 'Dìng', '泥': 'Ní', '來': 'Lái',
+            '知': 'Zhī', '徹': 'Chè', '澄': 'Chéng', '娘': 'Niáng',
+            '精': 'Jīng', '清': 'Qīng', '從': 'Cóng', '心': 'Xīn', '邪': 'Xié',
+            '莊': 'Zhuāng', '初': 'Chū', '崇': 'Chóng', '生': 'Shēng', '俟': 'Sì',
+            '章': 'Zhāng', '昌': 'Chāng', '常': 'Cháng', '書': 'Shū', '船': 'Chuán', '日': 'Rì',
+            '見': 'Jiàn', '谿': 'Xī', '羣': 'Qún', '疑': 'Yí',
+            '影': 'Yǐng', '曉': 'Xiǎo', '匣': 'Xiá', '云': 'Yún', '以': 'Yǐ'
+        };
+        const MC_SHE_EN = {
+            '通': 'Tōng', '江': 'Jiāng', '止': 'Zhǐ', '遇': 'Yù',
+            '蟹': 'Xiè', '臻': 'Zhēn', '山': 'Shān', '效': 'Xiào',
+            '果': 'Guǒ', '假': 'Jiǎ', '宕': 'Dàng', '梗': 'Gěng',
+            '曾': 'Zēng', '流': 'Liú', '深': 'Shēn', '咸': 'Xián'
+        };
+        const MC_GRADES_EN = { '一': 'I', '二': 'II', '三': 'III', '四': 'IV' };
+        const MC_ROUND_EN = { '開': 'Open', '合': 'Closed' };
+        const MC_TONES_EN = {
+            '上平': 'Upper Level',
+            '下平': 'Lower Level',
+            '上声': 'Rising',
+            '去声': 'Departing',
+            '入声': 'Entering'
+        };
+
+        function mcGlossHtml(gloss) {
+            if (currentLang !== 'en') return `<span class="gloss">${escapeHtml(gloss)}</span>`;
+            const parts = gloss.trim().split(/\s+/);
+            if (parts.length !== 2 || [...parts[0]].length !== 5) {
+                return `<span class="gloss">${escapeHtml(gloss)}</span>`;
             }
+            const [initCh, sheCh, rimeCh, gradeCh, roundCh] = [...parts[0]];
+            const toneMatch = parts[1].match(/^(上平|下平|上声|去声|入声)(\d+)(.+)$/);
+            if (!toneMatch) return `<span class="gloss">${escapeHtml(gloss)}</span>`;
+            const initEn = MC_INITIALS_EN[initCh] || initCh;
+            const sheEn = MC_SHE_EN[sheCh] || sheCh;
+            const gradeEn = MC_GRADES_EN[gradeCh] || gradeCh;
+            const roundEn = MC_ROUND_EN[roundCh] || roundCh;
+            const toneEn = MC_TONES_EN[toneMatch[1]] || toneMatch[1];
+            return `<div class="mc-pills" title="${escapeHtml(gloss)}">` +
+                `<span class="mc-pill"><span class="mc-k">Initial</span> ${escapeHtml(initEn)} (${escapeHtml(initCh)})</span>` +
+                `<span class="mc-pill"><span class="mc-k">Rime</span> ${escapeHtml(sheEn)} · ${escapeHtml(rimeCh)}</span>` +
+                `<span class="mc-pill"><span class="mc-k">Grade</span> ${escapeHtml(gradeEn)}</span>` +
+                `<span class="mc-pill">${escapeHtml(roundEn)}</span>` +
+                `<span class="mc-pill"><span class="mc-k">Tone</span> ${escapeHtml(toneEn)}</span>` +
+            `</div>`;
         }
 
         const LANG_COLORS = {
@@ -2981,8 +3419,9 @@
             if (!str) return `<div class="vals"><span class="val empty">—</span></div>`;
             const items = [...str.matchAll(/([^\s(),]+)\s*\(([^)]*)\)/g)];
             if (!items.length) return valsHtml(str, true);
+            const isEn = currentLang === 'en';
             return `<div class="mc-list">${items.map(m =>
-                `<div class="mc-item"><span class="val">${escapeHtml(m[1])}</span><span class="gloss">${escapeHtml(m[2])}</span></div>`).join('')}</div>`;
+                `<div class="mc-item${isEn ? ' mc-item-en' : ''}"><span class="val">${escapeHtml(m[1])}</span>${mcGlossHtml(m[2])}</div>`).join('')}</div>`;
         }
 
         function jpHtml(str) {
@@ -3179,6 +3618,40 @@
             }));
             download(new Blob([JSON.stringify(list, null, 2)], { type: 'application/json;charset=utf-8;' }), `characterreadings_export_${Date.now()}.json`);
             showToast(t.toastExportJson.replace('{n}', currentResults.length));
+        }
+
+        // ───── Map lightbox & focus helpers ─────
+        let lastFocusBeforeLightbox = null;
+        function openMapLightbox() {
+            const box = $('map-lightbox');
+            if (!box) return;
+            lastFocusBeforeLightbox = document.activeElement;
+            box.hidden = false;
+            document.body.style.overflow = 'hidden';
+            $('map-lightbox-close')?.focus();
+        }
+        function closeMapLightbox() {
+            const box = $('map-lightbox');
+            if (!box || box.hidden) return;
+            box.hidden = true;
+            document.body.style.overflow = '';
+            if (lastFocusBeforeLightbox && typeof lastFocusBeforeLightbox.focus === 'function') {
+                lastFocusBeforeLightbox.focus();
+            }
+        }
+        $('map-lightbox')?.addEventListener('click', (e) => {
+            if (e.target.id === 'map-lightbox') closeMapLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMapLightbox();
+        });
+        function focusDictionarySearch() {
+            if (isFavoritesView) toggleFavoritesView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                searchInput.focus({ preventScroll: true });
+                searchInput.select();
+            }, 250);
         }
 
         // ───── Boot ─────
