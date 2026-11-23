@@ -10,6 +10,24 @@
     <title>漢字音典 CharacterReadings</title>
     <meta name="description" content="漢字音典 (CharacterReadings)：查閱漢字在中古音、北京話、廣東話、臺灣話、吳語、日語（吳音·漢音）、朝鮮語、越南語等歷史與現代語言的讀音。">
     <link rel="canonical" href="https://zerostudio.cc/characterreadings/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://zerostudio.cc/characterreadings/">
+    <link rel="alternate" hreflang="x-default" href="https://zerostudio.cc/characterreadings/">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CharacterReadings",
+        "alternateName": "漢字音典",
+        "url": "https://zerostudio.cc/characterreadings/",
+        "description": "Compare the readings of Chinese characters across Middle Chinese, modern Sinitic varieties, Japanese, Korean, and Vietnamese.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Zero Studio", "url": "https://zerostudio.cc/" }
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1018,7 +1036,6 @@
             padding-top: 48px;
             border-top: 1px solid var(--border);
         }
-        .tool-documentation[hidden] { display: none; }
         .methodology-container {
             max-width: 100%;
             margin: 0 auto;
@@ -1764,7 +1781,7 @@
                     <div class="map-stage">
                         <button type="button" class="map-zoom-btn" onclick="openMapLightbox()" aria-label="View full-resolution Sinosphere languages map">
                             <img
-                                src="/characterreadings/assets/sinosphere-languages-map.jpg"
+                                src="/characterreadings/assets/sinosphere-languages-map.webp"
                                 alt="Map of Sinosphere languages across East and Southeast Asia, colour-coded by language: Mandarin, Jin, Wu, Hui, Gan, Xiang, Hakka, Yue, Ping, the Min branches, Japanese, Okinawan, Korean, Jeju, Vietnamese, Zhuang, Miao and Hmong."
                                 width="2048"
                                 height="1626"
@@ -1789,6 +1806,7 @@
                         <p class="map-caption-text">
                             <strong>Geographic landscape of Sinitic and neighboring languages.</strong> Mandarin (red) covers the north, northwest and southwest, with Jin (dark maroon) on the Loess Plateau. Wu (purple) lies in the Yangtze Delta and Zhejiang; Hui (rose), Gan (slate blue) and Xiang (cyan) sit in between. Hakka (brown), Yue/Cantonese (orange) and Ping (rust) occupy the south, and the Min branches (green, teal and brown shades) line the southeastern coast, Hainan and Taiwan. Beyond the Sinitic family: Japanese and Okinawan (pink/magenta), Korean and Jeju (deep blue) and Vietnamese (yellow).
                         </p>
+                        <p class="map-caption-text">Explore language distributions by region in <a href="https://zerostudio.cc/atlas/en/">Atlas Studio</a>.</p>
                     </figcaption>
                 </figure>
 
@@ -1920,7 +1938,9 @@
                     <a id="footer-link-personality" href="https://zerostudio.cc/personality/">性格診斷</a>
                     <a id="footer-link-about" href="https://zerostudio.cc/about/">關於工作室</a>
                     <a id="footer-link-privacy" href="https://zerostudio.cc/privacy/">隱私說明</a>
+                    <a id="footer-link-terms" href="https://zerostudio.cc/terms/">使用條款</a>
                     <a id="footer-link-contact" href="https://zerostudio.cc/contact/">聯絡</a>
+                    <!--email_off--><a href="mailto:contact@zerostudio.cc">contact@zerostudio.cc</a><!--/email_off-->
                 </nav>
             </div>
         </footer>
@@ -1935,7 +1955,7 @@
                 </button>
             </div>
             <div class="map-lightbox-body">
-                <img src="/characterreadings/assets/sinosphere-languages-map.jpg" alt="Full-resolution map of Sinosphere languages across East and Southeast Asia" width="2048" height="1626">
+                <img src="/characterreadings/assets/sinosphere-languages-map.webp" alt="Full-resolution map of Sinosphere languages across East and Southeast Asia" width="2048" height="1626">
             </div>
         </div>
     </div>
@@ -3094,10 +3114,6 @@
             try { localStorage.setItem('characterreadings_lang', lang); } catch (e) {}
             document.documentElement.lang = lang;
             $('lang-select').value = lang;
-            // The Sinosphere documentation block is English text: show it on the English page only.
-            const docBlock = $('characterreadings-methodology');
-            if (docBlock) docBlock.hidden = lang !== 'en';
-
             const t = I18N[lang];
             document.title = t.title;
             $('portal-back-link').href = lang === 'en' ? 'https://zerostudio.cc/en/' : (lang === 'ja' ? 'https://zerostudio.cc/ja/' : 'https://zerostudio.cc/');
@@ -3143,6 +3159,7 @@
                 ['footer-link-personality', f.personality, f.personalityUrl],
                 ['footer-link-about', f.about, f.aboutUrl],
                 ['footer-link-privacy', f.privacy, f.privacyUrl],
+                ['footer-link-terms', ({ 'zh-Hant': '使用條款', 'zh-Hans': '使用条款', en: 'Terms', ja: '利用規約', ko: '이용약관', vi: 'Điều khoản' })[lang] || 'Terms', f.privacyUrl.replace(/privacy\/$/, 'terms/')],
                 ['footer-link-contact', f.contact, f.contactUrl]
             ]) {
                 const el = $(id);
