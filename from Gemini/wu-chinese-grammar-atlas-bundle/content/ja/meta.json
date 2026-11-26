@@ -1,0 +1,53 @@
+{
+  "slug": "wu-chinese-grammar-atlas",
+  "lang": "ja",
+  "canonical": "https://zerostudio.cc/ja/essays/wu-chinese-grammar-atlas/",
+  "alternates": {
+    "zh-Hant": "https://zerostudio.cc/essays/wu-chinese-grammar-atlas/",
+    "en": "https://zerostudio.cc/en/essays/wu-chinese-grammar-atlas/",
+    "ja": "https://zerostudio.cc/ja/essays/wu-chinese-grammar-atlas/"
+  },
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "img_lang": "ja",
+  "eyebrow": "LINGUISTICS · WU CHINESE GRAMMAR ATLAS",
+  "title": "呉語文法パノラマ図譜：三層膠着・七大事態・三次元形容詞と台州話 SOV 実践ガイド | Zero Studio",
+  "headline": "呉語文法パノラマ図譜：北部呉語の「三層膠着」から台州話の SOV・進行中の文法化まで",
+  "lead": "普通話の「了・着・過」や細部的な音韻考証を離れ、4 枚の構造図解と 7 つの対照早見表によって、北部呉語の再構体系と南部呉語（台州話）の基底統語を体系的に可視化する。",
+  "description": "生成文法的方法論に着想を得て、普通話の枠組みを脱却した呉語（上海語・台州話等）の文法図譜。アスペクト・テンス・事態の三層線状膠着、七大事態範疇、三次元九級形容詞、台州話の SOV と名詞抱合、zhiega/gathi の動静分業、未来助詞 mae の文末化を日本語との構造対比で解説。",
+  "keywords": [
+    "呉語 文法",
+    "上海語 文法",
+    "台州話 文法",
+    "呉語 SOV",
+    "事態助詞",
+    "呉語 日本語 比較",
+    "名詞抱合",
+    "生成文法 中国語方言"
+  ],
+  "meta_tag": "図解 4 点 · 早見表 7 種",
+  "assets": [
+    "assets/fig-01-three-tier-formula-ja.svg",
+    "assets/fig-02-seven-moods-timeline-ja.svg",
+    "assets/fig-03-adjective-degrees-3d-ja.svg",
+    "assets/fig-04-taizhou-syntax-evolution-ja.svg"
+  ],
+  "faqs": [
+    {
+      "question": "北部呉語と南部呉語は話し言葉として互いに通じないのに、なぜ「統一的な文法図譜」で記述できるのですか？",
+      "answer": "相互理解が困難なのは主に清代以降の表層的な音韻変化速度の差によるものであり、文を駆動する基底の「文法スロット」は驚くほど一致しています。たとえば変化已然態は北部呉語で tseq / leq、温州で bo / ba、台州で ghau と音声は大きく異なりますが、同一の「起事変化点通過」スロットを占めています。台州話の zhiega / gathi と北部呉語の leqlaq / leqhu も同じ動静分業を共有しています。"
+    },
+    {
+      "question": "なぜ呉語（特に台州話）は、文法構造や聴感の上で日本語やモンゴル語に似ていると感じられるのですか？",
+      "answer": "基底統語と韻律音変の二重の重なりによるものです。統語面では、特定目的語の SOV 語順、VO の名詞抱合、主語焦点・降格接頭辞（ha- / cia-）、実質語幹の後に連なる「アスペクト＋テンス＋事態」の三層膠着語尾を保持しています。音響面では、後続する文法接尾辞を一気に弱化圧縮する語流包絡がモンゴル語に近く、語頭音節の声調を語全体の旋律線へ展開する連読変調が日本語の高低アクセントと同型です。"
+    },
+    {
+      "question": "なぜ台州話では「門 開gathi」は自然なのに、「ha我 読書gathi」とは言えないのですか？",
+      "answer": "呉語が「無生物の結果状態の存続」と「人間動作主による動的進行」を厳格に区別しているためです。「ドアが開いている」「写真が掛かっている」は動作終了後に物へ残る静的状態であり後置の gathi を許しますが、人が能動的に本を読む行為は動的進行であるため、動詞前に進行標識 zhiega を置く「ha我 zhiega 読書」が必須となります。"
+    },
+    {
+      "question": "台州話の未来助詞 mae が文末へ移動する現象（ha我 上班 khe mae）は、新しい未来語尾の誕生を示していますか？",
+      "answer": "まさに「進行中の文法化」を現場で捉えた貴重な事例です。北部呉語には専用の文法的未来時制がありませんが、台州話の mae は通常は動詞前（英語の will 相当）に置かれ、切迫した強調時には呉語基底の「文末ムードスロットへの強い引力」によって文末へ引き寄せられます。変化の途上にあるため、文末の mae はまだ ghau や liau のように弱化膠着せず、独立した音声的重みを保っています。"
+    }
+  ]
+}

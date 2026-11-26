@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title-f3-ja">
+  <title id="title-f3-ja">呉語形容詞の「三次元九級 ＋ ∞」程度体系</title>
+  <rect width="1280" height="720" fill="#FAF7F2"/>
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#D8D2C7" stroke-width="1.5"/>
+  <text x="640" y="82" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#5C6670">FIG. 03 · 形容詞の程度範疇システム</text>
+  <text x="640" y="130" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="34" font-weight="700" fill="#1E242B">呉語形容詞の「三次元九級 ＋ ∞」程度体系</text>
+
+  <!-- Subtle concentric guides around origin (600, 450) -->
+  <ellipse cx="600" cy="450" rx="220" ry="120" fill="none" stroke="#D8D2C7" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <ellipse cx="600" cy="450" rx="390" ry="215" fill="none" stroke="#D8D2C7" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- X Axis (Objective Intensity) -->
+  <line x1="210" y1="450" x2="1040" y2="450" stroke="#44546E" stroke-width="3"/>
+  <polygon points="1040,442 1060,450 1040,458" fill="#44546E"/>
+  <text x="1072" y="446" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="17" font-weight="700" fill="#44546E">X軸・客観強度</text>
+  <text x="1072" y="468" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="14" fill="#5C6670">Intensity</text>
+
+  <!-- Y Axis (Subjective Perception) -->
+  <line x1="600" y1="535" x2="600" y2="215" stroke="#B34B3E" stroke-width="3"/>
+  <polygon points="592,215 600,195 608,215" fill="#B34B3E"/>
+  <text x="600" y="182" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="17" font-weight="700" fill="#B34B3E">Y軸・主観的評価（Subjective）</text>
+
+  <!-- Z Axis (Reference Comparison) -->
+  <line x1="410" y1="600" x2="875" y2="230" stroke="#5D7D69" stroke-width="3"/>
+  <polygon points="866,225 890,218 878,240" fill="#5D7D69"/>
+  <polygon points="418,605 395,612 407,590" fill="#5D7D69"/>
+  <text x="904" y="218" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="17" font-weight="700" fill="#5D7D69">Z軸・参照対象比較</text>
+  <text x="904" y="240" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="14" fill="#5C6670">Comparison</text>
+
+  <!-- X Points -->
+  <circle cx="380" cy="450" r="10" fill="#44546E"/>
+  <text x="380" y="486" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">弱級</text>
+  <text x="380" y="508" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#44546E">shishi / yu'ngae</text>
+
+  <circle cx="790" cy="450" r="10" fill="#44546E"/>
+  <text x="790" y="486" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">強級</text>
+  <text x="790" y="508" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#44546E">leshi / shie</text>
+
+  <circle cx="965" cy="450" r="10" fill="#44546E"/>
+  <text x="965" y="486" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">極度級</text>
+  <text x="965" y="508" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#44546E">seqshi / man</text>
+
+  <!-- Y Points -->
+  <circle cx="600" cy="355" r="10" fill="#B34B3E"/>
+  <text x="580" y="352" text-anchor="end" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">適度級</text>
+  <text x="580" y="373" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#B34B3E">+ uu</text>
+
+  <circle cx="600" cy="260" r="10" fill="#B34B3E"/>
+  <text x="580" y="257" text-anchor="end" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">過度級</text>
+  <text x="580" y="278" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#B34B3E">+ kudeu</text>
+
+  <!-- Z Points -->
+  <circle cx="722" cy="353" r="10" fill="#5D7D69"/>
+  <text x="742" y="350" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">比較級</text>
+  <text x="742" y="371" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#5D7D69">soq / ngae / veqku</text>
+
+  <circle cx="812" cy="281" r="10" fill="#5D7D69"/>
+  <text x="832" y="278" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#1E242B">最上級（頂級）</text>
+  <text x="832" y="299" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#5D7D69">前置：頂 / 敢 ＋ 語幹</text>
+
+  <!-- Origin Circle -->
+  <circle cx="600" cy="450" r="22" fill="#FFFFFF" stroke="#2C333D" stroke-width="3.5"/>
+  <text x="600" y="456" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#2C333D">0</text>
+  <text x="568" y="492" text-anchor="end" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" font-weight="700" fill="#2C333D">原型（原点）</text>
+  <text x="568" y="512" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#5C6670">∅ / shian / nen</text>
+
+  <!-- Infinity Vivid Forms Badge -->
+  <rect x="750" y="588" width="460" height="72" rx="10" fill="#FFFFFF" stroke="#2C333D" stroke-width="1.8"/>
+  <text x="776" y="619" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="17" font-weight="700" fill="#2C333D">∞ 次元・形容詞生動形式（開放的派生群）</text>
+  <text x="776" y="644" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="14" fill="#5C6670">状態描写・比喩・起興・擬声語接辞が単音節語幹に膠着する高生産的な修辞体系</text>
+</svg>

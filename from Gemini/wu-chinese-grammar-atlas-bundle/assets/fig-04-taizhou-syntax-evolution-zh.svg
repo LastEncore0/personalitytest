@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title-f4-zh">
+  <title id="title-f4-zh">台州話底層句法結構與活體演化圖譜</title>
+  <rect width="1280" height="720" fill="#FAF7F2"/>
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#D8D2C7" stroke-width="1.5"/>
+  <text x="640" y="78" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#5C6670">FIG. 04 · SOUTHERN WU (TAIZHOU) FIELD EVIDENCE</text>
+  <text x="640" y="122" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="32" font-weight="700" fill="#1E242B">台州話底層句法結構與活體演化圖譜</text>
+
+  <!-- Panel 1 -->
+  <text x="76" y="172" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="19" font-weight="700" fill="#44546E">一、及物 SOV 動作 vs. VO 名詞併入（動名詞化）</text>
+  <rect x="76" y="186" width="540" height="106" rx="10" fill="#FFFFFF" stroke="#44546E" stroke-width="1.8"/>
+  <text x="346" y="226" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="22" font-weight="700" fill="#1E242B">ha我 藥 喫ghau</text>
+  <text x="346" y="262" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#44546E">確指受事賓語前置（SOV）：我吃了這份藥</text>
+
+  <rect x="664" y="186" width="540" height="106" rx="10" fill="#FFFFFF" stroke="#44546E" stroke-width="1.8"/>
+  <text x="934" y="226" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="22" font-weight="700" fill="#1E242B">我 喫藥ghau</text>
+  <text x="934" y="262" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#5C6670">動賓名詞併入（VO）：病情進入需要服藥的狀態</text>
+
+  <line x1="76" y1="316" x2="1204" y2="316" stroke="#D8D2C7" stroke-width="1"/>
+
+  <!-- Panel 2 -->
+  <text x="76" y="352" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="19" font-weight="700" fill="#5D7D69">二、動靜時體嚴格分工：後置 gathi vs. 前置 zhiega</text>
+  <rect x="76" y="366" width="540" height="114" rx="10" fill="#EEF4F0" stroke="#5D7D69" stroke-width="1.8"/>
+  <text x="346" y="398" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" font-weight="700" fill="#5D7D69">無生命物品的靜態結果持續（直接後置）</text>
+  <text x="346" y="432" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="21" font-weight="700" fill="#1E242B">門 開gathi  /  照片 掛gathi</text>
+  <text x="346" y="462" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" fill="#5C6670">非賓格結果存續（對位日語：開いている / 掛かっている）</text>
+
+  <rect x="664" y="366" width="540" height="114" rx="10" fill="#EEF4F0" stroke="#5D7D69" stroke-width="1.8"/>
+  <text x="934" y="398" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" font-weight="700" fill="#5D7D69">施事者（人）的動態進行動作（強制前置）</text>
+  <text x="934" y="432" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="21" font-weight="700" fill="#1E242B">ha我 zhiega 讀書</text>
+  <text x="934" y="462" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" fill="#B34B3E">禁用後置：× *ha我 讀書gathi（對位北吳 leqlaq）</text>
+
+  <line x1="76" y1="504" x2="1204" y2="504" stroke="#D8D2C7" stroke-width="1"/>
+
+  <!-- Panel 3 -->
+  <text x="76" y="540" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="19" font-weight="700" fill="#B34B3E">三、正在進行中的語法化：未來助詞 mae 句末移位</text>
+  <rect x="76" y="556" width="465" height="104" rx="10" fill="#FFFFFF" stroke="#2C333D" stroke-width="1.8"/>
+  <text x="308" y="592" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" font-weight="700" fill="#5C6670">常規陳述語序（動前助動詞位，類英語 will）</text>
+  <text x="308" y="630" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="22" font-weight="700" fill="#1E242B">ha我 mae 上班kheh</text>
+
+  <!-- Arrow -->
+  <line x1="566" y1="602" x2="692" y2="602" stroke="#B34B3E" stroke-width="6"/>
+  <polygon points="690,588 716,602 690,616" fill="#B34B3E"/>
+  <text x="640" y="644" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="13" font-weight="700" fill="#B34B3E">右緣槽位引力驅動</text>
+
+  <rect x="739" y="556" width="465" height="104" rx="10" fill="#FBF0EE" stroke="#B34B3E" stroke-width="2"/>
+  <text x="971" y="592" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" font-weight="700" fill="#B34B3E">急促強調未來（移至句末，仍具獨立音重未黏附）</text>
+  <text x="971" y="630" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="22" font-weight="700" fill="#1E242B">ha我 上班khe mae</text>
+</svg>

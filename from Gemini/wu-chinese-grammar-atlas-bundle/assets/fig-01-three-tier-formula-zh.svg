@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title-f1-zh">
+  <title id="title-f1-zh">吳語三態線性疊加公式（體態 × 時態 × 事態）</title>
+  <rect width="1280" height="720" fill="#FAF7F2"/>
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#D8D2C7" stroke-width="1.5"/>
+  <text x="640" y="84" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#5C6670">FIG. 01 · WU CHINESE MORPHOSYNTAX</text>
+  <text x="640" y="132" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="34" font-weight="700" fill="#1E242B">吳語三態線性疊加公式（體態 × 時態 × 事態）</text>
+  <line x1="72" y1="164" x2="1208" y2="164" stroke="#D8D2C7" stroke-width="1"/>
+
+  <!-- Module 1: Lexical Stem -->
+  <rect x="72" y="232" width="218" height="236" rx="10" fill="#FFFFFF" stroke="#2C333D" stroke-width="2"/>
+  <rect x="72" y="232" width="218" height="58" rx="10" fill="#2C333D"/>
+  <rect x="72" y="278" width="218" height="12" fill="#2C333D"/>
+  <text x="181" y="268" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">實詞詞根</text>
+  <text x="181" y="346" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="18" font-weight="600" fill="#1E242B">動詞 / 形容詞</text>
+  <text x="181" y="382" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#5C6670">名詞 / 動補 / 動賓</text>
+  <text x="181" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#5C6670">Lexical Stem</text>
+
+  <text x="314" y="362" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="34" font-weight="700" fill="#5C6670">+</text>
+
+  <!-- Module 2: Aspect -->
+  <rect x="338" y="218" width="246" height="264" rx="10" fill="#FFFFFF" stroke="#5D7D69" stroke-width="2"/>
+  <rect x="338" y="218" width="246" height="62" rx="10" fill="#5D7D69"/>
+  <rect x="338" y="268" width="246" height="12" fill="#5D7D69"/>
+  <text x="461" y="256" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">體態 Aspect</text>
+  <rect x="358" y="302" width="206" height="62" rx="7" fill="#EEF4F0"/>
+  <text x="461" y="328" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#5D7D69">chi</text>
+  <text x="461" y="352" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">持續體（持續至某刻）</text>
+  <rect x="358" y="380" width="206" height="62" rx="7" fill="#EEF4F0"/>
+  <text x="461" y="406" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#5D7D69">sheq</text>
+  <text x="461" y="430" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">經歷體（未持續至某刻）</text>
+  <text x="461" y="468" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="13" fill="#5C6670">祈使另含 ku / koe / thie</text>
+
+  <text x="608" y="362" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="34" font-weight="700" fill="#5C6670">+</text>
+
+  <!-- Module 3: Tense -->
+  <rect x="632" y="204" width="268" height="292" rx="10" fill="#FFFFFF" stroke="#44546E" stroke-width="2"/>
+  <rect x="632" y="204" width="268" height="62" rx="10" fill="#44546E"/>
+  <rect x="632" y="254" width="268" height="12" fill="#44546E"/>
+  <text x="766" y="242" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">時態 Tense</text>
+  <rect x="652" y="284" width="228" height="54" rx="7" fill="#EDF1F7"/>
+  <text x="766" y="307" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#44546E">eq</text>
+  <text x="766" y="328" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" fill="#1E242B">一般現在時（SOV 句尾強制）</text>
+  <rect x="652" y="348" width="228" height="58" rx="7" fill="#EDF1F7"/>
+  <text x="766" y="372" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#44546E">leqthaq / iqthaq</text>
+  <text x="766" y="395" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" fill="#1E242B">強調現在時（當下可感知）</text>
+  <rect x="652" y="416" width="228" height="58" rx="7" fill="#EDF1F7"/>
+  <text x="766" y="440" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#44546E">leqhu / iqhu / hu</text>
+  <text x="766" y="463" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="14" fill="#1E242B">過去時（當下不可感知）</text>
+
+  <text x="924" y="362" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="34" font-weight="700" fill="#5C6670">+</text>
+
+  <!-- Module 4: Mood / State-of-Affairs -->
+  <rect x="948" y="190" width="260" height="320" rx="10" fill="#FFFFFF" stroke="#B34B3E" stroke-width="2"/>
+  <rect x="948" y="190" width="260" height="62" rx="10" fill="#B34B3E"/>
+  <rect x="948" y="240" width="260" height="12" fill="#B34B3E"/>
+  <text x="1078" y="228" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">事態 Mood</text>
+  <text x="974" y="288" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#B34B3E">tseq</text>
+  <text x="1054" y="288" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">變化已然態</text>
+  <text x="974" y="324" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#B34B3E">li</text>
+  <text x="1054" y="324" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">變化未然態</text>
+  <text x="974" y="360" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#B34B3E">tsy</text>
+  <text x="1054" y="360" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">變化即然態</text>
+  <text x="974" y="396" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#B34B3E">eli</text>
+  <text x="1054" y="396" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">變化預然態</text>
+  <text x="974" y="432" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#B34B3E">tseqli</text>
+  <text x="1054" y="432" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">變化將然態</text>
+  <text x="974" y="468" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#B34B3E">zeqli</text>
+  <text x="1054" y="468" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15" fill="#1E242B">變化才然態</text>
+  <text x="1078" y="498" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#5C6670">VP &lt; AspP &lt; TP &lt; MoodP</text>
+
+  <!-- Examples Strip -->
+  <line x1="72" y1="544" x2="1208" y2="544" stroke="#D8D2C7" stroke-width="1"/>
+  <rect x="72" y="564" width="1136" height="44" rx="8" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="1"/>
+  <text x="96" y="592" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="16" font-weight="700" fill="#5D7D69">疊加例一</text>
+  <text x="200" y="592" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#1E242B">chi-leqthaq-tseq</text>
+  <text x="415" y="592" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="16" fill="#5C6670">現在時 ＋ 持續體 ＋ 變化已然態（三層黏著詞尾）</text>
+
+  <rect x="72" y="620" width="1136" height="44" rx="8" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="1"/>
+  <text x="96" y="648" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="16" font-weight="700" fill="#44546E">疊加例二</text>
+  <text x="200" y="648" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#1E242B">sheq-leqhu-tseqli</text>
+  <text x="415" y="648" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="16" fill="#5C6670">過去時 ＋ 經歷體 ＋ 變化將然態（嚴格遞推組合）</text>
+</svg>

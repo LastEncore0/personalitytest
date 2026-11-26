@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title-f3-en">
+  <title id="title-f3-en">Three-Dimensional Nine-Degree Adjective System (+ ∞ Vivid Forms)</title>
+  <rect width="1280" height="720" fill="#FAF7F2"/>
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#D8D2C7" stroke-width="1.5"/>
+  <text x="640" y="82" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#5C6670">FIG. 03 · ADJECTIVAL DEGREE MORPHOLOGY</text>
+  <text x="640" y="130" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#1E242B">Three-Dimensional Nine-Degree Adjective System (+ ∞ Vivid Forms)</text>
+
+  <!-- Subtle concentric guides around origin (600, 450) -->
+  <ellipse cx="600" cy="450" rx="220" ry="120" fill="none" stroke="#D8D2C7" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <ellipse cx="600" cy="450" rx="390" ry="215" fill="none" stroke="#D8D2C7" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- X Axis (Objective Intensity) -->
+  <line x1="210" y1="450" x2="1040" y2="450" stroke="#44546E" stroke-width="3"/>
+  <polygon points="1040,442 1060,450 1040,458" fill="#44546E"/>
+  <text x="1072" y="446" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#44546E">X-Axis · Intensity</text>
+  <text x="1072" y="468" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#5C6670">Objective Scale</text>
+
+  <!-- Y Axis (Subjective Perception) -->
+  <line x1="600" y1="535" x2="600" y2="215" stroke="#B34B3E" stroke-width="3"/>
+  <polygon points="592,215 600,195 608,215" fill="#B34B3E"/>
+  <text x="600" y="182" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#B34B3E">Y-Axis · Subjective Perception</text>
+
+  <!-- Z Axis (Reference Comparison) -->
+  <line x1="410" y1="600" x2="875" y2="230" stroke="#5D7D69" stroke-width="3"/>
+  <polygon points="866,225 890,218 878,240" fill="#5D7D69"/>
+  <polygon points="418,605 395,612 407,590" fill="#5D7D69"/>
+  <text x="904" y="218" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#5D7D69">Z-Axis · Comparison</text>
+  <text x="904" y="240" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#5C6670">Reference Anchor</text>
+
+  <!-- X Points -->
+  <circle cx="380" cy="450" r="10" fill="#44546E"/>
+  <text x="380" y="486" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Weak</text>
+  <text x="380" y="508" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#44546E">shishi / yu'ngae</text>
+
+  <circle cx="790" cy="450" r="10" fill="#44546E"/>
+  <text x="790" y="486" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Strong</text>
+  <text x="790" y="508" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#44546E">leshi / shie</text>
+
+  <circle cx="965" cy="450" r="10" fill="#44546E"/>
+  <text x="965" y="486" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Extreme</text>
+  <text x="965" y="508" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#44546E">seqshi / man</text>
+
+  <!-- Y Points -->
+  <circle cx="600" cy="355" r="10" fill="#B34B3E"/>
+  <text x="580" y="352" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Moderate</text>
+  <text x="580" y="373" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#B34B3E">+ uu</text>
+
+  <circle cx="600" cy="260" r="10" fill="#B34B3E"/>
+  <text x="580" y="257" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Excessive (too)</text>
+  <text x="580" y="278" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#B34B3E">+ kudeu</text>
+
+  <!-- Z Points -->
+  <circle cx="722" cy="353" r="10" fill="#5D7D69"/>
+  <text x="742" y="350" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Comparative</text>
+  <text x="742" y="371" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#5D7D69">soq / ngae / veqku</text>
+
+  <circle cx="812" cy="281" r="10" fill="#5D7D69"/>
+  <text x="832" y="278" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1E242B">Superlative</text>
+  <text x="832" y="299" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#5D7D69">Preposed: tin / koe + stem</text>
+
+  <!-- Origin Circle -->
+  <circle cx="600" cy="450" r="22" fill="#FFFFFF" stroke="#2C333D" stroke-width="3.5"/>
+  <text x="600" y="456" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#2C333D">0</text>
+  <text x="568" y="492" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#2C333D">Base Form (0)</text>
+  <text x="568" y="512" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#5C6670">∅ / shian / nen</text>
+
+  <!-- Infinity Vivid Forms Badge -->
+  <rect x="750" y="588" width="460" height="72" rx="10" fill="#FFFFFF" stroke="#2C333D" stroke-width="1.8"/>
+  <text x="776" y="619" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#2C333D">∞ Dimension · Vivid Expressive Affixes</text>
+  <text x="776" y="644" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#5C6670">Productive figurative, onomatopoeic, and state-descriptive affixes attached to monosyllabic stems.</text>
+</svg>

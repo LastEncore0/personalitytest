@@ -1,0 +1,53 @@
+{
+  "slug": "wu-chinese-grammar-atlas",
+  "lang": "en",
+  "canonical": "https://zerostudio.cc/en/essays/wu-chinese-grammar-atlas/",
+  "alternates": {
+    "zh-Hant": "https://zerostudio.cc/essays/wu-chinese-grammar-atlas/",
+    "en": "https://zerostudio.cc/en/essays/wu-chinese-grammar-atlas/",
+    "ja": "https://zerostudio.cc/ja/essays/wu-chinese-grammar-atlas/"
+  },
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "img_lang": "en",
+  "eyebrow": "LINGUISTICS · WU CHINESE GRAMMAR ATLAS",
+  "title": "Wu Chinese Grammar Atlas: Three-Tier Suffixes, Seven Moods, 3D Adjectives & Taizhou SOV | Zero Studio",
+  "headline": "Wu Chinese Grammar Atlas: From Northern Wu Agglutinative Stacking to Taizhou SOV & Live Grammaticalization",
+  "lead": "Moving beyond Mandarin-centric frameworks and atomized phonological trivia: four structural diagrams and seven quick-reference tables mapping Northern Wu morphosyntax alongside first-hand Southern Wu (Taizhou) evidence.",
+  "description": "A visual reference atlas to Wu Chinese grammar inspired by generative syntax methodology. Covers three-tier Aspect-Tense-Mood stacking, seven state-of-affairs markers, 3D nine-degree adjectives, Taizhou Wu SOV vs. noun incorporation, zhiega/gathi static-dynamic split, and live sentence-final drift of future auxiliary mae.",
+  "keywords": [
+    "Wu Chinese grammar",
+    "Taizhou Wu syntax",
+    "Wu Chinese SOV",
+    "Wu Chinese tense aspect mood",
+    "Sinitic typology",
+    "Shanghainese grammar",
+    "noun incorporation Chinese",
+    "generative syntax Sinitic"
+  ],
+  "meta_tag": "4 DIAGRAMS · 7 REFERENCE TABLES",
+  "assets": [
+    "assets/fig-01-three-tier-formula-en.svg",
+    "assets/fig-02-seven-moods-timeline-en.svg",
+    "assets/fig-03-adjective-degrees-3d-en.svg",
+    "assets/fig-04-taizhou-syntax-evolution-en.svg"
+  ],
+  "faqs": [
+    {
+      "question": "If Northern and Southern Wu speakers cannot understand each other's speech, how can one unified grammar atlas cover both?",
+      "answer": "Mutual unintelligibility stems primarily from diverging rates of surface sound change since the Qing dynasty, whereas the underlying grammatical slots remain remarkably aligned. Northern Wu tseq/leq, Wenzhou bo/ba, and Taizhou ghau sound completely different yet occupy the exact same realized change-of-state slot; likewise, Taizhou zhiega/gathi mirrors Northern Wu leqlaq/leqhu in separating dynamic actions from static resultant states."
+    },
+    {
+      "question": "Why does spoken Wu Chinese—especially Taizhou Wu—often resemble Japanese or Mongolian in both syntax and acoustic rhythm?",
+      "answer": "This reflects a convergence of morphosyntax and prosody. Syntactically, Wu preserves strong SOV tendencies for definite objects, VO noun incorporation, subject focus and downgrading prefixes (ha- and cia-), and three-tier post-stem suffix stacking (Aspect + Tense + State-of-Affairs). Prosodically, Wu compresses trailing grammatical suffixes into fast, low-energy enclitic tails similar to Mongolian, while spreading initial-syllable tone melodies across word domains in a manner parallel to Japanese pitch accent."
+    },
+    {
+      "question": "Why is 'door open-gathi' natural in Taizhou Wu, while '*ha-I read-books gathi' is ungrammatical?",
+      "answer": "Wu draws a strict grammatical boundary between inanimate resultant states and agentive dynamic actions. An open door or hanging photograph represents a visible, static physical state left behind after an event, licensing the postverbal state marker gathi. Reading books is an ongoing agentive activity performed by a human subject, which requires the preverbal progressive marker zhiega (ha-I zhiega read-books)."
+    },
+    {
+      "question": "Does sentence-final mae in Taizhou Wu ('ha-I go-to-work khe mae') show a new future suffix emerging in real time?",
+      "answer": "Yes—it offers a rare window into in-progress grammaticalization. While Northern Wu lacks a dedicated morphological future tense, Taizhou Wu uses the preverbal auxiliary mae (analogous to English 'will'). Under urgent or emphatic speech, Wu's underlying head-final gravity pulls mae into the clause-final mood slot. Because this shift is still underway, final mae retains independent prosodic weight rather than cliticizing like older suffixes such as ghau or liau."
+    }
+  ]
+}

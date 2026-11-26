@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title-f2-en">
+  <title id="title-f2-en">Timeline of the Seven State-of-Affairs Categories in Wu</title>
+  <rect width="1280" height="720" fill="#FAF7F2"/>
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#D8D2C7" stroke-width="1.5"/>
+  <text x="640" y="82" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#5C6670">FIG. 02 · STATE-OF-AFFAIRS TIMELINE</text>
+  <text x="640" y="130" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#1E242B">Timeline of the Seven State-of-Affairs Categories in Wu</text>
+
+  <!-- Phase bands -->
+  <rect x="76" y="172" width="540" height="36" rx="6" fill="#EDF1F7"/>
+  <text x="346" y="196" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#44546E">Pre-Transition Phase (Unrealized)</text>
+  <rect x="664" y="172" width="540" height="36" rx="6" fill="#FBF0EE"/>
+  <text x="934" y="196" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B34B3E">Post-Transition Phase (Realized)</text>
+
+  <!-- Vertical Pivot Milestone -->
+  <line x1="640" y1="222" x2="640" y2="510" stroke="#B34B3E" stroke-width="3.5"/>
+  <rect x="530" y="222" width="220" height="36" rx="18" fill="#B34B3E"/>
+  <text x="640" y="245" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Transition Pivot Point</text>
+
+  <!-- Main Timeline Arrow -->
+  <line x1="88" y1="368" x2="1186" y2="368" stroke="#2C333D" stroke-width="3.5"/>
+  <polygon points="1186,358 1208,368 1186,378" fill="#2C333D"/>
+
+  
+  <line x1="160" y1="274" x2="160" y2="486" stroke="#D8D2C7" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="160" cy="368" r="18" fill="#FFFFFF" stroke="#44546E" stroke-width="4"/>
+  <text x="160" y="314" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1E242B">Unrealized</text>
+  <text x="160" y="338" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">not yet / still</text>
+  <text x="160" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#44546E">li</text>
+  <text x="160" y="452" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">N: li / S: ghi</text>
+  <line x1="345" y1="274" x2="345" y2="486" stroke="#D8D2C7" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="345" cy="368" r="18" fill="#FFFFFF" stroke="#44546E" stroke-width="4"/>
+  <text x="345" y="314" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1E242B">Expected</text>
+  <text x="345" y="338" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">scheduled</text>
+  <text x="345" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#44546E">eli</text>
+  <text x="345" y="452" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">iqli / eli</text>
+  <line x1="530" y1="274" x2="530" y2="486" stroke="#D8D2C7" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="530" cy="368" r="18" fill="#FFFFFF" stroke="#44546E" stroke-width="4"/>
+  <text x="530" y="314" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1E242B">Approaching</text>
+  <text x="530" y="338" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">about to occur</text>
+  <text x="530" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#44546E">tseqli</text>
+  <text x="530" y="452" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">near-pivot zone</text>
+  <line x1="735" y1="274" x2="735" y2="486" stroke="#D8D2C7" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="735" cy="368" r="22" fill="#FBF0EE" stroke="#B34B3E" stroke-width="4"/>
+  <text x="735" y="314" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1E242B">Imminent</text>
+  <text x="735" y="338" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">right at pivot</text>
+  <text x="735" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#B34B3E">tsy / liau</text>
+  <text x="735" y="452" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">N: tsy / TZ: liau</text>
+  <line x1="920" y1="274" x2="920" y2="486" stroke="#D8D2C7" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="920" cy="368" r="18" fill="#FFFFFF" stroke="#44546E" stroke-width="4"/>
+  <text x="920" y="314" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1E242B">Just-Realized</text>
+  <text x="920" y="338" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">partial stage</text>
+  <text x="920" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#44546E">zeqli</text>
+  <text x="920" y="452" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">just crossed</text>
+  <line x1="1105" y1="274" x2="1105" y2="486" stroke="#D8D2C7" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="1105" cy="368" r="18" fill="#FFFFFF" stroke="#44546E" stroke-width="4"/>
+  <text x="1105" y="314" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1E242B">Realized</text>
+  <text x="1105" y="338" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">new state set</text>
+  <text x="1105" y="424" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#44546E">tseq / ghau</text>
+  <text x="1105" y="452" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C6670">N: tseq / S: ghau</text>
+
+  <!-- Dashed separator & Non-linear Existential Box -->
+  <line x1="76" y1="538" x2="1204" y2="538" stroke="#D8D2C7" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="76" y="566" width="1128" height="90" rx="12" fill="#44546E"/>
+  <text x="640" y="604" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Parallel Non-Linear Branch · Existential Factual Mood: keq (keq / geq / koq)</text>
+  <text x="640" y="636" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#DCE4F0">Indifferent to old-vs-new change; strictly affirms whether the inception phase of the predicate existed in a given time frame.</text>
+</svg>

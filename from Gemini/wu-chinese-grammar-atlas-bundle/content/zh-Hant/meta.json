@@ -1,0 +1,53 @@
+{
+  "slug": "wu-chinese-grammar-atlas",
+  "lang": "zh-Hant",
+  "canonical": "https://zerostudio.cc/essays/wu-chinese-grammar-atlas/",
+  "alternates": {
+    "zh-Hant": "https://zerostudio.cc/essays/wu-chinese-grammar-atlas/",
+    "en": "https://zerostudio.cc/en/essays/wu-chinese-grammar-atlas/",
+    "ja": "https://zerostudio.cc/ja/essays/wu-chinese-grammar-atlas/"
+  },
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "img_lang": "zh",
+  "eyebrow": "LINGUISTICS · WU CHINESE GRAMMAR ATLAS",
+  "title": "吳語語法全景圖譜：三態疊加、七大事態、三維程度級與台州話 SOV 速查指南 | Zero Studio",
+  "headline": "吳語語法全景圖譜：從北吳「三態疊加」到台州話 SOV 與活體演化",
+  "lead": "擺脫普通話「了、著、過」與傳統單字音韻細節，以視覺圖譜與七張速查對照表，完整呈現北吳語法重構體系與南部吳語台州話底層句法實證。",
+  "description": "擺脫普通話「了著過」與傳統音韻細節！本圖譜整合北吳播音體與南部吳語台州話實證，以 4 張結構圖解與 7 張速查表，完整呈現吳語體態時態事態三層疊加、三維九級形容詞、SOV 名詞併入、zhiega/gathi 動靜分工與未來助詞 mae 演化。",
+  "keywords": [
+    "吳語語法",
+    "吳語時態",
+    "事態助詞",
+    "吳語 SOV",
+    "台州話語法",
+    "吳語形容詞程度級",
+    "吳語播音體",
+    "生成語法"
+  ],
+  "meta_tag": "4 DIAGRAMS · 7 REFERENCE TABLES",
+  "assets": [
+    "assets/fig-01-three-tier-formula-zh.svg",
+    "assets/fig-02-seven-moods-timeline-zh.svg",
+    "assets/fig-03-adjective-degrees-3d-zh.svg",
+    "assets/fig-04-taizhou-syntax-evolution-zh.svg"
+  ],
+  "faqs": [
+    {
+      "question": "如果南北吳語連彼此口語都聽不懂，這張「統一語法圖譜」真的通用嗎？",
+      "answer": "聽不懂主要源於清代以後南北吳語的表層語音演化速率不同，但決定句子運作的底層「語法位元」卻高度一致。例如北吳的變化已然態讀 tseq / leq、溫州讀 bo / ba、台州讀 ghau，聲音迥異，卻共享同一個「邁過起事變化點」的句法槽位；台州話的 zhiega / gathi 與北吳的 leqlaq / leqhu 亦是同樣的動靜分工。"
+    },
+    {
+      "question": "為什麼吳語（特別是台州話）在語法和聽感上常讓人覺得像日語或蒙古語？",
+      "answer": "這是底層句法與韻律音變雙重疊加的結果：在句法上，吳語保留了 SOV 語序傾向、動名詞化 VO、焦點／降格主語前綴（ha- / cia-）以及實詞後的「體態＋時態＋事態」三層黏著後綴；在語音流上，吳語詞團「前重後輕、尾綴連串弱化壓縮」的物理包絡近於蒙古語，而「首字定調並攤開成詞調旋律線」則與日語高低重音高度同構。"
+    },
+    {
+      "question": "為什麼台州話說「門 開gathi」很自然，卻絕不能說「ha我 讀書gathi」？",
+      "answer": "因為吳語嚴格區分「靜態結果存續」與「動態施事進行」。「門開著」「照片掛著」屬於動作完成後殘留在無生命物體上的靜止物理狀態，可直接掛載後置標記 gathi；而人主動「讀書」屬於持續進行的動態行為，必須把 zhie（在）與 ga 結合前置於動詞之前，說成「ha我 zhiega 讀書」。"
+    },
+    {
+      "question": "台州話的未來助詞 mae 移到句尾（ha我 上班 khe mae），代表吳語正在演化出新的將來時詞尾嗎？",
+      "answer": "這正是一個難得的「進行中語法化」觀察樣本。北吳傳統上沒有專門的語法將來時，而台州話的 mae 平時位於動前（類英語 will），但在急促強調時會被吳語底層「核心情態與事態標記錨定於句末」的句法思維拉到全句最後；正因為這場演變才剛發生，句末的 mae 仍維持獨立音重，尚未像成熟的 ghau、liau 那樣磨損成輕聲黏附詞綴。"
+    }
+  ]
+}
