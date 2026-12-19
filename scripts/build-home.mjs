@@ -37,8 +37,9 @@ export async function buildHomepages(root, output, landingCopy) {
       .replace('<head>', '<head>\n    <base href="/">')
       .replace(/<title>[^<]*<\/title>/, '<title>' + escape(seo.title) + '</title>')
       .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + seo.canonicalUrl + '">')
+      .replace(/<meta name="robots" content="[^"]+">/, locale === 'zh' ? '<meta name="robots" content="noindex, follow">' : '$&')
       .replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, '')
-      .replace('</head>', languageLinks(locale, '/') + '\n</head>')
+      .replace('</head>', (languageLinks(locale, '/') ? languageLinks(locale, '/') + '\n' : '') + '</head>')
       .replace(/<meta\b[^>]*>/g, tag => {
         const key = tag.match(/(?:name|property)="([^"]+)"/)?.[1];
         return metadata[key] ? tag.replace(/content="[^"]*"/, 'content="' + escape(metadata[key]) + '"') : tag;

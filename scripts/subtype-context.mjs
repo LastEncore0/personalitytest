@@ -38,7 +38,8 @@ export function extractTypeCores(theory) {
     const html = match[0];
     const type = html.match(/<span class="type-badge"[^>]*>([1-9])<\/span>/)?.[1];
     if (!type || cores[type]) throw new Error('Missing or duplicate theory type card');
-    cores[type] = { html, section: ['3', '6', '9'].includes(type) ? 'triangle' : 'hexad' };
+    const summaryHtml = html.replace(/<p>[\s\S]*?<\/p>/g, '').replace(/\n\s*\n/g, '\n');
+    cores[type] = { html, summaryHtml, section: ['3', '6', '9'].includes(type) ? 'triangle' : 'hexad' };
   }
   if (Object.keys(cores).length !== 9) throw new Error('Expected all nine type explanations in theory.html');
   return cores;

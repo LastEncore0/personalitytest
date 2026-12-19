@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { Converter } from './vendor/opencc/t2cn.mjs';
-import { articleLocales, articlePath, homePath } from '../content-locales.mjs';
+import { articleLocales, indexedLocales, articlePath, homePath } from '../content-locales.mjs';
 import { SITE_ORIGIN, X_DEFAULT_LOCALE } from '../seo.mjs';
 import { articleModified } from './lastmod.mjs';
 import { theoryReadingAid, ecosystemLinks } from './reading-aids.mjs';
@@ -72,14 +72,15 @@ export function translatedOverview(source, locale, subtypes) {
 }
 
 export function languageLinks(locale, path) {
-  return Object.entries(articleLocales).map(([key,l]) => `<link rel="alternate" hreflang="${l.language}" href="${SITE_ORIGIN}${articlePath(key,path)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${articlePath(X_DEFAULT_LOCALE,path)}">`;
+  if (!indexedLocales.includes(locale)) return '';
+  return indexedLocales.map(key => `<link rel="alternate" hreflang="${articleLocales[key].language}" href="${SITE_ORIGIN}${articlePath(key,path)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${articlePath(X_DEFAULT_LOCALE,path)}">`;
 }
 export function languageSwitch(locale, path, { preserveQuery = false, label = { hk: '文章語言', zh: '文章语言', en: 'Article language', ja: '記事の言語' }[locale] } = {}) {
   return `<nav class="article-languages" aria-label="${label}">${Object.entries(articleLocales).map(([key,l]) => `<a href="${articlePath(key,path)}"${preserveQuery ? ` v-bind="{ href: languageUrl('${key}') }"` : ''} hreflang="${l.language}" lang="${l.language}"${key===locale?' aria-current="page"':''}>${l.label}</a>`).join('')}</nav>`;
 }
 export function localizePage(html, locale, path, modified) {
   const l = articleLocales[locale];
-  if (locale === 'zh') html = simplify(html).replace('<li>繁体中文</li>','<li>简体中文</li>');
+  if (locale === 'zh') html = simplify(html).replace('<li>繁体中文</li>','<li>简体中文</li>').replace(/<meta name="robots" content="[^"]+">/, '<meta name="robots" content="noindex, follow">');
   if (locale === 'en' || locale === 'ja') {
     const idx = locale === 'en' ? 0 : 1;
     for (const [source,values] of Object.entries(shell).sort((a,b)=>b[0].length-a[0].length)) html = html.replaceAll(source, esc(values[idx]));
@@ -100,7 +101,8 @@ export function localizePage(html, locale, path, modified) {
   html = html.replace(/href="(?:index\.html|\/)"/g, `href="${homePath(locale)}"`)
     .replace(/href="(theory\.html|favicon\.ico|theme\.css|polish\.css|article\.css)"/g, 'href="/$1"')
     .replace(/href="\/(theory\.html|jung-functions\.html|subtypes\/(?:[^"#]+\.html)?)(#[^"]*)?"/g, (_,base,hash='') => `href="${articlePath(locale,'/'+base)}${hash}"`);
-  html = html.replace('</head>', languageLinks(locale,path) + '\n<script type="module" src="/legacy-language.mjs"></script>\n</head>');
+  const alternates = languageLinks(locale, path);
+  html = html.replace('</head>', (alternates ? alternates + '\n' : '') + '<script type="module" src="/legacy-language.mjs"></script>\n</head>');
   html = html.replace(/(<div class="nav-links">[\s\S]*?<\/div>)/, '$1'+languageSwitch(locale,path));
   html = html.replace('<li><a href="https://zerostudio.cc/">Zero Studio</a></li>', '');
   html = html.replace(/(<ul class="site-footer-links">[\s\S]*?)(<\/ul>)/, (_, links, end) => links + ecosystemLinks(locale) + end);

@@ -5,6 +5,7 @@ export const articleLocales = {
   en: { language: 'en', ogLocale: 'en_US', prefix: '/en', label: 'English' },
   ja: { language: 'ja', ogLocale: 'ja_JP', prefix: '/ja', label: '日本語' },
 };
+export const indexedLocales = ['hk', 'en', 'ja'];
 export function articlePath(locale, path = '/theory.html') {
   return (Object.hasOwn(articleLocales, locale) ? articleLocales[locale] : articleLocales.zh).prefix + path;
 }

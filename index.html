@@ -239,7 +239,7 @@
             <section class="container result-shell">
                 <header class="result-header">
                     <p class="eyebrow">JUNG · COGNITIVE PROFILE</p>
-                    <h1><span v-text="$t(&quot;you_may&quot;)"></span></h1>
+                    <h2><span v-text="$t(&quot;you_may&quot;)"></span></h2>
                     <div class="result_class"><span v-text="result"></span></div>
                 </header>
                 <div class="result_text_class">
@@ -392,7 +392,7 @@
                 <div class="row">
                     <header class="result-header col-12">
                         <p class="eyebrow">ENNEAGRAM · MOTIVATION PROFILE</p>
-                        <h1><span v-text="$t(&quot;you_may&quot;)"></span></h1>
+                        <h2><span v-text="$t(&quot;you_may&quot;)"></span></h2>
 
                         <div class="result_class col-12"><span v-text="enneagram_test_result"></span> <span v-text="$t(sin)"></span></div>
                         <div class="result-subtype col-12">
@@ -636,7 +636,7 @@
         <main v-else-if="no_result" class="empty-result-page">
             <section class="empty-result-card">
                 <span class="notice-mark" aria-hidden="true">!</span>
-                <h1><span v-text="$t(&quot;no_result_text&quot;)"></span></h1>
+                <h2><span v-text="$t(&quot;no_result_text&quot;)"></span></h2>
                 <p><span v-text="$t(&quot;no_result_dec&quot;)"></span></p>
                 <button type="button" class="refreshclass" @click="refresh"><span v-text="$t(&quot;restart_button&quot;)"></span></button>
             </section>

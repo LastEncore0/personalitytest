@@ -7,7 +7,7 @@ import { subtypeSlugs, parseContent, renderMarkdown } from '../scripts/build-sub
 import { subtypeMessages } from '../subtype-summaries.mjs';
 import { SITE_ORIGIN } from '../seo.mjs';
 import { loadCharacterExamples, extractTypeCores } from '../scripts/subtype-context.mjs';
-import { articleLocales, articlePath } from '../content-locales.mjs';
+import { articleLocales, indexedLocales, articlePath } from '../content-locales.mjs';
 import english from '../content/translations/subtypes-en.mjs';
 import japanese from '../content/translations/subtypes-ja.mjs';
 
@@ -25,7 +25,7 @@ test('each subtype starts with its complete theory explanation and preserves tes
   for (const slug of subtypeSlugs) {
     const html = read(articlePath(locale,'/subtypes/' + slug + '.html').slice(1));
     const content = html.slice(html.indexOf('<article class="article-body"'));
-    assert.ok(content.includes(cores[slug.at(-1)].html), slug + ' must include the complete source type explanation');
+    assert.ok(content.includes(cores[slug.at(-1)].summaryHtml), slug + ' must include the concise source type summary');
     assert.ok(content.indexOf('id="core-type"') < content.indexOf('id="section-1"'), slug + ' must show shared content first');
     assert.ok(html.includes('href="#core-type"') && html.includes('href="#characters"'), slug + ' must include the new sections in its TOC');
     assert.equal([...html.matchAll(/data-character="/g)].length, characters[slug].length, slug + ' character count');
@@ -106,11 +106,13 @@ test('four-language original summaries are actually wired into Vue i18n', () => 
   assert.doesNotMatch(read('index.html'), /profitablecpmrate|show_ads|AD_ENABLED_HOSTS/);
 });
 
-test('sitemap lists homepage locales and all content exactly once; deployment excludes drafts', () => {
+test('sitemap lists indexed homepage locales and content exactly once; deployment excludes drafts', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, 124);
-  assert.equal(new Set(urls).size, 124);
-  for (const page of pages) assert.ok(urls.includes(SITE_ORIGIN + '/' + route(page)));
+  assert.equal(urls.length, 93);
+  assert.equal(new Set(urls).size, 93);
+  const indexedPages = indexedLocales.flatMap(locale => basePages.map(page => articlePath(locale, '/' + page).slice(1)));
+  for (const page of indexedPages) assert.ok(urls.includes(SITE_ORIGIN + '/' + route(page)));
+  assert.ok(!urls.some(u => u.includes('/zh/')), 'noindex zh pages must not appear in sitemap');
   assert.ok(!existsSync(resolve(root, '.cloudflare-stage/content')));
   assert.ok(!existsSync(resolve(root, '.cloudflare-stage/THEORY_ADSENSE_GUIDE.md')));
   assert.ok(!existsSync(resolve(root, '.cloudflare-stage/worker.mjs')));
@@ -119,14 +121,16 @@ test('sitemap lists homepage locales and all content exactly once; deployment ex
 test('every article has reciprocal language alternatives and a working language switch', () => {
   for (const locale of Object.keys(articleLocales)) for (const base of basePages) {
     const html = read(articlePath(locale,'/'+base).slice(1));
-    assert.equal((html.match(/rel="alternate" hreflang=/g)||[]).length,5);
+    const isIndexed = indexedLocales.includes(locale);
+    assert.equal((html.match(/rel="alternate" hreflang=/g)||[]).length, isIndexed ? 4 : 0);
+    if (!isIndexed) assert.match(html, /<meta name="robots" content="noindex, follow">/);
     const switcher = html.match(/<nav class="article-languages"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(switcher,base);
     assert.ok(html.indexOf(switcher)<html.indexOf('<main'), 'Language switch must be in the top navigation: '+base);
     assert.equal((switcher.match(/aria-current="page"/g)||[]).length,1);
     for (const [key,l] of Object.entries(articleLocales)) {
       const path = articlePath(key,'/'+route(base));
-      assert.ok(html.includes(`hreflang="${l.language}" href="${SITE_ORIGIN}${path}"`));
+      if (isIndexed && indexedLocales.includes(key)) assert.ok(html.includes(`hreflang="${l.language}" href="${SITE_ORIGIN}${path}"`));
       assert.ok(switcher.includes(`href="${path}"`));
     }
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];

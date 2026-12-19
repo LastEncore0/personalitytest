@@ -551,7 +551,11 @@ export async function buildCharacterReadings(projectRoot, outputDirectory) {
     const ogLocale = { "zh-Hant": "zh_TW", en: "en_US", ja: "ja_JP" }[locale];
     let html = source
       .replace(/<html lang="[^"]+">/, `<html lang="${locale}" data-page-locale="${locale}">`)
-      .replace("<head>", `<head>\n    <base href="/characterreadings/">`)
+      .replace(
+        /(href|src)="(favicon\.svg|favicon-32x32\.png|favicon-16x16\.png|apple-touch-icon\.png|dict_data\.js|character_forms\.js|character_index\.js|siauzy_data\.js)"/g,
+        '$1="/characterreadings/$2"',
+      )
+      .replace(/url\((['"]?)(siauzy_subset\.(?:woff2|ttf))\1\)/g, "url('/characterreadings/$2')")
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(cfg.title)}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(cfg.description)}">`)
       .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
