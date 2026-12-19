@@ -1,4 +1,5 @@
 import { SITE_ORIGIN, seoForLocale } from './seo.mjs';
+import { personalityFaq } from './scripts/personality-methodology.mjs';
 
 const appNames = {
   zh: 'Personality Atlas 人格心理类型测试',
@@ -11,7 +12,8 @@ const publisher = { '@id': 'https://zerostudio.cc/#organization', '@type': 'Orga
 // Homepage structured data, localised so it always matches the language of the visible page.
 export function homeStructuredData(locale) {
   const meta = seoForLocale(locale);
-  const key = ['zh','hk','ja','en'].includes(locale) ? locale : 'zh';
+  const key = ['zh', 'hk', 'ja', 'en'].includes(locale) ? locale : 'zh';
+  const faqItems = personalityFaq[key] || [];
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -41,6 +43,18 @@ export function homeStructuredData(locale) {
         inLanguage: meta.language,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
+      ...(faqItems.length
+        ? [{
+            '@type': 'FAQPage',
+            '@id': meta.canonicalUrl + '#faq',
+            inLanguage: meta.language,
+            mainEntity: faqItems.map(({ q, a }) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }]
+        : []),
     ],
   };
 }

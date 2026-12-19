@@ -48,10 +48,11 @@ test('each homepage ships with its own text, metadata and reciprocal links', asy
     methodology.add(article);
     if (locale === 'en') assert.doesNotMatch(article, /[\u3400-\u9fff]/u);
     if (locale === 'ja') assert.match(article, /[\u3040-\u30ff]/u);
-    if (locale !== 'hk') assert.doesNotMatch(article, /測驗設計方法論|榮格八維認知功能與九型本能/);
-    if (locale === 'zh') assert.match(article, /分别为八种认知功能评分/);
+    if (locale !== 'hk') assert.doesNotMatch(article, /理論模型與評估架構|納蘭霍九型人格/);
+    if (locale === 'zh') assert.match(article, /理论模型与评估架构/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.deepEqual(schema, homeStructuredData(locale));
+    assert.ok(schema['@graph'].some(item => item['@type'] === 'FAQPage'), locale + ' missing FAQPage');
     assert.doesNotMatch(html, /\{\{|adsbygoogle\.js/);
     assert.doesNotMatch(html, /href="[^"]*[?&](?:lang|l)=/);
   }

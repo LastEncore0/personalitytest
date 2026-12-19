@@ -14,8 +14,9 @@ export default {
     }
     const dictionary = url.pathname.match(/^\/(?:personality\/characterreadings|dict)(?:\/(.*))?$/);
     if (dictionary) return redirect(url, '/characterreadings/' + (dictionary[1] ?? ''));
-    if (url.pathname === '/characterreadings') return redirect(url, '/characterreadings/');
+    if (/^\/characterreadings(?:\/(?:en|ja))?$/.test(url.pathname)) return redirect(url, url.pathname + '/');
 
+    const crLocaleMatch = url.pathname.match(/^\/characterreadings\/(?:(en|ja)\/)?$/);
     const page = canonicalPage(url.pathname);
     const locale = normalizeLocale(url.searchParams.get('lang') ?? url.searchParams.get('l'))
       ?? localeForPath(url.pathname);
@@ -28,11 +29,17 @@ export default {
       }
       if (path !== url.pathname || hadLanguageQuery) return redirect(url, path);
       if (path.endsWith('/')) url.pathname += 'index.html';
-    } else if (url.pathname === '/characterreadings/') {
+    } else if (crLocaleMatch) {
       url.pathname += 'index.html';
     }
     const response = await env.ASSETS.fetch(new Request(url, request));
-    if (!response.ok || !page) return response;
+    if (!response.ok) return response;
+    if (crLocaleMatch) {
+      const headers = new Headers(response.headers);
+      headers.set('Content-Language', crLocaleMatch[1] || 'zh-Hant');
+      return new Response(response.body, { status: response.status, headers });
+    }
+    if (!page) return response;
 
     const headers = new Headers(response.headers);
     headers.set('Content-Language', articleLocales[locale].language);

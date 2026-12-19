@@ -1636,6 +1636,170 @@
             .strata-card, .notation-card { padding: 16px; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
         }
+        .cr-app-shell {
+            min-height: min(86vh, 840px);
+            display: flex;
+            flex-direction: column;
+        }
+        .cr-app-body {
+            flex: 1 0 auto;
+        }
+        .tool-scroll-anchor {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+            padding: 12px 16px 4px;
+        }
+        .tool-scroll-anchor a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-1);
+            color: var(--accent);
+            font-size: 0.84rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .tool-scroll-anchor a:hover,
+        .tool-scroll-anchor a:focus-visible {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+        }
+        .tool-editorial-divider {
+            margin: 56px auto 0;
+            border-top: 1px solid var(--border);
+        }
+        .tool-documentation {
+            margin-top: 56px;
+        }
+        .doc-section + .doc-section {
+            margin-top: 44px;
+            padding-top: 34px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .doc-section h2 {
+            font-family: var(--font-serif);
+            font-size: 1.48rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-soft);
+            line-height: 1.38;
+        }
+        html[lang="en"] .doc-section h2 {
+            font-family: var(--font-display-en);
+        }
+        .doc-section h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 22px 0 10px;
+            line-height: 1.45;
+        }
+        .doc-section p {
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin: 0 0 14px;
+            font-size: 0.94rem;
+        }
+        .doc-section ul {
+            margin: 0 0 18px 22px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.8;
+        }
+        .doc-section li {
+            margin-bottom: 8px;
+        }
+        .doc-section strong {
+            color: var(--text-main);
+        }
+        .doc-section a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .doc-section code {
+            font-family: var(--font-mono);
+            font-size: 0.84em;
+            background: var(--surface-3);
+            color: var(--text-main);
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+        .reading-table-wrap {
+            overflow-x: auto;
+            margin: 14px 0 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-1);
+        }
+        .reading-example-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            min-width: 580px;
+        }
+        .reading-example-table th,
+        .reading-example-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-soft);
+            vertical-align: top;
+        }
+        .reading-example-table th {
+            background: var(--surface-2);
+            color: var(--text-main);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .reading-example-table tr:last-child td {
+            border-bottom: none;
+        }
+        .reading-example-table td code {
+            white-space: nowrap;
+        }
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin: 16px 0 8px;
+        }
+        .glossary-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+        }
+        .glossary-card h3 {
+            margin: 0 0 8px;
+            font-size: 0.96rem;
+        }
+        .glossary-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+        .faq-item + .faq-item {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+        }
+        .faq-item h3 {
+            margin-top: 0;
+            font-size: 0.98rem;
+        }
+        @media (max-width: 768px) {
+            .cr-app-shell { min-height: auto; }
+            .tool-editorial-divider { margin-top: 48px; }
+            .tool-documentation { margin-top: 48px; }
+            .glossary-grid { grid-template-columns: 1fr; }
+        }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
 </head>
@@ -1695,235 +1859,76 @@
     </header>
 
     <main>
-        <section class="search-card">
-            <div class="search-row">
-                <div class="search-field">
-                    <svg class="i"><use href="#i-search"/></svg>
-                    <input type="text" id="search-input" class="search-input" placeholder="輸入漢字（支援多字 / 整段文字）…" autocomplete="off" autofocus>
-                    <button id="clear-btn" class="clear-btn" onclick="clearSearch()" aria-label="清除"><svg class="i"><use href="#i-x"/></svg></button>
+        <section class="cr-app-shell" aria-label="CharacterReadings interactive search">
+            <div class="cr-app-body">
+                <div class="search-card">
+                    <div class="search-row">
+                        <div class="search-field">
+                            <svg class="i"><use href="#i-search"/></svg>
+                            <input type="text" id="search-input" class="search-input" placeholder="輸入漢字（支援多字 / 整段文字）…" autocomplete="off" autofocus>
+                            <button id="clear-btn" class="clear-btn" onclick="clearSearch()" aria-label="清除"><svg class="i"><use href="#i-x"/></svg></button>
+                        </div>
+                        <button class="search-btn" id="search-btn" onclick="triggerSearch()">查詢</button>
+                    </div>
+
+                    <div class="options">
+                        <div class="seg">
+                            <button class="active" id="mode-char" onclick="setSearchMode('char')">漢字查音</button>
+                            <button id="mode-pron" onclick="setSearchMode('pron')">讀音反查</button>
+                        </div>
+
+                        <div class="pron-select" id="pron-select-wrapper">
+                            <span id="pron-select-label">反查音系</span>
+                            <select id="pron-lang-select" class="select" onchange="triggerSearch()">
+                                <option value="pu" selected>普通話 · 拼音</option>
+                                <option value="ct">粵語 · 粵拼</option>
+                                <option value="mn">閩南話 · 臺羅</option>
+                                <option value="wu">吳語 · 拼音</option>
+                                <option value="mc">中古漢語</option>
+                                <option value="jp">日語 · 假名 / 羅馬字</option>
+                                <option value="kr">韓語 · 諺文 / 羅馬字</option>
+                                <option value="vn">越南語 · 漢越音</option>
+                            </select>
+                        </div>
+
+                        <label class="check">
+                            <input type="checkbox" id="expand-variants" onchange="triggerSearch()">
+                            <span id="expand-variants-label">展開其他異體字</span>
+                        </label>
+                    </div>
+
+                    <div class="examples">
+                        <span id="examples-label">試試：</span>
+                        <button type="button" class="chip" onclick="searchExample('漢')"><span class="chip-main">漢</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta">汉</span></button>
+                        <button type="button" class="chip" onclick="searchExample('儂')"><span class="chip-main">儂</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta" id="chip-nong-tag">吳語「你」</span></button>
+                        <button type="button" class="chip" onclick="searchExample('上海')"><span class="chip-main">上海</span></button>
+                        <button type="button" class="chip" onclick="searchExample('春江潮水連海平')"><span class="chip-main">春江潮水連海平</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta" id="chip-sentence-tag">整句</span></button>
+                        <button type="button" class="chip" onclick="searchExamplePron('wu', 'hoe')"><span id="chip-sh-text"><span class="chip-meta">反查吳語</span><span class="chip-code">hoe</span></span></button>
+                    </div>
                 </div>
-                <button class="search-btn" id="search-btn" onclick="triggerSearch()">查詢</button>
+
+                <div class="stats">
+                    <span id="results-count-text">正在載入字典數據…</span>
+                    <div class="tools">
+                        <button class="btn-sm" onclick="exportCurrentCSV()"><svg class="i"><use href="#i-down"/></svg>CSV</button>
+                        <button class="btn-sm" onclick="exportCurrentJSON()"><svg class="i"><use href="#i-down"/></svg>JSON</button>
+                    </div>
+                </div>
+
+                <div id="results-list" class="results"></div>
+                <button id="load-more-btn" class="more" style="display:none" onclick="loadMore()">載入更多…</button>
             </div>
 
-            <div class="options">
-                <div class="seg">
-                    <button class="active" id="mode-char" onclick="setSearchMode('char')">漢字查音</button>
-                    <button id="mode-pron" onclick="setSearchMode('pron')">讀音反查</button>
-                </div>
-
-                <div class="pron-select" id="pron-select-wrapper">
-                    <span id="pron-select-label">反查音系</span>
-                    <select id="pron-lang-select" class="select" onchange="triggerSearch()">
-                        <option value="pu" selected>普通話 · 拼音</option>
-                        <option value="ct">粵語 · 粵拼</option>
-                        <option value="mn">閩南話 · 臺羅</option>
-                        <option value="wu">吳語 · 拼音</option>
-                        <option value="mc">中古漢語</option>
-                        <option value="jp">日語 · 假名 / 羅馬字</option>
-                        <option value="kr">韓語 · 諺文 / 羅馬字</option>
-                        <option value="vn">越南語 · 漢越音</option>
-                    </select>
-                </div>
-
-                <label class="check">
-                    <input type="checkbox" id="expand-variants" onchange="triggerSearch()">
-                    <span id="expand-variants-label">展開其他異體字</span>
-                </label>
-            </div>
-
-            <div class="examples">
-                <span id="examples-label">試試：</span>
-                <button type="button" class="chip" onclick="searchExample('漢')"><span class="chip-main">漢</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta">汉</span></button>
-                <button type="button" class="chip" onclick="searchExample('儂')"><span class="chip-main">儂</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta" id="chip-nong-tag">吳語「你」</span></button>
-                <button type="button" class="chip" onclick="searchExample('上海')"><span class="chip-main">上海</span></button>
-                <button type="button" class="chip" onclick="searchExample('春江潮水連海平')"><span class="chip-main">春江潮水連海平</span><span class="chip-sep" aria-hidden="true">·</span><span class="chip-meta" id="chip-sentence-tag">整句</span></button>
-                <button type="button" class="chip" onclick="searchExamplePron('wu', 'hoe')"><span id="chip-sh-text"><span class="chip-meta">反查吳語</span><span class="chip-code">hoe</span></span></button>
+            <div class="tool-scroll-anchor">
+                <a id="doc-anchor-link" href="#characterreadings-methodology">音系覆蓋、代表字讀音範例與術語速查 ↓</a>
             </div>
         </section>
 
-        <div class="stats">
-            <span id="results-count-text">正在載入字典數據…</span>
-            <div class="tools">
-                <button class="btn-sm" onclick="exportCurrentCSV()"><svg class="i"><use href="#i-down"/></svg>CSV</button>
-                <button class="btn-sm" onclick="exportCurrentJSON()"><svg class="i"><use href="#i-down"/></svg>JSON</button>
-            </div>
-        </div>
+        <div class="tool-editorial-divider" aria-hidden="true"></div>
 
-        <div id="results-list" class="results"></div>
-        <button id="load-more-btn" class="more" style="display:none" onclick="loadMore()">載入更多…</button>
-
-        <!-- English-only documentation block: static HTML so crawlers see it; shown when the UI language is English (see changeLanguage). -->
-        <article class="tool-documentation" id="characterreadings-methodology" lang="en" aria-labelledby="characterreadings-methodology-title">
-            <div class="methodology-container">
-                <header class="methodology-header">
-                    <p class="methodology-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FIELD NOTES · SINOSPHERE PHONOLOGY</p>
-                    <h2 id="characterreadings-methodology-title">Sinosphere Character Readings: Historical Phonology &amp; Linguistic Geography</h2>
-                    <p class="methodology-lead">
-                        Across East and Mainland Southeast Asia, Chinese characters&mdash;<strong>Hanzi</strong> in Chinese, <strong>Kanji</strong> in Japanese, <strong>Hanja</strong> in Korean and <strong>Ch&#7919; H&aacute;n</strong> in Vietnamese&mdash;have served as a shared literary carrier for more than two millennia. Written forms stayed largely unified while spoken pronunciations diverged across mountain ranges, river basins and national borders. <strong>CharacterReadings</strong> indexes <strong>20,902 characters</strong> across nine phonological traditions&mdash;Middle Chinese, Mandarin, Cantonese, Hokkien, Shanghainese, Taizhou Wu, Japanese, Korean and Vietnamese&mdash;pairing native orthographies with Latin romanization so readers anywhere can trace how ancient sounds evolved across the Sinosphere. Coverage differs by variety: Mandarin, Cantonese and Korean readings exist for almost every character, while Wu, Middle Chinese, Japanese and Vietnamese readings cover roughly 11,000&ndash;14,000 of them.
-                    </p>
-                    <div class="methodology-metrics" aria-label="Corpus summary">
-                        <div class="metric-card">
-                            <span class="metric-value">20,902</span>
-                            <span class="metric-label">Indexed Characters</span>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">9</span>
-                            <span class="metric-label">Phonological Systems</span>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">Latin</span>
-                            <span class="metric-label">Unified Latin Romanization</span>
-                        </div>
-                    </div>
-                </header>
-
-                <figure class="methodology-map-gallery">
-                    <div class="map-stage">
-                        <button type="button" class="map-zoom-btn" onclick="openMapLightbox()" aria-label="View full-resolution Sinosphere languages map">
-                            <img
-                                src="/characterreadings/assets/sinosphere-languages-map.webp"
-                                alt="Map of Sinosphere languages across East and Southeast Asia, colour-coded by language: Mandarin, Jin, Wu, Hui, Gan, Xiang, Hakka, Yue, Ping, the Min branches, Japanese, Okinawan, Korean, Jeju, Vietnamese, Zhuang, Miao and Hmong."
-                                width="2048"
-                                height="1626"
-                                loading="lazy"
-                                decoding="async"
-                            >
-                            <span class="map-zoom-pill" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg>Expand plate</span>
-                        </button>
-                    </div>
-                    <figcaption class="map-sidebar">
-                        <div class="map-fig-label">FIG. 01 / LINGUISTIC GEOGRAPHY</div>
-                        <div class="map-legend" aria-label="Map language color key">
-                            <div class="legend-item"><span class="legend-swatch" style="background:#df2323"></span><span>Mandarin</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#680e10"></span><span>Jin</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#9945d6"></span><span>Wu</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#f0832e"></span><span>Yue</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#319444"></span><span>Min</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#f2aec1"></span><span>Japanese</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#2e3375"></span><span>Korean</span></div>
-                            <div class="legend-item"><span class="legend-swatch" style="background:#d4c22b"></span><span>Vietnamese</span></div>
-                        </div>
-                        <p class="map-caption-text">
-                            <strong>Geographic landscape of Sinitic and neighboring languages.</strong> Mandarin (red) covers the north, northwest and southwest, with Jin (dark maroon) on the Loess Plateau. Wu (purple) lies in the Yangtze Delta and Zhejiang; Hui (rose), Gan (slate blue) and Xiang (cyan) sit in between. Hakka (brown), Yue/Cantonese (orange) and Ping (rust) occupy the south, and the Min branches (green, teal and brown shades) line the southeastern coast, Hainan and Taiwan. Beyond the Sinitic family: Japanese and Okinawan (pink/magenta), Korean and Jeju (deep blue) and Vietnamese (yellow).
-                        </p>
-                        <p class="map-caption-text">Explore language distributions by region in <a href="https://zerostudio.cc/atlas/en/">Atlas Studio</a>.</p>
-                    </figcaption>
-                </figure>
-
-                <section class="methodology-section">
-                    <p class="section-kicker">01 · REGIONAL STRATA</p>
-                    <h3>1. Reading the map: Sinitic divergence &amp; Sino-Xenic layers</h3>
-                    <p>
-                        The phonological landscape of the Sinosphere is far from uniform. Historical migration, administrative standardization and geographic isolation produced distinct regional strata:
-                    </p>
-                    <div class="strata-grid">
-                        <div class="strata-card">
-                            <div class="strata-card-top">
-                                <span class="strata-index">01 / Mandarin &amp; Jin</span>
-                                <span class="strata-dots" aria-hidden="true"><span style="background:#df2323"></span><span style="background:#680e10"></span></span>
-                            </div>
-                            <h4>Northern &amp; interior Sinitic (Mandarin &amp; Jin)</h4>
-                            <p>
-                                In most <strong>Mandarin</strong> varieties the Middle Chinese final <code>-m</code> merged into <code>-n</code> and the stop finals <code>-p</code>, <code>-t</code>, <code>-k</code> were lost (some Mandarin varieties keep a glottal stop). On the Loess Plateau, <strong>Jin</strong> stands apart by retaining a glottal-stop ending (<code>-&#660;</code>) in syllables that descend from the Middle Chinese entering tone.
-                            </p>
-                        </div>
-
-                        <div class="strata-card">
-                            <div class="strata-card-top">
-                                <span class="strata-index">02 / Wu, Hui, Gan &amp; Xiang</span>
-                                <span class="strata-dots" aria-hidden="true"><span style="background:#9945d6"></span><span style="background:#e699cf"></span><span style="background:#7485a3"></span><span style="background:#3de0f2"></span></span>
-                            </div>
-                            <h4>Eastern Yangtze &amp; central transition zones (Wu, Hui, Gan &amp; Xiang)</h4>
-                            <p>
-                                <strong>Wu</strong>&mdash;represented here by northern <strong>Shanghainese</strong> and southern <strong>Taizhou Wu</strong>&mdash;is one of the few Sinitic groups (along with Old Xiang) that keeps the Middle Chinese three-way contrast between voiceless, aspirated and voiced obstruents, and many varieties retain glottal-stop endings in entering-tone syllables. <strong>Hui</strong>, <strong>Gan</strong> and <strong>Xiang</strong> form transition belts between the northern plains and the southern highlands.
-                            </p>
-                        </div>
-
-                        <div class="strata-card">
-                            <div class="strata-card-top">
-                                <span class="strata-index">03 / Yue, Ping &amp; Hakka</span>
-                                <span class="strata-dots" aria-hidden="true"><span style="background:#f0832e"></span><span style="background:#b05018"></span><span style="background:#a37652"></span></span>
-                            </div>
-                            <h4>Southern Sinitic conservatism (Yue, Ping &amp; Hakka)</h4>
-                            <p>
-                                <strong>Yue / Cantonese</strong> and neighboring <strong>Ping</strong> in Guangdong and Guangxi, together with <strong>Hakka</strong> across Guangdong, Fujian, Jiangxi and Taiwan, largely preserve the Middle Chinese nasal codas (<code>-m</code>, <code>-n</code>, <code>-ng</code>) and stop endings (<code>-p</code>, <code>-t</code>, <code>-k</code>), which makes them a practical window into Tang&ndash;Song rhyming practice.
-                            </p>
-                        </div>
-
-                        <div class="strata-card">
-                            <div class="strata-card-top">
-                                <span class="strata-index">04 / Coastal Min Continuum</span>
-                                <span class="strata-dots" aria-hidden="true"><span style="background:#319444"></span><span style="background:#39b885"></span><span style="background:#6d781a"></span></span>
-                            </div>
-                            <h4>The coastal Min continuum (Hokkien &amp; sister varieties)</h4>
-                            <p>
-                                The <strong>Min</strong> group&mdash;<strong>Hokkien</strong>, <strong>Teochew</strong>, <strong>Puxian</strong>, <strong>Fuzhounese</strong>, <strong>Northern</strong> and <strong>Central Min</strong>, <strong>Leizhounese</strong> and <strong>Hainanese</strong>&mdash;is generally thought to have split from the rest of Chinese earlier than the Sui&ndash;Tang standard, around the Han and Six Dynasties period. It keeps archaic traits such as bilabial initials where Mandarin has <em>f-</em>, and dental stops where Mandarin has <em>zh-</em>/<em>ch-</em>. CharacterReadings indexes it through Hokkien in T&acirc;i-l&ocirc; romanization, including the layered literary (<em>wen</em>) and colloquial (<em>bai</em>) readings.
-                            </p>
-                        </div>
-
-                        <div class="strata-card">
-                            <div class="strata-card-top">
-                                <span class="strata-index">05 / Japanese, Korean &amp; Vietnamese</span>
-                                <span class="strata-dots" aria-hidden="true"><span style="background:#f2aec1"></span><span style="background:#2e3375"></span><span style="background:#d4c22b"></span></span>
-                            </div>
-                            <h4>Sino-Xenic traditions (Japanese, Korean &amp; Vietnamese)</h4>
-                            <p>
-                                Neighboring languages absorbed large layers of Chinese vocabulary. <strong>Japanese</strong> (with Okinawan on the Ryukyu Islands) preserves both the Southern Dynasties-era <em>Go-on</em> and the Tang-era, Chang&rsquo;an-based <em>Kan-on</em> readings. <strong>Korean</strong> (with Jeju) keeps the final <code>-m</code>, <code>-p</code> and <code>-k</code> and renders the old <code>-t</code> as <code>-l</code>. <strong>Vietnamese</strong>, bordered by Kra-Dai and Hmong-Mien speaking regions (Zhuang, Miao, Hmong on the map), keeps six tones and faithful consonantal finals in its <em>H&aacute;n-Vi&#7879;t</em> vocabulary.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="methodology-section">
-                    <p class="section-kicker">02 · TRANSCRIPTION &amp; REVERSE LOOKUP</p>
-                    <h3>2. Notation &amp; reverse phonetic search</h3>
-                    <p>
-                        Comparing readings across nine traditions normally requires fluency in Chinese phonological notation, Japanese kana, Korean Hangul and the International Phonetic Alphabet. CharacterReadings puts each tradition next to an accessible Latin transcription:
-                    </p>
-                    <div class="notation-grid">
-                        <div class="notation-card">
-                            <div class="notation-card-head">
-                                <h4>Middle Chinese</h4>
-                                <div class="notation-badges"><span>Baxter Latin</span><span>Guangyun</span></div>
-                            </div>
-                            <p>A Latin reconstruction shown with its <em>Guangyun</em> category&mdash;initial, rime group, grade, open/closed type, tone and rhyme.</p>
-                        </div>
-
-                        <div class="notation-card">
-                            <div class="notation-card-head">
-                                <h4>Mandarin, Cantonese &amp; Hokkien</h4>
-                                <div class="notation-badges"><span>Pinyin</span><span>Jyutping 1&ndash;6</span><span>T&acirc;i-l&ocirc;</span></div>
-                            </div>
-                            <p>Hanyu Pinyin with tone marks, LSHK Jyutping with tone numbers 1&ndash;6, and T&acirc;i-l&ocirc;.</p>
-                        </div>
-
-                        <div class="notation-card">
-                            <div class="notation-card-head">
-                                <h4>Shanghainese &amp; Taizhou Wu</h4>
-                                <div class="notation-badges"><span>Siauzy</span><span>Wugniu</span></div>
-                            </div>
-                            <p>Wugniu-style Latin romanization, given without tone marks.</p>
-                        </div>
-
-                        <div class="notation-card">
-                            <div class="notation-card-head">
-                                <h4>Japanese, Korean &amp; Sino-Vietnamese</h4>
-                                <div class="notation-badges"><span>Kana / Romaji</span><span>Hangul / Romaja</span><span>Qu&#7889;c ng&#7919;</span></div>
-                            </div>
-                            <p>Kana with romaji (Go-on and Kan-on shown separately), Hangul with Revised Romanization, and Vietnamese Qu&#7889;c ng&#7919;.</p>
-                        </div>
-                    </div>
-                    <div class="methodology-cta">
-                        <p>
-                            Type a single character, a word or a line of classical poetry into the search bar to compare readings side by side, or switch to <strong>Reverse Lookup</strong> to find characters by their romanized pronunciation in Mandarin, Cantonese, Hokkien, Wu, Middle Chinese, Japanese, Korean or Vietnamese.
-                        </p>
-                        <button type="button" class="cta-top-btn" onclick="focusDictionarySearch()">
-                            <svg class="i"><use href="#i-arrow-up"/></svg>
-                            <span>Return to Search</span>
-                        </button>
-                    </div>
-                </section>
-            </div>
+        <!-- Static localized documentation block injected per locale at build time -->
+        <article class="tool-documentation" id="characterreadings-methodology" lang="zh-Hant" aria-labelledby="characterreadings-methodology-title">
+            <div class="methodology-container"></div>
         </article>
 
         <footer class="site-footer">
@@ -2421,7 +2426,7 @@
         'wuu': {
                 "title": "漢字音典 CharacterReadings",
                 "brandTitle": "漢字音典",
-                "brandSub": "20,903  漢字",
+                "brandSub": "20,902  漢字",
                 "favLabel": "生字簿",
                 "favViewTitle": "望生字簿",
                 "themeBtnTitle": "明暗換轉",
@@ -3019,6 +3024,10 @@
 
         // ───── Language Switcher ─────
         function getInitialLang() {
+            const pathLocale = location.pathname.match(/^\/characterreadings\/(en|ja)(?:\/|$)/)?.[1];
+            if (pathLocale && I18N[pathLocale]) return pathLocale;
+            const pageLocale = document.documentElement.dataset.pageLocale;
+            if (pageLocale && I18N[pageLocale]) return pageLocale;
             try {
                 const saved = localStorage.getItem('characterreadings_lang');
                 if (saved && I18N[saved]) return saved;

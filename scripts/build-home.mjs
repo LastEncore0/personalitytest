@@ -4,7 +4,7 @@ import { articleLocales, articlePath, homePath } from '../content-locales.mjs';
 import { homeStructuredDataJson } from '../home-seo.mjs';
 import { seoForLocale } from '../seo.mjs';
 import { languageLinks, languageSwitch } from './article-translations.mjs';
-import { methodology } from './personality-methodology.mjs';
+import { methodology, personalityScrollAnchor } from './personality-methodology.mjs';
 
 const escape = value => value.replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -19,7 +19,7 @@ export async function buildHomepages(root, output, landingCopy) {
 
   for (const locale of Object.keys(articleLocales)) {
     const copy = landingCopy[locale];
-    if (locale !== 'hk' && !methodology[locale]?.trim()) throw new Error('Missing methodology for ' + locale);
+    if (!methodology[locale]?.trim()) throw new Error('Missing methodology for ' + locale);
     const seo = seoForLocale(locale);
     const studio = 'https://zerostudio.cc/' + (['en', 'ja'].includes(locale) ? locale + '/' : '');
     const metadata = {
@@ -50,7 +50,8 @@ export async function buildHomepages(root, output, landingCopy) {
       .replace('class="brand" href="/zh/"', 'class="brand" href="' + homePath(locale) + '"')
       .replace(/href="https:\/\/zerostudio\.cc\/(privacy\/|about\/)?"/g, (_, path = '') => 'href="' + studio + path + '"')
       .replace(/<label class="language-picker"[\s\S]*?<\/label>/, () => languageSwitch(locale, '/', { preserveQuery: true, label: copy.Language_selection }))
-      .replace(article, (_, start, original, end) => start + (locale === 'hk' ? original : methodology[locale]) + end)
+      .replace(/(<div class="tool-scroll-anchor">\s*<a href="#personality-methodology">)[^<]*(<\/a>\s*<\/div>)/, (_, start, end) => start + escape(personalityScrollAnchor[locale]) + end)
+      .replace(article, (_, start, _original, end) => start + methodology[locale] + end)
       .replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><p class="container">' + notice[locale] + '</p></noscript>')
       .replace('[v-cloak] { display: none !important; }', '[v-cloak] > main:not(.landing-page) { display: none !important; }')
       .replace('</head>', '<script type="module" src="/legacy-language.mjs"></script>\n</head>');

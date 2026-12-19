@@ -1699,12 +1699,59 @@ a:focus-visible {
   }
 }
 
+/* App Shell & Editorial Divider (layered tool + documentation layout) */
+html {
+  scroll-behavior: smooth;
+}
+
+.tool-app-shell {
+  min-height: min(90vh, 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tool-scroll-anchor {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  padding: 12px 16px 4px;
+}
+
+.tool-scroll-anchor a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--atlas-line);
+  background: var(--atlas-paper);
+  color: var(--atlas-forest);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.tool-scroll-anchor a:hover,
+.tool-scroll-anchor a:focus-visible {
+  background: var(--atlas-mint);
+  border-color: var(--atlas-forest);
+  transform: translateY(1px);
+}
+
+.tool-editorial-divider {
+  width: min(1180px, calc(100% - 40px));
+  margin: 56px auto 0;
+  border-top: 1px solid var(--atlas-line);
+}
+
 /* Tool Documentation Section (AdSense depth & methodology) */
 .tool-documentation {
   width: min(1180px, calc(100% - 40px));
   max-width: 1180px;
-  margin: 40px auto 60px;
-  padding: 40px 36px;
+  margin: 56px auto 60px;
+  padding: 44px 40px;
   background: var(--atlas-paper);
   border: 1px solid var(--atlas-line);
   border-radius: var(--atlas-radius-md);
@@ -1712,21 +1759,27 @@ a:focus-visible {
   box-sizing: border-box;
 }
 
+.tool-documentation .doc-section + .doc-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--atlas-line);
+}
+
 .tool-documentation h2 {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 750;
   color: var(--atlas-ink);
   line-height: 1.4;
   margin: 0 0 16px;
   border-bottom: 2px solid var(--atlas-mint);
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
 
 .tool-documentation h3 {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--atlas-forest);
-  margin: 32px 0 14px;
+  margin: 24px 0 10px;
   line-height: 1.45;
 }
 
@@ -1734,11 +1787,11 @@ a:focus-visible {
   font-size: 14.5px;
   line-height: 1.9;
   color: var(--atlas-ink-soft);
-  margin: 0 0 16px;
+  margin: 0 0 14px;
 }
 
 .tool-documentation ul {
-  margin: 0 0 24px 24px;
+  margin: 0 0 20px 24px;
   padding: 0;
 }
 
@@ -1749,14 +1802,49 @@ a:focus-visible {
   margin-bottom: 10px;
 }
 
+.tool-documentation a {
+  color: var(--atlas-forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tool-documentation code {
+  background: var(--atlas-mint);
+  color: var(--atlas-ink);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.tool-documentation .faq-item + .faq-item {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--atlas-line);
+}
+
+.tool-documentation .faq-item h3 {
+  margin-top: 0;
+  font-size: 15.5px;
+  color: var(--atlas-ink);
+}
+
 .tool-documentation strong {
   color: var(--atlas-ink);
 }
 
 @media (max-width: 768px) {
+  .tool-app-shell {
+    min-height: auto;
+  }
+
+  .tool-editorial-divider {
+    width: min(100% - 24px, 1180px);
+    margin: 48px auto 0;
+  }
+
   .tool-documentation {
     width: min(100% - 24px, 1180px);
-    margin: 24px auto 40px;
+    margin: 48px auto 40px;
     padding: 24px 18px;
   }
 

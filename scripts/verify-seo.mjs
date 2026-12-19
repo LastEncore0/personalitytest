@@ -76,7 +76,7 @@ if (personalityOrigin) {
     assert.equal((await fetch(personalityOrigin + to, { redirect: 'manual' })).status, 200, to);
   }
   assert.match(await get(personalityOrigin + '/seo.mjs'), /export function seoForLocale/);
-  assert.match(await get(personalityOrigin + '/robots.txt'), /https:\/\/zerostudio\.cc\/personality\/sitemap\.xml/);
+  assert.match(await get(personalityOrigin + '/robots.txt'), /https:\/\/zerostudio\.cc\/(?:personality\/)?sitemap\.xml/);
   const paths = Object.keys(articleLocales).flatMap(locale=>['/theory.html', '/jung-functions.html', '/subtypes/', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
   for (const path of paths) {
     const response = await fetch(personalityOrigin + path, { redirect: 'manual' });

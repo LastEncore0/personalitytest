@@ -3,6 +3,7 @@ import { basename, resolve } from "node:path";
 import { buildSubtypes } from "./build-subtypes.mjs";
 import { buildLandingCopy } from "./build-landing-copy.mjs";
 import { buildHomepages } from "./build-home.mjs";
+import { buildCharacterReadings } from "./build-characterreadings.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const outputDirectory = resolve(projectRoot, ".cloudflare-stage");
@@ -53,5 +54,6 @@ for (const directory of directories) {
 }
 
 await buildHomepages(projectRoot, outputDirectory, landingCopy);
+await buildCharacterReadings(projectRoot, outputDirectory);
 
 console.log(`Cloudflare assets prepared in ${outputDirectory}`);
