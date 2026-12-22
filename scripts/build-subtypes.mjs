@@ -1,3 +1,5 @@
+import { fieldCase } from './field-cases.mjs';
+import { simplify } from './article-translations.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -118,8 +120,9 @@ export async function buildSubtypes() {
     if (!overview) {
       const core = cores[meta.type];
       const common = `<section class="type-common" aria-labelledby="core-type"><h2 id="core-type">${strings.core(meta.type)}</h2><p class="context-intro">${strings.coreIntro(meta.type)}<a href="/theory.html#${core.section}">${strings.coreSource}</a>${strings.coreEnd}</p>${core.summaryHtml}</section>`;
-      const characters = `<section class="character-examples" aria-labelledby="characters"><h2 id="characters">${strings.characters}</h2><p class="context-intro">${escapeHtml(strings.characterIntro(meta.oneliner))}</p><div class="character-list">${characterExamples[slug].map(character => `<article class="character-example" data-character="${escapeHtml(character.key)}"><img class="character-portrait" src="${character.image}" alt="${escapeHtml(strings.portrait(character.name))}" width="160" height="160" loading="lazy" decoding="async"><div class="character-copy"><h3>${escapeHtml(character.name)}</h3>${character.quote ? `<blockquote><p>${escapeHtml(character.quote)}</p></blockquote>` : `<p class="character-context">${escapeHtml(strings.characterContext(character.name,meta.id,meta.oneliner))}</p>`}</div></article>`).join('')}</div></section>`;
-      articleBody = common + tags + rendered.html + characters;
+      const characters = `<section class="character-examples" aria-labelledby="characters"><h2 id="characters">${strings.characters}</h2><p class="context-intro">${escapeHtml(strings.characterIntro(meta.oneliner))}</p><div class="character-list">${characterExamples[slug].map(character => `<article class="character-example" data-character="${escapeHtml(character.key)}"><div class="character-copy"><h3>${escapeHtml(character.name)}</h3><p class="character-context">${escapeHtml(strings.characterContext(character.name,meta.id,meta.oneliner))}</p></div></article>`).join('')}</div></section>`;
+      const situation = locale === 'zh' ? simplify(fieldCase(slug,'hk')) : fieldCase(slug,locale);
+      articleBody = common + tags + situation + rendered.html + characters;
       headings = [{ id: 'core-type', title: strings.core(meta.type) }, ...headings, { id: 'characters', title: strings.characters }];
     }
     const basePath = overview ? '/subtypes/' : '/subtypes/' + slug + '.html';

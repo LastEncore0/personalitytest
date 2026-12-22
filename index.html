@@ -347,19 +347,16 @@
                         </h2>
                         <h5><span v-text="$t(&quot;maybe_character_dec&quot;)"></span></h5>
                         <div class="col-12 col-md-4 character-card">
-                            <div v-html="img1"></div>
                             <div>
                                 <span v-text="$t(C1)"></span>
                             </div>
                         </div>
                         <div class="col-12 col-md-4 character-card">
-                            <div v-html="img2"></div>
                             <div>
                                 <span v-text="$t(C2)"></span>
                             </div>
                         </div>
                         <div class="col-12 col-md-4 character-card">
-                            <div v-html="img3"></div>
                             <div>
                                 <span v-text="$t(C3)"></span>
                             </div>
@@ -614,19 +611,13 @@
                     <div class="col-12 col-md-6 enneagram-character-panel">
                         <h2 class="section-heading"><span v-text="$t(&quot;maybe_character&quot;)"></span></h2>
                         <article class="featured-character">
-                            <div v-html="img1"></div>
                             <h3><span v-text="$t(C1)"></span></h3>
-                            <p class="td_text"><span v-text="$t(C1text)"></span></p>
                         </article>
                         <article v-if="C2" class="featured-character">
-                            <div v-html="img2"></div>
                             <h3><span v-text="$t(C2)"></span></h3>
-                            <p class="td_text"><span v-text="$t(C2text)"></span></p>
                         </article>
                         <article v-if="C3" class="featured-character">
-                            <div v-html="img3"></div>
                             <h3><span v-text="$t(C3)"></span></h3>
-                            <p class="td_text"><span v-text="$t(C3text)"></span></p>
                         </article>
                     </div>
                 </div>

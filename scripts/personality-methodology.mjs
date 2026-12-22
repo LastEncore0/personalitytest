@@ -21,7 +21,7 @@ export const personalityFaq = {
     },
     {
       q: "我的作答紀錄會上傳到伺服器或儲存在瀏覽器裡嗎？",
-      a: "不會。本站兩套測驗皆在你的瀏覽器本機端以純前端計算完成，不上傳作答內容，也不寫入 localStorage 或追蹤 Cookie。完成測驗後，分數僅編碼在結果頁的網址參數中，你可自行收藏網址或截圖保存，關閉分頁即不留痕跡。",
+      a: "逐題作答在瀏覽器內計分，不以 localStorage 儲存答案。結果網址包含分數，可能留在瀏覽記錄及伺服器請求中。分享網址前請確認對象。",
     },
   ],
   zh: [
@@ -39,7 +39,7 @@ export const personalityFaq = {
     },
     {
       q: "我的作答记录会上传到服务器或保存在浏览器里吗？",
-      a: "不会。本站两套测验均在你的浏览器本地端纯前端计算完成，不上传作答内容，也不写入 localStorage 或追踪 Cookie。完成测验后，分数仅编码在结果页的网址参数中，你可以自行收藏链接或截图保存。",
+      a: "逐题作答在浏览器内计分，不以 localStorage 储存答案。结果网址包含分数，可能留在浏览记录及服务器请求中。分享网址前请确认对象。",
     },
   ],
   en: [
@@ -57,7 +57,7 @@ export const personalityFaq = {
     },
     {
       q: "Are my answers uploaded to a server or saved in browser storage?",
-      a: "No. Both questionnaires calculate scores entirely in your browser without server uploads, accounts, localStorage persistence, or tracking cookies. Completed profiles are encoded strictly in the result page URL so you can bookmark or screenshot them if you choose.",
+      a: "Answers are scored in your browser and are not saved in localStorage. Result URLs contain scores and may appear in browser history and server requests. Share them carefully.",
     },
   ],
   ja: [
@@ -75,7 +75,7 @@ export const personalityFaq = {
     },
     {
       q: "回答データはサーバーに送信されたりブラウザーに保存されたりしますか？",
-      a: "いいえ。2つの診断はすべてブラウザー内のフロントエンド処理のみで完結し、回答の送信やアカウント登録、localStorage・Cookie への保存は一切行いません。診断後のスコアは結果ページの URL パラメーターのみに反映されます。",
+      a: "採点はブラウザー内で行い、回答は localStorage に保存しません。結果の URL には得点が含まれ、履歴やサーバーへのリクエストに残る場合があります。共有にはご注意ください。",
     },
   ],
 };
@@ -124,7 +124,7 @@ export const methodology = {
   <section class="doc-section">
     <h2>使用邊界、信效度聲明與參考文獻</h2>
     <p><strong>非臨床診斷聲明：</strong>本測驗與站內專文僅供自我探索、人格類型學討論與創作觀察輔助，<strong>不具備臨床心理衡鑑、醫療診斷、人才甄選或官方 MBTI® 認證效力</strong>。自陳量表必然存在語意詮釋與情境波動，請勿將測驗分數作為評斷個人能力或取代專業心理諮商的依據。</p>
-    <p><strong>純前端隱私政策：</strong>所有作答與分數運算皆 100% 於你的瀏覽器本機端執行，不上傳伺服器、不寫入本機資料庫（localStorage），結果僅編碼於分享連結的查詢參數中，且結果網址已透過伺服器標頭設定禁止搜尋引擎索引。</p>
+    <p>逐題作答在瀏覽器內計分，不以 localStorage 儲存答案。結果網址包含分數，可能留在瀏覽記錄及伺服器請求中。分享網址前請確認對象。</p>
     <ul class="references-list">
       <li>Jung, C. G. (1921). <em>Psychological Types</em> (Collected Works, Vol. 6).</li>
       <li>Naranjo, C. (1994). <em>Character and Neurosis: An Integrative View</em>. Gateways/IDHHB.</li>
@@ -175,7 +175,7 @@ export const methodology = {
   <section class="doc-section">
     <h2>使用边界、信效度声明与参考文献</h2>
     <p><strong>非临床诊断声明：</strong>本测验与站内解析文章仅供自我探索、性格类型学研究与创作参考，<strong>不构成临床心理测评、医疗诊断、招聘筛选或官方 MBTI® 认证报告</strong>。自陈问卷易受语境与当下状态影响，请勿据此替代专业心理评估。</p>
-    <p><strong>纯前端隐私政策：</strong>所有题目计分均 100% 在本地浏览器内完成，不向服务器上传作答记录，也不使用 localStorage 或追踪 Cookie。结果仅编码于结果页网址参数中，且结果链接默认设为禁止搜索引擎收录。</p>
+    <p>逐题作答在浏览器内计分，不以 localStorage 储存答案。结果网址包含分数，可能留在浏览记录及服务器请求中。分享网址前请确认对象。</p>
     <ul class="references-list">
       <li>Jung, C. G. (1921). <em>Psychological Types</em> (Collected Works, Vol. 6).</li>
       <li>Naranjo, C. (1994). <em>Character and Neurosis: An Integrative View</em>. Gateways/IDHHB.</li>
@@ -226,7 +226,7 @@ export const methodology = {
   <section class="doc-section">
     <h2>Scope, Validity Notice &amp; References</h2>
     <p><strong>Non-Clinical Scope:</strong> These questionnaires and articles are designed for self-reflection, typology study, and character analysis. They are <strong>not a clinical psychological evaluation, medical diagnosis, hiring test, or certified MBTI® instrument</strong>. Self-report scores fluctuate with mood and context and should never substitute for qualified professional care.</p>
-    <p><strong>Client-Side Privacy:</strong> All scoring runs 100% inside your browser. No responses are transmitted to a server, and neither localStorage nor tracking cookies are used to retain your test answers; completed profiles exist only in the URL query parameters of your result page, which is marked non-indexable for search engines.</p>
+    <p>Answers are scored in your browser and are not saved in localStorage. Result URLs contain scores and may appear in browser history and server requests. Share them carefully.</p>
     <ul class="references-list">
       <li>Jung, C. G. (1921). <em>Psychological Types</em> (Collected Works, Vol. 6).</li>
       <li>Naranjo, C. (1994). <em>Character and Neurosis: An Integrative View</em>. Gateways/IDHHB.</li>
@@ -277,7 +277,7 @@ export const methodology = {
   <section class="doc-section">
     <h2>利用上の限界・妥当性に関する注記と参考文献</h2>
     <p><strong>非臨床診断の明示：</strong>当サイトの質問票と解説記事は自己探索・性格類型論の学習・創作研究を目的としたものであり、<strong>臨床心理検査、医療診断、採用選考、または公式 MBTI® 認定報告ではありません</strong>。自己報告式の結果は体調や文脈により変動するため、専門的な心理支援の代替として使用しないでください。</p>
-    <p><strong>クライアント完結のプライバシー設計：</strong>すべての採点処理はブラウザー内で完結し、回答内容のサーバー送信や localStorage・追跡 Cookie への保存は行いません。結果ページの URL パラメーターも検索エンジン非インデックス設定で保護されています。</p>
+    <p>採点はブラウザー内で行い、回答は localStorage に保存しません。結果の URL には得点が含まれ、履歴やサーバーへのリクエストに残る場合があります。共有にはご注意ください。</p>
     <ul class="references-list">
       <li>Jung, C. G. (1921). <em>Psychological Types</em> (Collected Works, Vol. 6).</li>
       <li>Naranjo, C. (1994). <em>Character and Neurosis: An Integrative View</em>. Gateways/IDHHB.</li>

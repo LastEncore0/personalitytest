@@ -584,3 +584,6 @@ html[lang="en"] .article-lede {
     padding: 20px 18px;
   }
 }
+
+.article-body .character-example{display:block}
+[data-field-case]{border-inline-start:3px solid var(--atlas-gold);padding:4px 20px;margin:26px 0;background:rgba(154,134,92,.07)}

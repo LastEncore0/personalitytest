@@ -40,7 +40,7 @@ export function articleSources(locale, slug) {
   if (slug === 'jung-functions') return [...shared, 'scripts/build-essay.mjs', `content/essays/jung-functions/${locale === 'hk' ? 'zh-Hant' : locale}.mjs`];
   const subtypeSources = ['scripts/build-subtypes.mjs'];
   if (slug === 'index') return [...shared, ...subtypeSources, ...Array.from({length:9}, (_,n)=>['sp','so','sx'].map(i=>`content/subtypes/zh-Hant/${i}${n+1}.md`)).flat(), 'content/subtypes/zh-Hant/index.md', ...(translated ? ['content/translations/overview.mjs', `content/translations/subtypes-${locale}.mjs`] : [])];
-  return [...shared, ...subtypeSources, ...theory, 'cn_enneagram.js', 'vuei18n.js', 'scripts/subtype-context.mjs', `content/subtypes/zh-Hant/${slug}.md`, ...(translated ? [`content/translations/subtypes-${locale}.mjs`] : [])];
+  return [...shared, ...subtypeSources, 'scripts/field-cases.mjs', ...theory, 'cn_enneagram.js', 'vuei18n.js', 'scripts/subtype-context.mjs', `content/subtypes/zh-Hant/${slug}.md`, ...(translated ? [`content/translations/subtypes-${locale}.mjs`] : [])];
 }
 
 export const articleModified = (root, locale, slug) => lastModified(root, articleSources(locale, slug));

@@ -49,7 +49,7 @@ for (const file of files) {
 for (const directory of directories) {
   await cp(resolve(projectRoot, directory), resolve(outputDirectory, directory), {
     recursive: true,
-    filter: (src) => !src.endsWith(".db") && !src.includes("__pycache__"),
+    filter: (src) => !(directory === "img" && /[\\/]img[\\/](?:S[opx]|[TFNS][ie]-[NSTF])$/.test(src)) && !src.endsWith(".db") && !src.includes("__pycache__"),
   });
 }
 

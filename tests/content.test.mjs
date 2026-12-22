@@ -32,8 +32,9 @@ test('each subtype starts with its complete theory explanation and preserves tes
     for (const character of characters[slug]) {
       assert.ok(html.includes('data-character="' + character.key + '"'), slug + '/' + character.key);
       assert.ok(html.includes('<h3>' + escapeHtml(character.name) + '</h3>'));
-      assert.ok(html.includes('src="' + character.image + '"'));
-      if (character.quote) assert.ok(html.includes(escapeHtml(character.quote)), slug + ' must retain the result-page quote');
+      assert.ok(!html.includes('src="' + character.image + '"'));
+      assert.match(html, /data-field-case/);
+      if (character.quote) assert.ok(!html.includes(escapeHtml(character.quote)), slug + ' omits unlicensed quotes');
     }
   }
   }

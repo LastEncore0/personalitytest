@@ -203,6 +203,7 @@ function buildArticleBody(locale) {
       <div class="methodology-container">
         <section class="doc-section">
           <h2 id="characterreadings-methodology-title">收錄語種與音系覆蓋範圍</h2>
+          <p data-provenance>字形歸併參考 Unicode Unihan 17.0 與 OpenCC。中古音欄列出《廣韻》音韻地位及 Baxter 式轉寫。各地方讀音與域外音來自本站整合字庫，部分條目的原始辭書及版本尚待核實。空欄表示未收錄，不能據此斷定當地沒有這個讀音。 <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
           <p><strong>漢字音典（CharacterReadings）</strong>以 <strong>20,902 個漢字</strong>（基本漢字區段 <code>U+4E00–U+9FA5</code>，經簡繁與日新字體歸併為 <strong>18,092 個規範字頭</strong>）為檢索核心，在同一張卡片內橫向對照 <strong>9 大歷史與現代音系</strong>，協助讀者直觀觀察上古至中古音系在東亞各地的分化與保留：</p>
           <ul>
             <li><strong>中古漢語（13,522 字）</strong>：標示 Baxter 拉丁擬音與《廣韻》音韻地位（聲母、攝、韻目、等、開合、聲調與平水韻），作為貫穿古今演變的對照基準。</li>
@@ -245,7 +246,7 @@ function buildArticleBody(locale) {
             </table>
           </div>
 
-          <h3>範例二：「精」（U+7CBE）對照「經」（U+7D93）——普通話尖團合流 vs. 方言尖團分立</h3>
+          <h3 id="reading-pair" style="scroll-margin-top:100px">範例二：「精」（U+7CBE）對照「經」（U+7D93）——普通話尖團合流 vs. 方言尖團分立</h3>
           <p>在現代普通話中，「精」與「經」同讀 <code>jīng</code>（尖團合流），但透過跨音系對照立刻能還原它們截然不同的歷史聲母來源：</p>
           <div class="reading-table-wrap">
             <table class="reading-example-table">
@@ -300,6 +301,7 @@ function buildArticleBody(locale) {
       <div class="methodology-container">
         <section class="doc-section">
           <h2 id="characterreadings-methodology-title">Languages &amp; Phonological Coverage</h2>
+          <p data-provenance>Character variants follow Unicode Unihan 17.0 and OpenCC. Middle Chinese entries use Guangyun categories and Baxter notation. Regional and Sino-Xenic readings come from our compiled dataset. Original dictionary editions are not verified for every entry. A blank field means no record here. <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
           <p><strong>CharacterReadings</strong> indexes <strong>20,902 Han characters</strong> (<code>U+4E00–U+9FA5</code>, consolidated into <strong>18,092 canonical headwords</strong> across Traditional, Simplified, and Japanese Shinjitai forms) across <strong>nine historical and modern phonological traditions</strong> so students and linguists can trace sound shifts side by side:</p>
           <ul>
             <li><strong>Middle Chinese (13,522 entries)</strong>: Baxter ASCII reconstruction paired with traditional <em>Guangyun</em> categories (initial, rime group, grade, open/closed type, tone, and Pingshui rime) as the historical anchor.</li>
@@ -342,7 +344,7 @@ function buildArticleBody(locale) {
             </table>
           </div>
 
-          <h3>Example 2: 精 (U+7CBE) vs. 經 (U+7D93) — Mandarin Merger vs. Regional Sharp/Round Distinction</h3>
+          <h3 id="reading-pair" style="scroll-margin-top:100px">Example 2: 精 (U+7CBE) vs. 經 (U+7D93) — Mandarin Merger vs. Regional Sharp/Round Distinction</h3>
           <p>Modern Mandarin merges both characters into the exact homophone <code>jīng</code>, yet cross-referencing reveals two distinct Middle Chinese initial series:</p>
           <div class="reading-table-wrap">
             <table class="reading-example-table">
@@ -396,6 +398,7 @@ function buildArticleBody(locale) {
       <div class="methodology-container">
         <section class="doc-section">
           <h2 id="characterreadings-methodology-title">収録言語と音韻体系のカバー範囲</h2>
+          <p data-provenance>字形の統合には Unicode Unihan 17.0 と OpenCC を参照しています。中古音は『広韻』の音韻分類と Baxter 式表記です。方言と域外音は当サイトの統合データで、原典や版が未確認の項目があります。空欄は未収録を示します。 <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
           <p><strong>漢字音典（CharacterReadings）</strong>は、<strong>20,902 字の漢字</strong>（<code>U+4E00–U+9FA5</code>、繁体・簡体・日本新字体を統合した <strong>18,092 見出し字</strong>）について、<strong>9 つの歴史・現代音系</strong>を 1 枚のカードで横断比較できるオンライン漢字音辞典です。</p>
           <ul>
             <li><strong>中古漢語（13,522 字）</strong>：Baxter 式ラテン再構音と『広韻』の音韻地位（声母・摂・韻目・等・開合・声調および平水韻）を併記し、歴史的変化の基準軸とします。</li>
@@ -438,7 +441,7 @@ function buildArticleBody(locale) {
             </table>
           </div>
 
-          <h3>例 2：「精」（U+7CBE）と「經」（U+7D93）——普通話の尖団合流 vs. 方言・域外音の区別</h3>
+          <h3 id="reading-pair" style="scroll-margin-top:100px">例 2：「精」（U+7CBE）と「經」（U+7D93）——普通話の尖団合流 vs. 方言・域外音の区別</h3>
           <p>現代普通話では「精」も「經」も同じ <code>jīng</code> に合流していますが、多音系で対照すると本来の声母系統の違いが明瞭に浮かび上がります。</p>
           <div class="reading-table-wrap">
             <table class="reading-example-table">
