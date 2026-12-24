@@ -149,8 +149,8 @@ export async function buildSubtypes() {
   const homeLocales = [['hk', '1.0'], ['ja', '0.9'], ['en', '0.9']];
   const homeAlternates = homeLocales.map(([key]) => `    <xhtml:link rel="alternate" hreflang="${seoMetadata[key].language}" href="${SITE_ORIGIN}${homePath(key)}" />`).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${X_DEFAULT_URL}" />`).join('\n');
   const homeEntries = homeLocales.map(([key, priority]) => `  <url>\n    <loc>${SITE_ORIGIN}${homePath(key)}</loc>\n    <lastmod>${homeModified}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n${homeAlternates}\n  </url>`);
-  const articleEntries = indexedLocales.flatMap(locale => ['theory', 'jung-functions', ...sources.map(s => s.slug)].map(slug => {
-    const page = ['theory', 'jung-functions'].includes(slug) ? '/' + slug + '.html'
+  const articleEntries = indexedLocales.flatMap(locale => ['theory', 'jung-functions', 'ai-personality-blind-test', ...sources.map(s => s.slug)].map(slug => {
+    const page = ['theory', 'jung-functions', 'ai-personality-blind-test'].includes(slug) ? '/' + slug + '.html'
       : slug === 'index' ? '/subtypes/' : '/subtypes/' + slug + '.html';
     const path = articlePath(locale, page);
     const alternates = [...indexedLocales.map(code => [articleLocales[code].language, code]), ['x-default', X_DEFAULT_LOCALE]]

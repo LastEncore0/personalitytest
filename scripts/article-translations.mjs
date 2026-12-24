@@ -32,6 +32,8 @@ const shell = {
   'Personality Atlas 編輯部': ['Personality Atlas editorial team', 'Personality Atlas 編集部'],
   '2026 年 10 月 11 日': ['October 11, 2026', '2026年10月11日'],
   '2026 年 10 月 21 日': ['October 21, 2026', '2026年10月21日'],
+  '2026 年 12 月 24 日': ['December 24, 2026', '2026年12月24日'],
+  '2026 年 12 月 24 日': ['December 24, 2026', '2026年12月24日'],
   '繁體中文': ['English', '日本語'],
   '本文目錄': ['Contents', '目次'],
   '27 副型速查表': ['27-subtype quick reference', '27サブタイプ早見表'],
@@ -92,7 +94,7 @@ export function localizePage(html, locale, path, modified) {
       if (['Article','CollectionPage'].includes(node['@type'])) { node.inLanguage = l.language; if (modified) node.dateModified = modified; }
       if (node['@type']==='BreadcrumbList') for (const crumb of node.itemListElement) {
         if (crumb.item===SITE_ORIGIN+'/') crumb.item=SITE_ORIGIN+homePath(locale);
-        else crumb.item=crumb.item.replace(new RegExp('^'+SITE_ORIGIN.replaceAll('.','\\.')+'(/(?:theory\\.html|jung-functions\\.html|subtypes/(?:[^#]+\\.html)?))$'),(_,base)=>SITE_ORIGIN+articlePath(locale,base));
+        else crumb.item=crumb.item.replace(new RegExp('^'+SITE_ORIGIN.replaceAll('.','\\.')+'(/(?:theory\\.html|jung-functions\\.html|ai-personality-blind-test\\.html|subtypes/(?:[^#]+\\.html)?))$'),(_,base)=>SITE_ORIGIN+articlePath(locale,base));
       }
     }
     return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g,'\\u003c') + '</script>';
@@ -100,7 +102,7 @@ export function localizePage(html, locale, path, modified) {
   // Assets are shared from the root; editorial links stay within the chosen language.
   html = html.replace(/href="(?:index\.html|\/)"/g, `href="${homePath(locale)}"`)
     .replace(/href="(theory\.html|favicon\.ico|theme\.css|polish\.css|article\.css)"/g, 'href="/$1"')
-    .replace(/href="\/(theory\.html|jung-functions\.html|subtypes\/(?:[^"#]+\.html)?)(#[^"]*)?"/g, (_,base,hash='') => `href="${articlePath(locale,'/'+base)}${hash}"`);
+    .replace(/href="\/(theory\.html|jung-functions\.html|ai-personality-blind-test\.html|subtypes\/(?:[^"#]+\.html)?)(#[^"]*)?"/g, (_,base,hash='') => `href="${articlePath(locale,'/'+base)}${hash}"`);
   const alternates = languageLinks(locale, path);
   html = html.replace('</head>', (alternates ? alternates + '\n' : '') + '<script type="module" src="/legacy-language.mjs"></script>\n</head>');
   html = html.replace(/(<div class="nav-links">[\s\S]*?<\/div>)/, '$1'+languageSwitch(locale,path));

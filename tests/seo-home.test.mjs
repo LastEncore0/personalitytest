@@ -114,7 +114,7 @@ test('Worker serves prebuilt language assets and collapses old paths in one redi
 
 test('sitemap dates and structured data agree', () => {
   const dated = [...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
-  assert.equal(dated.length, 90);
+  assert.equal(dated.length, 93);
   for (const [, loc, lastmod] of dated) {
     const path = loc.slice(SITE_ORIGIN.length + 1);
     const html = read(path.endsWith('/') ? path + 'index.html' : path);

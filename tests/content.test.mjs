@@ -13,7 +13,7 @@ import japanese from '../content/translations/subtypes-ja.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');
-const basePages = ['theory.html', 'jung-functions.html', 'subtypes/index.html', ...subtypeSlugs.map(slug => 'subtypes/' + slug + '.html')];
+const basePages = ['theory.html', 'jung-functions.html', 'ai-personality-blind-test.html', 'subtypes/index.html', ...subtypeSlugs.map(slug => 'subtypes/' + slug + '.html')];
 const route = file => file.replace(/\/index\.html$/, '/');
 const pages = Object.keys(articleLocales).flatMap(locale=>basePages.map(page=>articlePath(locale,'/'+page).slice(1)));
 const escapeHtml = text => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,7 +41,7 @@ test('each subtype starts with its complete theory explanation and preserves tes
   assert.ok(read('subtypes/sp8.html').includes('迪奧·布蘭度'));
 });
 
-test('all 120 content pages have unique metadata, structured data and packaged source', () => {
+test('all 124 content pages have unique metadata, structured data and packaged source', () => {
   const titles = new Set();
   for (const page of pages) {
     const html = read(page), title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -109,8 +109,8 @@ test('four-language original summaries are actually wired into Vue i18n', () => 
 
 test('sitemap lists indexed homepage locales and content exactly once; deployment excludes drafts', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, 93);
-  assert.equal(new Set(urls).size, 93);
+  assert.equal(urls.length, 96);
+  assert.equal(new Set(urls).size, 96);
   const indexedPages = indexedLocales.flatMap(locale => basePages.map(page => articlePath(locale, '/' + page).slice(1)));
   for (const page of indexedPages) assert.ok(urls.includes(SITE_ORIGIN + '/' + route(page)));
   assert.ok(!urls.some(u => u.includes('/zh/')), 'noindex zh pages must not appear in sitemap');

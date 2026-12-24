@@ -47,7 +47,7 @@ export async function buildHomepages(root, output, landingCopy) {
       .replace(/(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/, (_, start, end) => start + homeStructuredDataJson(locale) + end)
       .replace(/(<[^<>]+\bdata-i18n="([^"]+)"[^<>]*>)[^<]*/g, (_, tag, key) => tag + escape(copy[key]))
       .replace(/<img\b[^>]+data-i18n-alt="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/ alt="[^"]*"/, ' alt="' + escape(copy[key]) + '"'))
-      .replace(/href="\/zh\/(theory\.html|jung-functions\.html|subtypes\/)(#[^"]*)?"/g, (_, page, anchor = '') => 'href="' + articlePath(locale, '/' + page) + anchor + '"')
+      .replace(/href="\/zh\/(theory\.html|jung-functions\.html|ai-personality-blind-test\.html|subtypes\/)(#[^"]*)?"/g, (_, page, anchor = '') => 'href="' + articlePath(locale, '/' + page) + anchor + '"')
       .replace('class="brand" href="/zh/"', 'class="brand" href="' + homePath(locale) + '"')
       .replace(/href="https:\/\/zerostudio\.cc\/(privacy\/|about\/)?"/g, (_, path = '') => 'href="' + studio + path + '"')
       .replace(/<label class="language-picker"[\s\S]*?<\/label>/, () => languageSwitch(locale, '/', { preserveQuery: true, label: copy.Language_selection }))

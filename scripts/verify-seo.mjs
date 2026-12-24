@@ -87,8 +87,8 @@ if (personalityOrigin) {
   }
   assert.match(await get(personalityOrigin + '/seo.mjs'), /export function seoForLocale/);
   assert.match(await get(personalityOrigin + '/robots.txt'), /https:\/\/zerostudio\.cc\/(?:personality\/)?sitemap\.xml/);
-  const paths = Object.keys(articleLocales).flatMap(locale=>['/theory.html', '/jung-functions.html', '/subtypes/', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
-  const indexedPaths = indexedLocales.flatMap(locale=>['/theory.html', '/jung-functions.html', '/subtypes/', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
+  const paths = Object.keys(articleLocales).flatMap(locale=>['/theory.html', '/jung-functions.html', '/ai-personality-blind-test.html', '/subtypes/', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
+  const indexedPaths = indexedLocales.flatMap(locale=>['/theory.html', '/jung-functions.html', '/ai-personality-blind-test.html', '/subtypes/', ...subtypeSlugs.map(slug => '/subtypes/' + slug + '.html')].map(path=>articlePath(locale,path)));
   for (const path of paths) {
     const response = await fetch(personalityOrigin + path, { redirect: 'manual' });
     assert.equal(response.status, 200, path + ' must serve directly without redirects');
@@ -101,13 +101,13 @@ if (personalityOrigin) {
     assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1, path);
   }
   const sitemap = await get(personalityOrigin + '/sitemap.xml');
-  assert.equal([...sitemap.matchAll(/<url>/g)].length, 93);
+  assert.equal([...sitemap.matchAll(/<url>/g)].length, 96);
   for (const path of indexedPaths) assert.ok(sitemap.includes('<loc>https://zerostudio.cc/personality' + path + '</loc>'));
   assert.doesNotMatch(sitemap, /\/personality\/zh\//);
   assert.equal((await fetch(personalityOrigin + '/missing-seo-article.html')).status, 404);
   const result = await fetch(personalityOrigin + '/?statue=enneagram_result&Instincts=Sp&e_result_value=4');
   assert.match(result.headers.get('x-robots-tag'), /noindex/);
-  console.log('Personality SEO checks passed: 3 indexed languages + zh noindex, 93 sitemap entries, result noindex and missing-page 404.');
+  console.log('Personality SEO checks passed: 3 indexed languages + zh noindex, 96 sitemap entries, result noindex and missing-page 404.');
 }
 if (args.includes('--live')) {
   for (const lang of ['', 'en/', 'ja/']) {

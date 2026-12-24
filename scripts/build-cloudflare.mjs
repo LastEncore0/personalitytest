@@ -15,6 +15,7 @@ if (basename(outputDirectory) !== ".cloudflare-stage") {
 const files = [
   "theory.html",
   "jung-functions.html",
+  "ai-personality-blind-test.html",
   "article.css",
   "subtype-summaries.mjs",
   "content-locales.mjs",
