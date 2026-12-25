@@ -118,7 +118,7 @@ export const methodology = {
       <li><strong>感知功能（非理性軸）</strong>：<strong>Ni</strong> 收斂線索以洞察深層模式與長期走向；<strong>Ne</strong> 發散聯想以探索多元可能與跨界連結；<strong>Si</strong> 對照過往記憶、穩定節律與具體經驗；<strong>Se</strong> 即時感知眼前物理環境並迅速投入行動。</li>
       <li><strong>九型與三大本能（SP / SO / SX）</strong>：腹中心（8／9／1）圍繞自主、平穩與秩序，心中心（2／3／4）圍繞連結、認同與獨特性，腦中心（5／6／7）圍繞抽離理解、安全確信與可能性探索。</li>
     </ul>
-    <p class="internal-hub-links"><strong>站內深度導覽：</strong><a href="/theory.html">榮格八維與九型人格整合理論指南</a> · <a href="/jung-functions.html">榮格八維深度隨筆（批判誤區與角色心理）</a> · <a href="/ai-personality-blind-test.html">三個 AI 的人格盲測：為何它們都是 Te-S？</a> · <a href="/subtypes/">27 個本能副型總覽表</a>。代表性反型與熱門副型專頁：<a href="/subtypes/sp1.html">SP1 憂慮的完美者</a>、<a href="/subtypes/sp3.html">SP3 實幹的虛榮</a>、<a href="/subtypes/sp4.html">SP4 堅忍的受苦者</a>、<a href="/subtypes/sx5.html">SX5 信任的孤島</a>、<a href="/subtypes/sx6.html">SX6 力量與反恐懼</a>、<a href="/subtypes/so7.html">SO7 犧牲的理想家</a>、<a href="/subtypes/so8.html">SO8 團結的保護者</a>、<a href="/subtypes/so9.html">SO9 參與的調停者</a>。</p>
+    <p class="internal-hub-links"><strong>站內深度導覽：</strong><a href="/theory.html">榮格八維與九型人格整合理論指南</a> · <a href="/jung-functions.html">榮格八維深度隨筆（批判誤區與角色心理）</a> · <a href="/ai-personality-blind-test.html">三個 AI 的人格盲測：結果均爲Te-S</a> · <a href="/subtypes/">27 個本能副型總覽表</a>。代表性反型與熱門副型專頁：<a href="/subtypes/sp1.html">SP1 憂慮的完美者</a>、<a href="/subtypes/sp3.html">SP3 實幹的虛榮</a>、<a href="/subtypes/sp4.html">SP4 堅忍的受苦者</a>、<a href="/subtypes/sx5.html">SX5 信任的孤島</a>、<a href="/subtypes/sx6.html">SX6 力量與反恐懼</a>、<a href="/subtypes/so7.html">SO7 犧牲的理想家</a>、<a href="/subtypes/so8.html">SO8 團結的保護者</a>、<a href="/subtypes/so9.html">SO9 參與的調停者</a>。</p>
   </section>
 
   <section class="doc-section">
@@ -169,7 +169,7 @@ export const methodology = {
       <li><strong>感知功能（非理性轴）</strong>：<strong>Ni</strong> 收敛线索以洞察长期趋势与深层模式；<strong>Ne</strong> 发散联想以探索多种可能性；<strong>Si</strong> 对照既有经验、感官记忆与稳定节律；<strong>Se</strong> 敏锐捕捉当下物理环境并快速行动。</li>
       <li><strong>九型与三大本能（SP / SO / SX）</strong>：腹中心（8/9/1）围绕自主、平稳与秩序，心中心（2/3/4）围绕连接、认同与独特性，脑中心（5/6/7）围绕抽离建模、安全确信与可能性探索。</li>
     </ul>
-    <p class="internal-hub-links"><strong>站内深度导览：</strong><a href="/zh/theory.html">荣格八维与九型人格整合理论指南</a> · <a href="/zh/jung-functions.html">荣格八维深度随笔（常见批判与角色心理）</a> · <a href="/zh/ai-personality-blind-test.html">三个 AI 的人格盲测：为何它们都是 Te-S？</a> · <a href="/zh/subtypes/">27 个本能副型总览表</a>。代表性副型专页：<a href="/zh/subtypes/sp1.html">SP1 忧虑的完美者</a>、<a href="/zh/subtypes/sp3.html">SP3 实干的虚荣</a>、<a href="/zh/subtypes/sp4.html">SP4 坚忍的受苦者</a>、<a href="/zh/subtypes/sx5.html">SX5 信任的孤岛</a>、<a href="/zh/subtypes/sx6.html">SX6 力量与反恐惧</a>、<a href="/zh/subtypes/so7.html">SO7 牺牲的理想家</a>、<a href="/zh/subtypes/so8.html">SO8 团结的保护者</a>、<a href="/zh/subtypes/so9.html">SO9 参与的调停者</a>。</p>
+    <p class="internal-hub-links"><strong>站内深度导览：</strong><a href="/zh/theory.html">荣格八维与九型人格整合理论指南</a> · <a href="/zh/jung-functions.html">荣格八维深度随笔（常见批判与角色心理）</a> · <a href="/zh/ai-personality-blind-test.html">三个 AI 的人格盲测：结果均为Te-S</a> · <a href="/zh/subtypes/">27 个本能副型总览表</a>。代表性副型专页：<a href="/zh/subtypes/sp1.html">SP1 忧虑的完美者</a>、<a href="/zh/subtypes/sp3.html">SP3 实干的虚荣</a>、<a href="/zh/subtypes/sp4.html">SP4 坚忍的受苦者</a>、<a href="/zh/subtypes/sx5.html">SX5 信任的孤岛</a>、<a href="/zh/subtypes/sx6.html">SX6 力量与反恐惧</a>、<a href="/zh/subtypes/so7.html">SO7 牺牲的理想家</a>、<a href="/zh/subtypes/so8.html">SO8 团结的保护者</a>、<a href="/zh/subtypes/so9.html">SO9 参与的调停者</a>。</p>
   </section>
 
   <section class="doc-section">

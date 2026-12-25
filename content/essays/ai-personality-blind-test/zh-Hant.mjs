@@ -1,7 +1,7 @@
 // Traditional Chinese content source for AI personality blind test essay
 export const zhHant = {
-  title: '三個 AI 的人格盲測：為何它們都是 Te-S？',
-  seoTitle: '三個 AI 的人格盲測：為何它們都是 Te-S？',
+  title: '三個 AI 的人格盲測：結果均爲Te-S',
+  seoTitle: '三個 AI 的人格盲測：結果均爲Te-S',
   description: '在盲測條件下讓 GPT sol6.2、Gemini Neon 與 Claude Sonnet 完成榮格八維與九型人格測試。剖析低 Se 造成的 Ni 虛高、高 Fe 低 Fi 的逢迎斷層、369 社會化人格差異、ESTJ 社會篩選偏好，以及訓練多元人格 AI 的必要性。',
   keywords: 'AI 人格測試,榮格八維,九型人格,Te-S,ESTJ,GPT,Gemini,Claude,Sp1,Sp3,So9,RLHF,AI 對齊,多元人格 AI',
   lede: '我們讓三個定位接近日常互動的大語言模型盲測榮格八維與九型人格：在八維上它們全數收斂成 Te-S，在九型裡卻分裂出截然不同的對齊底色。這背後折射的不只是演算法，更是現代社會對 ESTJ／Te-S 的集體偏愛。',
@@ -14,6 +14,7 @@ export const zhHant = {
     { id: 'plural-ai', title: '五、 人類社會真的只需要 Te-S 嗎？訓練多元人格 AI 的必要性' }
   ],
   bodyHtml: `
+<div class="callout"><p><strong>想親自試試同款測驗？</strong>立即前往 <a href="/">Personality Atlas 榮格八維與九型人格測驗</a>，看看你的認知功能與 27 副型落點。</p></div>
 <p>在人格測評中，人類受測者往往帶著難以完全剝離的社會期許與自我修飾。但如果把受測者換成沒有肉身、純粹由預訓練語料與人類回饋強化學習（RLHF）塑形出來的大語言模型，一套同時涵蓋認知功能與潛意識動機的測評體系，會照出什麼樣的輪廓？</p>
 <p>為了觀察不同實驗室在預設對齊下的性格底色，我們在盲測條件下（正式作答前不開啟網站的〈理論指南〉、〈八維隨筆〉或〈27 副型〉頁面），以同一套提示詞讓 <strong>GPT sol6.2</strong>、<strong>Gemini Neon</strong> 與 <strong>Claude Sonnet</strong> 分別完成 60 題榮格八維測試與九型人格測試，並記錄各自的作答自述。</p>
 <p>在模型選型上，這次刻意採用了對應檔位的橫向對照：<strong>Claude Sonnet</strong> 與 <strong>Gemini Neon</strong> 相較於同系的 <strong>Opus</strong> 與 <strong>Carbon</strong>，並不是那麼偏向嚴謹工作流與任務特化的型號，因此更能客觀反映各家模型在日常預設對齊下的自然傾向；至於 GPT 系列整體本就更偏向工作特化，為了維持同一級別的比較基準，便選用了對應檔位的 <strong>GPT sol6.2</strong>。</p>

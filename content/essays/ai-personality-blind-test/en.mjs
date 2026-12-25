@@ -1,7 +1,7 @@
 // English content source for AI personality blind test essay
 export const en = {
-  title: 'Blind Personality Testing Three AI Models: Why Do They All Converge on Te-S?',
-  seoTitle: 'Blind Personality Testing Three AI Models: Why Are They All Te-S?',
+  title: 'Blind Personality Testing Three AI Models: All Results Landed on Te-S',
+  seoTitle: 'Blind Personality Testing Three AI Models: All Results Landed on Te-S',
   description: 'GPT sol6.2, Gemini Neon, and Claude Sonnet completed our Jungian 8-function and Enneagram tests blind. We unpack Se-driven Ni inflation, high-Fe/low-Fi sycophancy gaps, the 3-6-9 attachment split, ESTJ societal selection, and why diverse AI personalities matter.',
   keywords: 'AI personality test,Jungian functions,Enneagram,Te-S,ESTJ,GPT,Gemini,Claude,Sp1,Sp3,So9,RLHF,AI alignment,diverse AI personalities',
   lede: 'Three everyday-tier LLMs took our Jungian 8-function and Enneagram tests blind. All three converged on Te-S in cognitive structure yet split sharply in Enneagram subtypes—revealing not only lab-level alignment habits, but society’s own preference for ESTJ/Te-S.',
@@ -14,6 +14,7 @@ export const en = {
     { id: 'plural-ai', title: '5. Is Te-S Enough? The Case for Diverse AI Personalities' }
   ],
   bodyHtml: `
+<div class="callout"><p><strong>Want to take the same test yourself?</strong> Try the <a href="/">Personality Atlas Jungian 8-Function &amp; Enneagram Test</a> to see your own cognitive functions and 27-subtype profile.</p></div>
 <p>In human personality assessments, respondents inevitably carry social desirability and self-editing into their answers. What happens when the respondents have no physical body or personal history—just pre-training corpora and reinforcement learning from human feedback (RLHF)—and take an assessment that separates cognitive functions from core defensive motivations?</p>
 <p>To examine the baseline alignment character of different labs, we ran a blind test using the exact same prompt: <strong>GPT sol6.2</strong>, <strong>Gemini Neon</strong>, and <strong>Claude Sonnet</strong> each completed our 60-item Jungian 8-function test and Enneagram test without opening the site’s Theory Guide, Functions Essay, or 27 Subtypes pages beforehand, and recorded their self-reports afterward.</p>
 <p>The model lineup was chosen deliberately. Compared with <strong>Opus</strong> and <strong>Carbon</strong> in their respective families, <strong>Claude Sonnet</strong> and <strong>Gemini Neon</strong> are less specialized for rigid, high-intensity work pipelines, making them better windows into each lab’s default conversational tendencies. Because the GPT lineup as a whole skews more heavily toward work specialization, we selected <strong>GPT sol6.2</strong> at the matching tier for a fair comparison.</p>

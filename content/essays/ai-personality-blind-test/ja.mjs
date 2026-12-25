@@ -1,7 +1,7 @@
 // Japanese content source for AI personality blind test essay
 export const ja = {
-  title: '3つのAIモデルの性格ブラインドテスト：なぜすべてTe-Sに収束するのか？',
-  seoTitle: '3つのAIモデルの性格ブラインドテスト：なぜすべてTe-Sになるのか',
+  title: '3つのAIモデルの性格ブラインドテスト：結果はすべてTe-S',
+  seoTitle: '3つのAIモデルの性格ブラインドテスト：結果はすべてTe-S',
   description: 'GPT sol6.2・Gemini Neon・Claude Sonnetにユング8機能とエニアグラム診断をブラインド実施。低SeによるNiの底上げ、高Fe・低Fiの迎合ギャップ、3・6・9の社会化タイプ差、ESTJを好む社会選抜、そして多様な性格のAIを育てる必要性を考察します。',
   keywords: 'AI性格診断,ユング8機能,エニアグラム,Te-S,ESTJ,GPT,Gemini,Claude,Sp1,Sp3,So9,RLHF,AIアライメント,多様なAI人格',
   lede: '日常対話に近い3つの大規模言語モデルに、ユング8機能とエニアグラム診断をブラインドで受けさせたところ、8機能では全員がTe-Sに収束する一方、エニアグラムでは各社のアライメントの個性がくっきり分かれました。その背景には、現代社会がESTJ／Te-Sを選好する構造が透けて見えます。',
@@ -14,6 +14,7 @@ export const ja = {
     { id: 'plural-ai', title: '5. Te-Sだけで十分か？多様な性格のAIを育成する必要性' }
   ],
   bodyHtml: `
+<div class="callout"><p><strong>同じ診断を自分で試してみたい方へ：</strong><a href="/">Personality Atlas ユング8機能＆エニアグラム診断</a>から、ご自身の認知機能と27サブタイプを確認できます。</p></div>
 <p>人間の性格診断では、社会的望ましさや自己演出が回答に混ざり込みます。では、肉体も生育歴も持たず、事前学習データと人間のフィードバックによる強化学習（RLHF）によって形作られた大規模言語モデルに、認知機能と深層動機を切り分けた診断を受けさせると何が映るのでしょうか。</p>
 <p>各研究所のデフォルトのアライメント傾向を観察するため、本サイトの〈理論ガイド〉〈八機能エッセイ〉〈27のサブタイプ〉を一切読まないブラインド条件のもと、同一のプロンプトで <strong>GPT sol6.2</strong>・<strong>Gemini Neon</strong>・<strong>Claude Sonnet</strong> に60問のユング8機能診断とエニアグラム診断を実施し、それぞれの回答振り返りも記録しました。</p>
 <p>モデル選定には意図があります。<strong>Claude Sonnet</strong> と <strong>Gemini Neon</strong> は、それぞれの同系列モデルである <strong>Opus</strong> や <strong>Carbon</strong> に比べて厳密な業務ワークフローへの特化度合いが低く、日常対話における本来のアライメント傾向をより客観的に映し出します。一方で GPT 系は全体として業務特化寄りの設計であるため、比較水準を揃える形で同クラスの <strong>GPT sol6.2</strong> を選びました。</p>
