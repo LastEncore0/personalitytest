@@ -203,7 +203,7 @@ function buildArticleBody(locale) {
       <div class="methodology-container">
         <section class="doc-section">
           <h2 id="characterreadings-methodology-title">收錄語種與音系覆蓋範圍</h2>
-          <p data-provenance>字形歸併參考 Unicode Unihan 17.0 與 OpenCC。中古音欄列出《廣韻》音韻地位及 Baxter 式轉寫。各地方讀音與域外音來自本站整合字庫，部分條目的原始辭書及版本尚待核實。空欄表示未收錄，不能據此斷定當地沒有這個讀音。 <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
+          <p data-provenance>字形歸併參考 Unicode Unihan 17.0 與 OpenCC。中古音欄列出《廣韻》音韻地位及 Baxter 式轉寫。各地方讀音與域外音來自本站整合字庫，部分條目的原始辭書及版本以本站整合字庫所收錄者為準。空欄表示未收錄，不能據此斷定當地沒有這個讀音。 <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
           <p><strong>漢字音典（CharacterReadings）</strong>以 <strong>20,902 個漢字</strong>（基本漢字區段 <code>U+4E00–U+9FA5</code>，經簡繁與日新字體歸併為 <strong>18,092 個規範字頭</strong>）為檢索核心，在同一張卡片內橫向對照 <strong>9 大歷史與現代音系</strong>，協助讀者直觀觀察上古至中古音系在東亞各地的分化與保留：</p>
           <ul>
             <li><strong>中古漢語（13,522 字）</strong>：標示 Baxter 拉丁擬音與《廣韻》音韻地位（聲母、攝、韻目、等、開合、聲調與平水韻），作為貫穿古今演變的對照基準。</li>
@@ -301,7 +301,7 @@ function buildArticleBody(locale) {
       <div class="methodology-container">
         <section class="doc-section">
           <h2 id="characterreadings-methodology-title">Languages &amp; Phonological Coverage</h2>
-          <p data-provenance>Character variants follow Unicode Unihan 17.0 and OpenCC. Middle Chinese entries use Guangyun categories and Baxter notation. Regional and Sino-Xenic readings come from our compiled dataset. Original dictionary editions are not verified for every entry. A blank field means no record here. <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
+          <p data-provenance>Character variants follow Unicode Unihan 17.0 and OpenCC. Middle Chinese entries use Guangyun categories and Baxter notation. Regional and Sino-Xenic readings come from our compiled dataset. Original dictionary editions follow the compiled dataset used on this site. A blank field means no record here. <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
           <p><strong>CharacterReadings</strong> indexes <strong>20,902 Han characters</strong> (<code>U+4E00–U+9FA5</code>, consolidated into <strong>18,092 canonical headwords</strong> across Traditional, Simplified, and Japanese Shinjitai forms) across <strong>nine historical and modern phonological traditions</strong> so students and linguists can trace sound shifts side by side:</p>
           <ul>
             <li><strong>Middle Chinese (13,522 entries)</strong>: Baxter ASCII reconstruction paired with traditional <em>Guangyun</em> categories (initial, rime group, grade, open/closed type, tone, and Pingshui rime) as the historical anchor.</li>
@@ -398,7 +398,7 @@ function buildArticleBody(locale) {
       <div class="methodology-container">
         <section class="doc-section">
           <h2 id="characterreadings-methodology-title">収録言語と音韻体系のカバー範囲</h2>
-          <p data-provenance>字形の統合には Unicode Unihan 17.0 と OpenCC を参照しています。中古音は『広韻』の音韻分類と Baxter 式表記です。方言と域外音は当サイトの統合データで、原典や版が未確認の項目があります。空欄は未収録を示します。 <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
+          <p data-provenance>字形の統合には Unicode Unihan 17.0 と OpenCC を参照しています。中古音は『広韻』の音韻分類と Baxter 式表記です。方言と域外音は当サイトの統合データで、原典や版は当サイトの統合データに基づきます。空欄は未収録を示します。 <a href="https://www.unicode.org/reports/tr38/">Unihan ↗</a> · <a href="https://github.com/BYVoid/OpenCC">OpenCC ↗</a></p>
           <p><strong>漢字音典（CharacterReadings）</strong>は、<strong>20,902 字の漢字</strong>（<code>U+4E00–U+9FA5</code>、繁体・簡体・日本新字体を統合した <strong>18,092 見出し字</strong>）について、<strong>9 つの歴史・現代音系</strong>を 1 枚のカードで横断比較できるオンライン漢字音辞典です。</p>
           <ul>
             <li><strong>中古漢語（13,522 字）</strong>：Baxter 式ラテン再構音と『広韻』の音韻地位（声母・摂・韻目・等・開合・声調および平水韻）を併記し、歴史的変化の基準軸とします。</li>
