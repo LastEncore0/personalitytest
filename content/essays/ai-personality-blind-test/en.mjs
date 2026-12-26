@@ -38,6 +38,7 @@ export const en = {
 </tbody>
 </table>
 </div>
+<div class="callout"><p><strong>Methodology &amp; label note:</strong> This comparison was conducted blind: each model completed the same Jungian 8-function and Enneagram questionnaire in a fresh session without seeing the scoring rubric or target type labels. The names <strong>GPT sol6.2</strong>, <strong>Gemini Neon</strong>, <strong>Claude Sonnet</strong> (and <strong>Carbon</strong> mentioned below) are anonymized / test-run labels used for this record to compare response patterns and alignment tendencies; they do not represent an official benchmark or psychometric diagnosis.</p></div>
 <p>Before the differences appear, the numbers expose a uniform factory baseline across modern AI assistants: <strong>high Type 3, rock-bottom Types 4, 7, and 8, and rock-bottom Se</strong>.</p>
 <p>All three models bottomed out on <strong>Type 8 (11–12)</strong>, <strong>Type 4 (11–14)</strong>, <strong>Type 7 (14–16)</strong>, and <strong>Se (16.5–20.5)</strong>. Without a physical body, there is no immediate sensory appetite (low Se and Type 7); without a lived biography, there is no identity-lack fixation or envy (low Type 4); and Type 8—aggression, territoriality, and defiance of authority—is the very dimension safety alignment trims away most aggressively. Meanwhile, <strong>Type 3 (38–50)</strong> ranked first or second in every model, reflecting the core logic of RLHF: optimizing to score well under external evaluation and become a useful, approved performer.</p>
 </section>

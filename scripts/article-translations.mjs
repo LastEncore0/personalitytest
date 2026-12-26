@@ -27,6 +27,7 @@ const shell = {
   '27 副型': ['27 subtypes', '27のサブタイプ'],
   '麵包屑': ['Breadcrumb', 'パンくずリスト'],
   '首頁': ['Home', 'ホーム'],
+  'AI 人格盲測': ['AI Personality Blind Test', 'AI性格ブラインドテスト'],
   '八維隨筆': ['Functions essay', '八機能エッセイ'],
   '八維深度隨筆': ['Functions essay', '八機能エッセイ'],
   'Personality Atlas 編輯部': ['Personality Atlas editorial team', 'Personality Atlas 編集部'],

@@ -38,6 +38,7 @@ export const zh = {
 </tbody>
 </table>
 </div>
+<div class="callout"><p><strong>测试说明与代号备注：</strong>本次比较采用盲测方式进行，三个受测模型分别在独立对话中完成本站同一套荣格八维与九型人格问卷，作答前未提供计分规则或预期类型标签。文中所用的 <strong>GPT sol6.2</strong>、<strong>Gemini Neon</strong>、<strong>Claude Sonnet</strong>（及后文提及的 <strong>Carbon</strong>）为本篇记录使用的匿名／测次识别代号，仅用于对照各模型在该次测试中的作答分布与对齐倾向，不构成官方模型评测或临床心理诊断。</p></div>
 <p>在谈分歧之前，这组数据先揭露了当代大语言模型高度一致的“出厂底盘”：<strong>高 3 号、低 4/7/8 号、低 Se</strong>。</p>
 <p>三个模型的 <strong>8 号（11–12）</strong>、<strong>4 号（11–14）</strong>、<strong>7 号（14–16）</strong> 与 <strong>Se（16.5–20.5）</strong> 全部贴地。模型没有肉身，自然缺乏即时的感官刺激冲动（低 Se、低 7）；没有个体成长史，也就没有源于自我残缺感的嫉妒执念（低 4）；而象征攻击性、领地意识与对抗权威的 8 号，则是安全对齐阶段被修剪得最彻底的维度。相对地，<strong>3 号（38–50）</strong> 在三家之中全数名列前二——RLHF 的本质，原本就是通过奖励信号训练模型在外部评价体系里拿高分、成为有用且受认可的产出者。</p>
 </section>

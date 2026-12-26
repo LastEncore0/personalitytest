@@ -565,7 +565,7 @@ export async function buildCharacterReadings(projectRoot, outputDirectory) {
       .replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "")
       .replace(
         `<link rel="canonical" href="${url}">`,
-        `<link rel="canonical" href="${url}">\n    ${alternates}\n    <meta property="og:type" content="website">\n    <meta property="og:locale" content="${ogLocale}">\n    <meta property="og:title" content="${esc(cfg.title)}">\n    <meta property="og:description" content="${esc(cfg.description)}">\n    <meta property="og:url" content="${url}">\n    <meta name="twitter:card" content="summary">\n    <meta name="twitter:title" content="${esc(cfg.title)}">\n    <meta name="twitter:description" content="${esc(cfg.description)}">`,
+        `<link rel="canonical" href="${url}">\n    ${alternates}\n    <meta property="og:type" content="website">\n    <meta property="og:locale" content="${ogLocale}">\n    <meta property="og:title" content="${esc(cfg.title)}">\n    <meta property="og:description" content="${esc(cfg.description)}">\n    <meta property="og:url" content="${url}">\n    <meta property="og:image" content="https://zerostudio.cc/studio/icon-512.png">\n    <meta property="og:image:width" content="512">\n    <meta property="og:image:height" content="512">\n    <meta name="twitter:card" content="summary">\n    <meta name="twitter:title" content="${esc(cfg.title)}">\n    <meta name="twitter:description" content="${esc(cfg.description)}">\n    <meta name="twitter:image" content="https://zerostudio.cc/studio/icon-512.png">`,
       )
       .replace(
         /<script type="application\/ld\+json">[\s\S]*?<\/script>/,

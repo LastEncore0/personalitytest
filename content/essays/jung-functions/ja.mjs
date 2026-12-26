@@ -120,7 +120,7 @@ export const ja = {
 
 <div class="callout" style="margin-top:40px;">
 <p><strong>理論的境界に関する注記：</strong>認知機能モデルと文学・アニメのキャラクターの類型分析は解釈のための視点であり、自己理解と人格統合を深める手がかりです。臨床的な精神医学的診断を目的としたものではありません。</p>
-<p><a href="/ja/theory.html">統合理論ガイドを読む</a> · <a href="/ja/subtypes/">エニアグラム27サブタイプ一覧</a> · <a href="/ja/">ユング認知機能診断を受ける</a></p>
+<p><a href="/ja/theory.html">統合理論ガイドを読む</a> · <a href="/ja/subtypes/">エニアグラム27サブタイプ一覧</a> · <a href="/ja/">ユング認知機能診断を受ける</a> · <a href="/ja/ai-personality-blind-test.html">3つのAIモデルの性格ブラインドテストを読む</a></p>
 </div>
 </section>
 `

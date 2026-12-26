@@ -120,7 +120,7 @@ export const zh = {
 
 <div class="callout" style="margin-top:40px;">
 <p><strong>理论边界说明：</strong>性格功能模型与文学/动漫角色的类型学对照，属于诠释性视角，旨在帮助个体理解认知结构的动态演变与自我整合，不构成临床心理诊断依据。</p>
-<p><a href="/zh/theory.html">阅读理论指南整合模型</a> · <a href="/zh/subtypes/">浏览 27 个九型副型说明</a> · <a href="/zh/">进行荣格八维测试</a></p>
+<p><a href="/zh/theory.html">阅读理论指南整合模型</a> · <a href="/zh/subtypes/">浏览 27 个九型副型说明</a> · <a href="/zh/">进行荣格八维测试</a> · <a href="/zh/ai-personality-blind-test.html">阅读三个 AI 的人格盲测</a></p>
 </div>
 </section>
 `
