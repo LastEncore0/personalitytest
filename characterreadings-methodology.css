@@ -1,0 +1,26 @@
+/* The migrated language guide uses the existing Personality Atlas article shell. */
+.methodology-page .article-body { min-width: 0; }
+.methodology-page .doc-section + .doc-section { margin-top: 3rem; }
+.methodology-page .doc-section h2 { scroll-margin-top: 2rem; }
+.methodology-page .reading-table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0 1.5rem; }
+.methodology-page .reading-example-table { border-collapse: collapse; width: 100%; min-width: 550px; font-size: .92rem; }
+.methodology-page .reading-example-table th, .methodology-page .reading-example-table td { border: 1px solid var(--atlas-line); padding: .7rem; vertical-align: top; text-align: left; }
+.methodology-page .reading-example-table th { background: var(--atlas-sage); color: var(--atlas-ink); }
+.methodology-page .reading-example-table code, .methodology-page .doc-section code { white-space: normal; overflow-wrap: anywhere; }
+.methodology-page .methodology-map-gallery { margin: 1.5rem 0; border: 1px solid var(--atlas-line); border-radius: 12px; overflow: hidden; background: var(--atlas-paper); }
+.methodology-page .map-stage img { display: block; height: auto; width: 100%; margin: 0; }
+.methodology-page .map-zoom-btn { display: block; position: relative; color: var(--atlas-ink); text-decoration: none; }
+.methodology-page .map-zoom-pill { display: inline-block; padding: .6rem .9rem; background: var(--atlas-paper); color: var(--atlas-forest); font-weight: 600; text-decoration: underline; }
+.methodology-page .map-sidebar { padding: 1rem 1.25rem; }
+.methodology-page .map-fig-label { color: var(--atlas-forest); font-weight: 700; font-size: .87rem; }
+.methodology-page .map-caption-text { font-size: .95rem; margin: .65rem 0; }
+.methodology-page .glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem; }
+.methodology-page .glossary-card, .methodology-page .faq-item { padding: 1rem; border: 1px solid var(--atlas-line); border-radius: 10px; background: var(--atlas-paper); }
+.methodology-page .glossary-card h3, .methodology-page .faq-item h3 { margin: 0 0 .6rem; }
+.methodology-page .glossary-card p, .methodology-page .faq-item p { margin: 0; }
+.methodology-page .faq-list { display: grid; gap: .75rem; }
+.methodology-page .methodology-cta { display: inline-block; background: var(--atlas-paper); color: var(--atlas-forest); border-radius: .35rem; padding: .7rem 1rem; margin-top: .75rem; text-decoration: none; font-weight: 700; position: relative; z-index: 1; }
+@media (max-width: 600px) {
+  .methodology-page .glossary-grid { grid-template-columns: minmax(0,1fr); }
+  .methodology-page .reading-example-table { font-size: .85rem; }
+}

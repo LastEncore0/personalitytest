@@ -10,6 +10,7 @@ import { loadCharacterExamples, extractTypeCores } from './subtype-context.mjs';
 import { articleLocales, indexedLocales, articlePath, homePath } from '../content-locales.mjs';
 import { buildTheory, translatedSubtype, translatedOverview, localizePage, ui } from './article-translations.mjs';
 import { buildEssay } from './build-essay.mjs';
+import { buildCharacterReadingsMethodology } from './build-characterreadings-methodology.mjs';
 import { articleModified, lastModified } from './lastmod.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -101,6 +102,7 @@ export async function buildSubtypes() {
   const subtypes = sources.slice(1);
   const theoryPages = await buildTheory(root);
   await buildEssay(root);
+  await buildCharacterReadingsMethodology(root);
   for (const { slug, meta, body } of subtypes) {
     if (meta.id?.toLowerCase() !== slug || meta.instinct !== slug.slice(0, 2) || meta.type !== slug.slice(2) || !meta.title || !meta.description || !meta.oneliner) throw new Error('Invalid subtype: ' + slug);
     if ((body.match(/^## /gm) || []).length !== 6) throw new Error('Expected six sections: ' + slug);
@@ -150,8 +152,8 @@ export async function buildSubtypes() {
   const homeLocales = [['hk', '1.0'], ['ja', '0.9'], ['en', '0.9']];
   const homeAlternates = homeLocales.map(([key]) => `    <xhtml:link rel="alternate" hreflang="${seoMetadata[key].language}" href="${SITE_ORIGIN}${homePath(key)}" />`).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${X_DEFAULT_URL}" />`).join('\n');
   const homeEntries = homeLocales.map(([key, priority]) => `  <url>\n    <loc>${SITE_ORIGIN}${homePath(key)}</loc>\n    <lastmod>${homeModified}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n${homeAlternates}\n  </url>`);
-  const articleEntries = indexedLocales.flatMap(locale => ['theory', 'jung-functions', 'ai-personality-blind-test', ...sources.map(s => s.slug)].map(slug => {
-    const page = ['theory', 'jung-functions', 'ai-personality-blind-test'].includes(slug) ? '/' + slug + '.html'
+  const articleEntries = indexedLocales.flatMap(locale => ['theory', 'jung-functions', 'ai-personality-blind-test', 'characterreadings-methodology', ...sources.map(s => s.slug)].map(slug => {
+    const page = ['theory', 'jung-functions', 'ai-personality-blind-test', 'characterreadings-methodology'].includes(slug) ? '/' + slug + '.html'
       : slug === 'index' ? '/subtypes/' : '/subtypes/' + slug + '.html';
     const path = articlePath(locale, page);
     const alternates = [...indexedLocales.map(code => [articleLocales[code].language, code]), ['x-default', X_DEFAULT_LOCALE]]

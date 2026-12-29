@@ -109,8 +109,8 @@ test('four-language original summaries are actually wired into Vue i18n', () => 
 
 test('sitemap lists indexed homepage locales and content exactly once; deployment excludes drafts', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, 96);
-  assert.equal(new Set(urls).size, 96);
+  assert.equal(urls.length, 99);
+  assert.equal(new Set(urls).size, 99);
   const indexedPages = indexedLocales.flatMap(locale => basePages.map(page => articlePath(locale, '/' + page).slice(1)));
   for (const page of indexedPages) assert.ok(urls.includes(SITE_ORIGIN + '/' + route(page)));
   assert.ok(!urls.some(u => u.includes('/zh/')), 'noindex zh pages must not appear in sitemap');

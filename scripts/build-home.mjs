@@ -5,6 +5,7 @@ import { homeStructuredDataJson } from '../home-seo.mjs';
 import { seoForLocale } from '../seo.mjs';
 import { languageLinks, languageSwitch } from './article-translations.mjs';
 import { methodology, personalityScrollAnchor } from './personality-methodology.mjs';
+import { methodologyCard } from './build-characterreadings-methodology.mjs';
 
 const escape = value => value.replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -53,6 +54,7 @@ export async function buildHomepages(root, output, landingCopy) {
       .replace(/<label class="language-picker"[\s\S]*?<\/label>/, () => languageSwitch(locale, '/', { preserveQuery: true, label: copy.Language_selection }))
       .replace(/(<div class="tool-scroll-anchor">\s*<a href="#personality-methodology">)[^<]*(<\/a>\s*<\/div>)/, (_, start, end) => start + escape(personalityScrollAnchor[locale]) + end)
       .replace(article, (_, start, _original, end) => start + methodology[locale] + end)
+      .replace(/<a class="reading-card" data-methodology-card[\s\S]*?<\/a>/, () => methodologyCard(locale, copy.read_article))
       .replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><p class="container">' + notice[locale] + '</p></noscript>')
       .replace('[v-cloak] { display: none !important; }', '[v-cloak] > main:not(.landing-page) { display: none !important; }')
       .replace('</head>', '<script type="module" src="/legacy-language.mjs"></script>\n</head>');

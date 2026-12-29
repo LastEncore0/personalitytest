@@ -16,6 +16,8 @@ const files = [
   "theory.html",
   "jung-functions.html",
   "ai-personality-blind-test.html",
+  "characterreadings-methodology.html",
+  "characterreadings-methodology.css",
   "article.css",
   "subtype-summaries.mjs",
   "content-locales.mjs",

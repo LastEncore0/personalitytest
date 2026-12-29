@@ -1919,17 +1919,11 @@
                 <button id="load-more-btn" class="more" style="display:none" onclick="loadMore()">載入更多…</button>
             </div>
 
-            <div class="tool-scroll-anchor">
-                <a id="doc-anchor-link" href="#characterreadings-methodology">音系覆蓋、代表字讀音範例與術語速查 ↓</a>
+            <div class="tool-scroll-anchor" id="characterreadings-methodology">
+                <a id="doc-anchor-link" href="https://zerostudio.cc/personality/characterreadings-methodology.html">音系覆蓋、代表字讀音範例與術語速查 →</a>
             </div>
         </section>
 
-        <div class="tool-editorial-divider" aria-hidden="true"></div>
-
-        <!-- Static localized documentation block injected per locale at build time -->
-        <article class="tool-documentation" id="characterreadings-methodology" lang="zh-Hant" aria-labelledby="characterreadings-methodology-title">
-            <div class="methodology-container"></div>
-        </article>
 
         <footer class="site-footer">
             <div class="footer-inner">
@@ -1950,20 +1944,6 @@
             </div>
         </footer>
     </main>
-
-    <div id="map-lightbox" class="map-lightbox" role="dialog" aria-modal="true" aria-label="Sinosphere languages map" hidden>
-        <div class="map-lightbox-dialog">
-            <div class="map-lightbox-bar">
-                <span>FIG. 01 / LINGUISTIC GEOGRAPHY · SINOSPHERE LANGUAGES (2048×1626)</span>
-                <button type="button" id="map-lightbox-close" class="map-lightbox-close" onclick="closeMapLightbox()" aria-label="Close full-resolution map">
-                    <svg class="i"><use href="#i-x"/></svg>
-                </button>
-            </div>
-            <div class="map-lightbox-body">
-                <img src="/characterreadings/assets/sinosphere-languages-map.webp" alt="Full-resolution map of Sinosphere languages across East and Southeast Asia" width="2048" height="1626">
-            </div>
-        </div>
-    </div>
 
     <div id="toast" class="toast"></div>
 
